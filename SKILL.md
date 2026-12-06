@@ -8,7 +8,7 @@ description: >-
 license: MIT
 metadata:
   author: Rkj0123
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Motion UI Skill

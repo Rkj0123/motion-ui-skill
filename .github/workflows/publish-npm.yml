@@ -1,0 +1,56 @@
+name: Publish to npm
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publish-npm-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check if version is already published
+        id: check
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          SKILL_VER=$(node -e "const s=require('fs').readFileSync('SKILL.md','utf8'); const m=s.match(/^\s*version:\s*\"?([^\s\"]+)\"?/m); if(!m) process.exit(1); console.log(m[1]);")
+          if [ "$VERSION" != "$SKILL_VER" ]; then
+            echo "Version mismatch: package.json=$VERSION SKILL.md=$SKILL_VER" >&2
+            exit 1
+          fi
+          if npm view "motion-ui-skill@$VERSION" version >/dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "motion-ui-skill@$VERSION is already published; skipping publish."
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Cache node_modules
+        id: node-modules-cache
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-node24-${{ hashFiles('package-lock.json') }}
+      - name: Install dependencies
+        if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        run: npm ci --prefer-offline --no-audit --no-fund
+      - name: Run release checks
+        run: npm test && python3 scripts/test_release.py
+      - name: Publish to npm
+        if: steps.check.outputs.published == 'false'
+        run: |
+          npm --version
+          npm publish --provenance --access public
