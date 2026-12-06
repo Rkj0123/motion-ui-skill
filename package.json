@@ -1,6 +1,6 @@
 {
   "name": "motion-ui-skill",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "Open-source AI agent skill and CLI with 636 animated React/Next.js UI components powered by Motion, WebGL2 Liquid Glass, and Tailwind CSS.",
   "license": "MIT",
   "author": "Rkj0123",
