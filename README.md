@@ -1,6 +1,6 @@
 # Motion UI
 
-617 animated React and Next.js components, built with Motion and Tailwind CSS, MIT licensed. Copy the source, or run `npx motion-ui-skill`.
+636 animated React and Next.js components across 12 categories, built with Motion, WebGL2 Liquid Glass, and Tailwind CSS, MIT licensed. Copy the source, or run `npx motion-ui-skill`.
 
 **Live site:** https://blacknest.dev/motion/
 
@@ -8,10 +8,18 @@
 
 | Category | Count | What is in it |
 | :--- | ---: | :--- |
-| Motion | 194 | Buttons, inputs, overlays, navigation, loaders |
-| Agent surfaces | 28 | Messages, prompt composers, approvals, streaming responses |
-| Blocks | 76 | Command palettes, boards, calendars, swaps, schedulers |
-| Craft | 319 | 3D controls, device mockups, backgrounds, tables, widgets |
+| Liquid Glass | 19 | WebGL2-refracted liquid glass controls, overlays, surfaces, and page sweeps. |
+| AI Agents | 28 | Conversational AI surfaces: messages, prompt composers, approvals, code blocks, diffs, and streaming activity. |
+| Buttons & Actions | 83 | Tactile 3D keys, magnetic CTAs, hold/slide confirmations, button groups, and micro-action controls. |
+| Inputs & Forms | 83 | Text fields, selects, comboboxes, sliders, switches, checkboxes, OTP inputs, date pickers, and forms. |
+| Navigation & Overlays | 79 | Tabs, docks, sidebars, menus, dropdowns, popovers, dialogs, drawers, accordions, and page transitions. |
+| Cards & Widgets | 70 | Interactive cards, iOS-inspired status widgets, clocks, passes, folders, badges, and profile surfaces. |
+| Text & Numbers | 30 | Kinetic text reveals, morphs, scrambles, editorial typography, rolling counters, countdowns, and keycaps. |
+| Feedback & Loaders | 50 | Loaders, skeletons, progress rings, toasts, alerts, banners, notifications, confetti, and status marks. |
+| Data & Charts | 42 | Virtualized tables, area/line/bar/donut/treemap charts, heatmaps, timelines, gauges, and telemetry HUDs. |
+| Backgrounds & Shaders | 42 | Ambient gradient washes, SVG/CSS patterns, WebGL shaders, liquid metal, starfields, and particle canvases. |
+| Media, Mockups & Social | 52 | Device mockups, photo frames, polaroids, carousels, audio players, and social post/profile cards. |
+| Page Blocks | 58 | Composable app and marketing blocks: heroes, kanban boards, calendars, pricing, auth flows, and dashboards. |
 
 Every component is a `.tsx` file in this repository with a markdown guide
 beside it. Nothing is fetched at runtime and there is no package to depend
@@ -53,19 +61,7 @@ npx motion-ui-skill update
 npm install motion@^13.1.0 clsx tailwind-merge lucide-react
 ```
 
-Then copy the components you need:
-
-```bash
-python scripts/install-component.py spotlight-card --dest ./src
-```
-
-The installer copies the component, the utilities it imports, and prints the
-`npm install` command for any dependency you are missing. A few components
-need more: `react-dom`, `shiki`, `lenis`, `matter-js`, `canvas-confetti`,
-`next-themes`, `@tanstack/react-virtual` or `@paper-design/shaders-react`.
-The catalogue lists the dependencies for every component.
-
-The Node CLI does the same thing and works without Python:
+Then copy the components you need with the CLI:
 
 ```bash
 npx motion-ui-skill list                    # every component
@@ -73,17 +69,24 @@ npx motion-ui-skill search "kanban"         # search by name or description
 npx motion-ui-skill add spotlight-card --dest ./src
 ```
 
-### Installer options
+The installer copies the component, the utilities it imports, and prints the
+`npm install` command for any dependency you are missing. Some components
+require additional packages such as `@ui-sdk/core`, `@ui-sdk/react`,
+`react-dom`, `shiki`, `lenis`, `matter-js`, `canvas-confetti`,
+`next-themes`, `@tanstack/react-virtual` or `@paper-design/shaders-react`.
+The catalogue lists the dependencies for every component.
+
+### CLI options
 
 | Flag | Effect |
 | :--- | :--- |
 | `--dest <dir>` | Target directory (default `./src`) |
 | `--list` | List every component |
-| `--category <name>` | Filter the listing by `motion`, `agents`, `blocks` or `craft` |
-| `--search <term>` | Search names and descriptions |
+| `--category <name>` | Filter the listing by `liquid-glass`, `agents`, `buttons`, `inputs`, `navigation`, `cards`, `typography`, `feedback`, `data`, `backgrounds`, `media`, `blocks` |
+| `--search <term>` | Search names, verbs, categories, and descriptions |
 | `--info` | Show a component's files and dependencies |
 | `--with-previews` | Also copy the preview and demo files |
-| `--style <preset>` | Also copy the shared style tokens |
+| `--style <preset>` | Also copy the shared style tokens (`minimal`, `origin`, `enterprise`, `glow`, `ios`, `brutalist`) |
 | `--list-styles` | List the style presets |
 
 Six presets share one set of token names: `minimal`, `origin`, `enterprise`, `glow`, `ios`, and `brutalist`. `--style` copies [`lib/styles.ts`](./lib/styles.ts). It does not rewrite class names. The token matrix is in [`references/guides/style-presets.md`](./references/guides/style-presets.md).
@@ -122,7 +125,7 @@ transforms on touch devices. Shared springs and curves live in [`lib/ease.ts`](.
 
 ## Catalogue
 
-The full component list is in [SKILL.md](./SKILL.md#component-catalog-617-components) and [catalog.json](./catalog.json). `catalog.json` holds the same entries in machine-readable form, including every component's file list, dependencies and guide path.
+The full component list is in [SKILL.md](./SKILL.md#component-catalog-636-components) and [catalog.json](./catalog.json). `catalog.json` holds the same entries in machine-readable form, including every component's file list, dependencies and guide path.
 
 Design and motion guides are in [`references/guides/`](./references/guides/).
 
@@ -132,4 +135,4 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md). Read [the component and preview contra
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE) (see [`THIRD_PARTY_LICENSES.md`](./THIRD_PARTY_LICENSES.md) for vendored Liquid Glass attribution)

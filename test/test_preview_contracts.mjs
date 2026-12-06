@@ -90,6 +90,8 @@ for (const file of program.getSourceFiles()) {
     ));
   }
   if (!file.fileName.startsWith(resolve(root, "components"))) continue;
+  // Upstream MIT liquid-glass files are kept verbatim and do not import @/lib/portal.
+  if (file.fileName.startsWith(resolve(root, "components/liquid-glass"))) continue;
   for (const statement of file.statements) {
     if (ts.isImportDeclaration(statement) && statement.moduleSpecifier.text === "react-dom" &&
         statement.importClause?.namedBindings && ts.isNamedImports(statement.importClause.namedBindings)) {

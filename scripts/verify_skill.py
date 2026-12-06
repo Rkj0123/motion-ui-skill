@@ -18,15 +18,30 @@ def require(condition, detail):
 
 def main() -> int:
     catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    categories = catalog.get("categories", [])
     components = catalog.get("components", {})
-    expected_categories = {"motion": 194, "agents": 28, "blocks": 76, "craft": 319}
+
+    category_slugs = [cat["slug"] for cat in categories]
+    require(len(category_slugs) == 12, f"expected 12 categories, got {len(category_slugs)}")
+    require(len(set(category_slugs)) == 12, "duplicate category slugs")
+    require(len(components) == 636, f"expected 636 components, got {len(components)}")
+
+    orphan_categories = sorted(
+        {item.get("category") for item in components.values()} - set(category_slugs)
+    )
+    require(not orphan_categories, f"orphan categories: {orphan_categories}")
+
     actual_categories = {
-        category: sum(item.get("category") == category for item in components.values())
-        for category in expected_categories
+        slug: sum(item.get("category") == slug for item in components.values())
+        for slug in category_slugs
     }
-    require(len(components) == 617, len(components))
-    require(actual_categories == expected_categories, actual_categories)
+    require(actual_categories.get("liquid-glass") == 19, actual_categories.get("liquid-glass"))
+    for slug, count in actual_categories.items():
+        require(count > 0, f"empty category: {slug}")
+
     require((ROOT / "SKILL.md").is_file(), "SKILL.md")
+    require((ROOT / "README.md").is_file(), "README.md")
+    require((ROOT / "THIRD_PARTY_LICENSES.md").is_file(), "THIRD_PARTY_LICENSES.md")
     require((ROOT / "lib/styles.ts").is_file(), "lib/styles.ts")
     require((ROOT / "references/guides/style-presets.md").is_file(), "style guide")
     require(not list((ROOT / "skills").rglob("SKILL.md")), "nested skill entrypoint")
@@ -62,11 +77,13 @@ def main() -> int:
         content,
         re.M,
     )
-    require(len(rows) == 617, ("SKILL.md", len(rows)))
+    require(len(rows) == len(components), ("SKILL.md", len(rows)))
     require({slug for _, slug, _, _ in rows} == set(listed), "SKILL.md")
-    for _, _, primary, doc in rows:
+    for _, slug, primary, doc in rows:
         require((ROOT / primary).is_file(), primary)
         require((ROOT / doc).is_file(), doc)
+        require(components[slug]["component_files"][0] == primary, (slug, primary))
+        require(components[slug]["doc_path"] == doc, (slug, doc))
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     require("https://blacknest.dev/motion/" in readme, "README live site")
@@ -81,7 +98,8 @@ def main() -> int:
     require((ROOT / "prompts/install-motion-ui.md").is_file(), "prompts/install-motion-ui.md")
     require((ROOT / "scripts/test_release.py").is_file(), "scripts/test_release.py")
     require((ROOT / "evals/catalog_eval.py").is_file(), "evals/catalog_eval.py")
-    print("Motion UI skill integrity: PASS (617 components, 194/28/76/319 categories)")
+    summary = "/".join(f"{slug}:{actual_categories[slug]}" for slug in category_slugs)
+    print(f"PASS: Motion UI skill integrity ({len(components)} components, {len(category_slugs)} categories: {summary})")
     return 0
 
 

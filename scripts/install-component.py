@@ -35,7 +35,7 @@ def list_components(catalog, category=None):
             continue
         grouped.setdefault(cat, []).append(data)
 
-    for cat_slug in ["motion", "agents", "blocks", "craft"]:
+    for cat_slug in [c["slug"] for c in catalog.get("categories", [])]:
         if cat_slug not in grouped:
             continue
         items = grouped[cat_slug]
@@ -196,7 +196,7 @@ def main():
     parser.add_argument("slug", nargs="?", help="Component slug to inspect or install")
     parser.add_argument("--dest", "-d", default=".", help="Target destination directory (default: current directory)")
     parser.add_argument("--list", "-l", action="store_true", help="List all available components")
-    parser.add_argument("--category", "-c", choices=["motion", "agents", "blocks", "craft"], help="Filter listing by category")
+    parser.add_argument("--category", "-c", help="Filter listing by category slug")
     parser.add_argument("--search", "-s", help="Search components by keyword")
     parser.add_argument("--info", "-i", action="store_true", help="Show detailed information about a component")
     parser.add_argument("--with-previews", action="store_true", help="Also copy preview and demo files")
@@ -209,6 +209,9 @@ def main():
     if args.list_styles:
         list_styles()
     elif args.list:
+        valid_categories = {c["slug"] for c in catalog.get("categories", [])}
+        if args.category and args.category not in valid_categories:
+            parser.error(f"invalid category '{args.category}'. Choose from: {', '.join(sorted(valid_categories))}")
         list_components(catalog, category=args.category)
     elif args.search:
         search_components(catalog, args.search)

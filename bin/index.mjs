@@ -5,7 +5,7 @@
  * Supports:
  * - npx motion-ui-skill (auto-detects and installs skill)
  * - motion-ui-skill update (checks upstream and updates skill)
- * - motion-ui-skill search <query> (searches 617 components)
+ * - motion-ui-skill search <query> (searches catalog components)
  * - motion-ui-skill list [category] (lists components)
  * - motion-ui-skill add <slug> (installs component into project)
  */
@@ -44,8 +44,8 @@ COMMANDS:
                         Flags: --all / -y, --global, --dry-run, --list
   update                Check upstream for updates and auto-update
                         Flags: --force, --silent
-  search <query>        Search 617 components by name, tag, or description
-  list [category]       List components (motion, agents, blocks, craft)
+  search <query>        Search components by name, verb, tag, or description
+  list [category]       List components (filtered by category slug)
   add <slug>            Install component files into your project
                         Flags: --dest <dir> (default: ./src), --style <preset>
 
@@ -67,6 +67,7 @@ function handleSearch(query) {
       c.slug.toLowerCase().includes(q) ||
       c.name.toLowerCase().includes(q) ||
       c.description.toLowerCase().includes(q) ||
+      (c.verb && c.verb.toLowerCase().includes(q)) ||
       (c.category && c.category.toLowerCase().includes(q))
   );
 
@@ -86,7 +87,7 @@ function handleList(category) {
     : components;
 
   console.log(`\n📦 Motion UI Components (Total: ${filtered.length})\n`);
-  const categories = ["motion", "agents", "blocks", "craft"];
+  const categories = (catalog.categories || []).map((c) => c.slug);
 
   for (const cat of categories) {
     const items = filtered.filter((c) => c.category === cat);

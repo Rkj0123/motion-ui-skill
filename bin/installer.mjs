@@ -35,6 +35,8 @@ const c = (color, text) => `${COLORS[color]}${text}${COLORS.reset}`;
 const SKILL_COPY_ITEMS = [
   "SKILL.md",
   "README.md",
+  "LICENSE",
+  "THIRD_PARTY_LICENSES.md",
   "data",
   "icons",
   "prompts",
@@ -446,9 +448,9 @@ export async function runInstaller(args = []) {
     }
   }
 
-  let componentCount = 617;
+  let componentCount = 636;
   try {
-    componentCount = Object.keys(JSON.parse(readFileSync(join(SKILL_ROOT, "catalog.json"), "utf8")).components || {}).length || 617;
+    componentCount = Object.keys(JSON.parse(readFileSync(join(SKILL_ROOT, "catalog.json"), "utf8")).components || {}).length || 636;
   } catch {}
 
   console.log();

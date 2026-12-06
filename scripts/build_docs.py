@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
 import json
-import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
-version = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
+pkg = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+version = pkg["version"]
+motion_pin = pkg["devDependencies"]["motion"]
+categories = catalog["categories"]
 comps = catalog["components"]
 total_count = len(comps)
+
 
 def format_deps(deps):
     filtered = [d for d in deps if d not in ("clsx", "react", "tailwind-merge")]
     if not filtered:
         return "None (core)"
     return ", ".join(f"`{d}`" for d in sorted(filtered))
+
 
 def format_row(item):
     name = item["name"]
@@ -24,48 +28,59 @@ def format_row(item):
     doc = item["doc_path"]
     return f"| **{name}** | `{slug}` | {desc} | {deps_str} | [`{primary}`]({primary}) | [Guide]({doc}) |"
 
-# Group by category
-motion_items = [c for c in comps.values() if c["category"] == "motion"]
-agents_items = [c for c in comps.values() if c["category"] == "agents"]
-blocks_items = [c for c in comps.values() if c["category"] == "blocks"]
-craft_items = [c for c in comps.values() if c["category"] == "craft"]
 
-# Sort alphabetically by name
-motion_items.sort(key=lambda x: x["name"].lower())
-agents_items.sort(key=lambda x: x["name"].lower())
-blocks_items.sort(key=lambda x: x["name"].lower())
-craft_items.sort(key=lambda x: x["name"].lower())
+# Group dynamically by catalog["categories"]
+grouped = []
+for cat in categories:
+    slug = cat["slug"]
+    items = [c for c in comps.values() if c["category"] == slug]
+    items.sort(key=lambda x: x["name"].lower())
+    table = "\n".join([
+        "| Component | Slug | Description | Dependencies | Primary File | Docs |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- |",
+        *[format_row(it) for it in items],
+    ])
+    grouped.append((cat, items, table))
 
-motion_table = "\n".join([
-    "| Component | Slug | Description | Dependencies | Primary File | Docs |",
-    "| :--- | :--- | :--- | :--- | :--- | :--- |",
-    *[format_row(it) for it in motion_items]
-])
+guide_counts = {}
+for item in comps.values():
+    guide_dir = Path(item["doc_path"]).parts[1]
+    guide_counts[guide_dir] = guide_counts.get(guide_dir, 0) + 1
 
-agents_table = "\n".join([
-    "| Component | Slug | Description | Dependencies | Primary File | Docs |",
-    "| :--- | :--- | :--- | :--- | :--- | :--- |",
-    *[format_row(it) for it in agents_items]
-])
+category_summary_inline = ", ".join(
+    f"{cat['name']} ({len(items)})" for cat, items, _ in grouped
+)
 
-blocks_table = "\n".join([
-    "| Component | Slug | Description | Dependencies | Primary File | Docs |",
-    "| :--- | :--- | :--- | :--- | :--- | :--- |",
-    *[format_row(it) for it in blocks_items]
-])
+skill_catalog_sections = "\n\n---\n\n".join(
+    f"### Category {idx}: {cat['name']} ({len(items)} Components)\n"
+    f"{cat['description']}\n\n{table}"
+    for idx, (cat, items, table) in enumerate(grouped, start=1)
+)
 
-craft_table = "\n".join([
-    "| Component | Slug | Description | Dependencies | Primary File | Docs |",
-    "| :--- | :--- | :--- | :--- | :--- | :--- |",
-    *[format_row(it) for it in craft_items]
-])
+readme_summary_rows = "\n".join(
+    f"| {cat['name']} | {len(items)} | {cat['description']} |"
+    for cat, items, _ in grouped
+)
+
+readme_catalog_sections = "\n\n".join(
+    f"### {cat['name']} ({len(items)})\n\n"
+    f"<details>\n<summary>Show the table</summary>\n\n{table}\n\n</details>"
+    for cat, items, table in grouped
+)
+
+category_slugs_inline = ", ".join(f"`{cat['slug']}`" for cat in categories)
+guide_layout_lines = "\n".join(
+    f"│   ├── {folder + '/':<22} # {count} guides"
+    for folder, count in sorted(guide_counts.items())
+)
 
 # Generate SKILL.md
 skill_md = f"""---
 name: motion-ui
 description: >-
-  Production-ready animated UI component library for React and Next.js built with Motion (Framer Motion)
-  and Tailwind CSS. Includes {total_count} interactive components across 4 categories: Motion Primitives ({len(motion_items)} components), AI Agent Surfaces ({len(agents_items)} components), Blocks & Widgets ({len(blocks_items)} components), and Craft & Surface Components ({len(craft_items)} components: tactile 3D buttons, neumorphic controls, device mockups, background gradients & patterns, calendar widgets, data tables, editorial typography, and interactive cards). Supports 6 aesthetic style presets (minimal, origin, enterprise, glow, ios, brutalist).
+  Production-ready animated UI component library for React and Next.js built with Motion (Framer Motion),
+  WebGL2 Liquid Glass, and Tailwind CSS. Includes {total_count} interactive components across {len(categories)} categories:
+  {category_summary_inline}. Supports 6 aesthetic style presets (minimal, origin, enterprise, glow, ios, brutalist).
   Includes local Codex installation instructions, comprehensive design system guides, and an AI-agent install prompt.
 license: MIT
 metadata:
@@ -75,7 +90,7 @@ metadata:
 
 # Motion UI Skill
 
-> Complete offline repository of **{total_count} production-ready animated UI components** for React and Next.js, built with **Motion** (`motion/react` / `framer-motion`) and **Tailwind CSS**.
+> Complete offline repository of **{total_count} production-ready animated UI components** for React and Next.js, built with **Motion** (`motion/react` / `framer-motion`), **WebGL2 Liquid Glass**, and **Tailwind CSS**.
 
 This skill is **self-contained and offline-first** for the bundled components. All source code, shared animation utilities, hooks, physics tokens, component guides, and Codex setup instructions exist directly in this repository.
 
@@ -83,7 +98,7 @@ This skill is **self-contained and offline-first** for the bundled components. A
 
 ## Architecture & Shared Foundation
 
-All components in this skill share a clean, high-performance foundation located in [`lib/`](./lib):
+All components in this skill share a clean, high-performance foundation located in [`lib/`](./lib) (and [`components/liquid-glass/`](./components/liquid-glass) for WebGL2 Liquid Glass):
 
 ### 1. Motion Tokens & Physics Curves (`lib/ease.ts`)
 Physics curves mirror CSS variables and drive all spring animations:
@@ -123,8 +138,8 @@ Canonical `cn(...inputs)` utility combining `clsx` and `tailwind-merge` for conf
 
 ### 5. Accessibility & Reduced Motion
 Every component respects user accessibility preferences (`prefers-reduced-motion`):
-- Uses Motion's `useReducedMotion()` hook.
-- Gracefully degrades transforms, scale shifts, and travel distances to calm opacity fades and instant state transitions.
+- Uses Motion's `useReducedMotion()` hook or WebGL2 fallbacks.
+- Gracefully degrades transforms, scale shifts, and travel distances to calm opacity fades, CSS backdrop-blur fallbacks, and instant state transitions.
 
 ---
 
@@ -161,7 +176,7 @@ Shared tokens support six aesthetics. `MetricCard` accepts `stylePreset` directl
 
 4. **Include the Shared Tokens with the CLI**:
    ```bash
-   python scripts/install-component.py <slug> --style <minimal|origin|enterprise|glow|ios|brutalist> --dest ./src
+   npx motion-ui-skill add <slug> --style <minimal|origin|enterprise|glow|ios|brutalist> --dest ./src
    # The flag copies lib/styles.ts; it does not rewrite component class names.
    ```
 
@@ -171,7 +186,7 @@ Read [`references/guides/style-presets.md`](./references/guides/style-presets.md
 
 ## How AI Agents Should Use This Skill
 
-When the user asks for any animated component, UI widget, micro-interaction, or AI chat surface:
+When the user asks for any animated component, liquid glass surface, UI widget, micro-interaction, or AI chat surface:
 
 0. **Skill Activation & Auto-Update Check**:
    Before selecting or writing components, verify the skill is up to date:
@@ -188,12 +203,10 @@ When the user asks for any animated component, UI widget, micro-interaction, or 
    - Provide the complete TypeScript component code directly into the user's project (e.g. `@/components/...`).
    - If missing, also supply the shared utility files from [`lib/`](./lib) (`lib/ease.ts`, `lib/styles.ts`, `lib/utils.ts`, `lib/hooks/...`).
 4. **Install NPM Dependencies**:
-   - Inform the user or run: `npm install motion@^13.1.0 clsx tailwind-merge` + any specific component dependency (e.g. `lucide-react`, `shiki`, `@tanstack/react-virtual`).
+   - Inform the user or run: `npm install motion clsx tailwind-merge` + any specific component dependency (e.g. `lucide-react`, `@ui-sdk/core`, `@ui-sdk/react`, `shiki`, `@tanstack/react-virtual`).
 5. **Alternatively, use the CLI Installer**:
    ```bash
-   node bin/index.mjs add <slug> --dest ./src
-   # or
-   python scripts/install-component.py <slug> --dest ./src
+   npx motion-ui-skill add <slug> --dest ./src
    ```
 6. **Cite Component Source & Live Preview**:
    When summarizing installed or generated components for the user, include the component's live preview URL (`https://blacknest.dev/motion/c/<category>/<slug>`) and GitHub repository (`https://github.com/Rkj0123/motion-ui-skill`) so the user can inspect documentation or bookmark the library.
@@ -204,35 +217,13 @@ npx motion-ui-skill
 ```
 When the user asks to install this skill in Codex specifically, read [`references/codex-install.md`](./references/codex-install.md). When they ask an AI agent to install it, provide [`prompts/install-motion-ui.md`](./prompts/install-motion-ui.md) verbatim.
 
----
-
-## Component Catalog ({total_count} Components)
-
-### Category 1: Motion Components ({len(motion_items)} Components)
-Interactive, animated primitives including buttons, inputs, tabs, modals, bottom sheets, sliders, accordions, sidebars, and loaders.
-
-{motion_table}
+Live component previews: https://blacknest.dev/motion/c/<slug>
 
 ---
 
-### Category 2: AI Agent Surfaces ({len(agents_items)} Components)
-Specialized UI surfaces for conversational agent interfaces: message bubbles, scrollers, prompt inputs, approval cards, code blocks, diffs, tool activity, and streaming responses.
+## Component Catalog ({total_count} Components across {len(categories)} Categories)
 
-{agents_table}
-
----
-
-### Category 3: Blocks & Composed Widgets ({len(blocks_items)} Components)
-Complex composable animated UI widgets: kanban boards, filter builders, action sheets, dynamic island, command palette, multi-chain swap, prediction market, availability scheduler, event calendars, and gantt timelines.
-
-{blocks_table}
-
----
-
-### Category 4: Craft & Surface Components ({len(craft_items)} Components)
-Tactile 3D buttons, neumorphic controls, high-fidelity device mockups, background gradients & patterns, calendar widgets, data tables, editorial typography, and interactive surface cards.
-
-{craft_table}
+{skill_catalog_sections}
 
 ---
 
@@ -242,22 +233,22 @@ Search across 67 UI style families, industry-mapped color palettes, font pairing
 
 ```bash
 # Search by style (e.g. glassmorphism, brutalism, minimal, retro, bento)
-python scripts/search.py "glassmorphism" --domain style
+python3 scripts/search.py "glassmorphism" --domain style
 
 # Search industry color palette (e.g. fintech, saas, healthcare, devtools)
-python scripts/search.py "fintech" --domain color
+python3 scripts/search.py "fintech" --domain color
 
 # Search typography pairings (e.g. editorial, technical, playful, modern)
-python scripts/search.py "editorial" --domain typography
+python3 scripts/search.py "editorial" --domain typography
 
 # Search optimal chart type (e.g. time series, retention, distribution, comparison)
-python scripts/search.py "retention" --domain chart
+python3 scripts/search.py "retention" --domain chart
 
 # Search UX best practices (e.g. modal, checkout, form, error)
-python scripts/search.py "form" --domain ux
+python3 scripts/search.py "form" --domain ux
 
 # Generate a complete cohesive design system for a product domain
-python scripts/search.py "Crypto Trading Platform" --design-system
+python3 scripts/search.py "Crypto Trading Platform" --design-system
 ```
 
 ---
@@ -297,7 +288,7 @@ print("Wrote SKILL.md")
 # Generate README.md
 readme_md = f"""# Motion UI
 
-{total_count} animated React and Next.js components, built with Motion and Tailwind CSS, MIT licensed. Copy the source, or run `npx motion-ui-skill`.
+{total_count} animated React and Next.js components across {len(categories)} categories, built with Motion, WebGL2 Liquid Glass, and Tailwind CSS, MIT licensed. Copy the source, or run `npx motion-ui-skill`.
 
 **Live site:** https://blacknest.dev/motion/
 
@@ -305,10 +296,7 @@ readme_md = f"""# Motion UI
 
 | Category | Count | What is in it |
 | :--- | ---: | :--- |
-| Motion | {len(motion_items)} | Buttons, inputs, overlays, navigation, loaders |
-| Agent surfaces | {len(agents_items)} | Messages, prompt composers, approvals, streaming responses |
-| Blocks | {len(blocks_items)} | Command palettes, boards, calendars, swaps, schedulers |
-| Craft | {len(craft_items)} | 3D controls, device mockups, backgrounds, tables, widgets |
+{readme_summary_rows}
 
 Every component is a `.tsx` file in this repository with a markdown guide
 beside it. Nothing is fetched at runtime and there is no package to depend
@@ -347,22 +335,10 @@ npx motion-ui-skill update
 ### As components, in your project
 
 ```bash
-npm install motion@^13.1.0 clsx tailwind-merge lucide-react
+npm install motion@{motion_pin} clsx tailwind-merge lucide-react
 ```
 
-Then copy the components you need:
-
-```bash
-python scripts/install-component.py spotlight-card --dest ./src
-```
-
-The installer copies the component, the utilities it imports, and prints the
-`npm install` command for any dependency you are missing. A few components
-need more: `react-dom`, `shiki`, `lenis`, `matter-js`, `canvas-confetti`,
-`next-themes`, `@tanstack/react-virtual` or `@paper-design/shaders-react`.
-The catalogue lists the dependencies for every component.
-
-The Node CLI does the same thing and works without Python:
+Then copy the components you need with the CLI:
 
 ```bash
 npx motion-ui-skill list                    # every component
@@ -370,17 +346,24 @@ npx motion-ui-skill search "kanban"         # search by name or description
 npx motion-ui-skill add spotlight-card --dest ./src
 ```
 
-### Installer options
+The installer copies the component, the utilities it imports, and prints the
+`npm install` command for any dependency you are missing. Some components
+require additional packages such as `@ui-sdk/core`, `@ui-sdk/react`,
+`react-dom`, `shiki`, `lenis`, `matter-js`, `canvas-confetti`,
+`next-themes`, `@tanstack/react-virtual` or `@paper-design/shaders-react`.
+The catalogue lists the dependencies for every component.
+
+### CLI options
 
 | Flag | Effect |
 | :--- | :--- |
 | `--dest <dir>` | Target directory (default `./src`) |
 | `--list` | List every component |
-| `--category <name>` | Filter the listing by `motion`, `agents`, `blocks` or `craft` |
-| `--search <term>` | Search names and descriptions |
+| `--category <name>` | Filter the listing by {category_slugs_inline} |
+| `--search <term>` | Search names, verbs, categories, and descriptions |
 | `--info` | Show a component's files and dependencies |
 | `--with-previews` | Also copy the preview and demo files |
-| `--style <preset>` | Also copy the shared style tokens |
+| `--style <preset>` | Also copy the shared style tokens (`minimal`, `origin`, `enterprise`, `glow`, `ios`, `brutalist`) |
 | `--list-styles` | List the style presets |
 
 Six presets share one set of token names: `minimal`, `origin`, `enterprise`, `glow`, `ios`, and `brutalist`. `--style` copies [`lib/styles.ts`](./lib/styles.ts). It does not rewrite class names. The token matrix is in [`references/guides/style-presets.md`](./references/guides/style-presets.md).
@@ -429,7 +412,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md). Read [the component and preview contra
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE) (see [`THIRD_PARTY_LICENSES.md`](./THIRD_PARTY_LICENSES.md) for vendored Liquid Glass attribution)
 """
 
 (ROOT / "README.md").write_text(readme_md, encoding="utf-8")
