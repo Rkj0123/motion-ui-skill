@@ -10,11 +10,11 @@
  * - motion-ui-skill add <slug> (installs component into project)
  */
 
-import { existsSync, readFileSync, mkdirSync, writeFileSync, lstatSync, realpathSync } from "fs";
+import { existsSync, readFileSync, mkdirSync, writeFileSync, lstatSync } from "fs";
 import { join, dirname, resolve, isAbsolute, sep } from "path";
 import { fileURLToPath } from "url";
 import { runInstaller } from "./installer.mjs";
-import { checkAndAutoUpdate, getLocalVersion } from "./updater.mjs";
+import { getLocalVersion, isExecutedDirectly, runUpdateCli } from "./updater.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -42,8 +42,8 @@ USAGE:
 COMMANDS:
   install, setup        Auto-detect AI harnesses and install skill
                         Flags: --all / -y, --global, --dry-run, --list
-  update                Check upstream for updates and auto-update
-                        Flags: --force, --silent
+  update                Update installed Motion UI skill(s) to latest
+                        Flags: --force, --silent, --all, --target <dir>
   search <query>        Search components by name, verb, tag, or description
   list [category]       List components (filtered by category slug)
   add <slug>            Install component files into your project
@@ -214,12 +214,9 @@ async function main() {
       await runInstaller(args.slice(1));
       break;
     case "update":
-    case "check-update": {
-      const force = args.includes("--force") || args.includes("-f");
-      const silent = args.includes("--silent") || args.includes("-s");
-      await checkAndAutoUpdate({ force, silent, skillRoot: SKILL_ROOT });
+    case "check-update":
+      await runUpdateCli(args.slice(1), SKILL_ROOT);
       break;
-    }
     case "search":
       handleSearch(args[1]);
       break;
@@ -236,7 +233,7 @@ async function main() {
   }
 }
 
-if (process.argv[1] && realpathSync(process.argv[1]) === __filename) {
+if (isExecutedDirectly(import.meta.url)) {
   main().catch((err) => {
     console.error("Error:", err.message);
     process.exit(1);

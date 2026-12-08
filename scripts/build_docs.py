@@ -188,12 +188,13 @@ Read [`references/guides/style-presets.md`](./references/guides/style-presets.md
 
 When the user asks for any animated component, liquid glass surface, UI widget, micro-interaction, or AI chat surface:
 
-0. **Skill Activation & Auto-Update Check**:
-   Before selecting or writing components, verify the skill is up to date:
+0. **Skill Activation & Auto-Update Check (Run First)**:
+   Before selecting or writing components, run the updater inside the directory containing this `SKILL.md`:
    ```bash
-   node bin/updater.mjs --silent
+   node "<skill-dir>/bin/updater.mjs" --silent
    ```
-   *(Or from the consuming project: `node .agents/skills/motion-ui/bin/updater.mjs --silent`). If an upstream update exists, it auto-updates before proceeding.*
+   *(If running from a project without `<skill-dir>`, run `npx --yes motion-ui-skill@latest update --silent` to update all detected project and global installs.)*
+   If the updater reports that a new version was applied, re-read `<skill-dir>/SKILL.md` and `<skill-dir>/catalog.json` before proceeding.
 
 1. **Locate the Component**: Find the matching component from the {total_count} components listed in the catalog below or in [`catalog.json`](./catalog.json).
 2. **Read Component Source & Docs**:
@@ -326,7 +327,7 @@ Or copy the repository into a harness that scans for skills:
 git clone https://github.com/Rkj0123/motion-ui-skill.git .agents/skills/motion-ui
 ```
 
-Update an installed skill:
+Update all installed skills (project and global):
 
 ```bash
 npx motion-ui-skill update

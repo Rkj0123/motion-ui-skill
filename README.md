@@ -49,7 +49,7 @@ Or copy the repository into a harness that scans for skills:
 git clone https://github.com/Rkj0123/motion-ui-skill.git .agents/skills/motion-ui
 ```
 
-Update an installed skill:
+Update all installed skills (project and global):
 
 ```bash
 npx motion-ui-skill update
