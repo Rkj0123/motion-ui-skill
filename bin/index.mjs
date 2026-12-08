@@ -14,7 +14,7 @@ import { existsSync, readFileSync, mkdirSync, writeFileSync, lstatSync, realpath
 import { join, dirname, resolve, isAbsolute, sep } from "path";
 import { fileURLToPath } from "url";
 import { runInstaller } from "./installer.mjs";
-import { checkAndAutoUpdate, getLocalVersion } from "./updater.mjs";
+import { checkAndAutoUpdate, findInstalledSkillDirs, getLocalVersion } from "./updater.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -42,8 +42,8 @@ USAGE:
 COMMANDS:
   install, setup        Auto-detect AI harnesses and install skill
                         Flags: --all / -y, --global, --dry-run, --list
-  update                Check upstream for updates and auto-update
-                        Flags: --force, --silent
+  update                Update installed Motion UI skill(s) to latest
+                        Flags: --force, --silent, --all, --target <dir>
   search <query>        Search components by name, verb, tag, or description
   list [category]       List components (filtered by category slug)
   add <slug>            Install component files into your project
@@ -217,7 +217,36 @@ async function main() {
     case "check-update": {
       const force = args.includes("--force") || args.includes("-f");
       const silent = args.includes("--silent") || args.includes("-s");
-      await checkAndAutoUpdate({ force, silent, skillRoot: SKILL_ROOT });
+      const updateAll = args.includes("--all");
+      const targetIdx = args.indexOf("--target");
+      const targetDir = targetIdx !== -1 && args[targetIdx + 1] ? resolve(args[targetIdx + 1]) : null;
+
+      if (targetDir) {
+        await checkAndAutoUpdate({ force, silent, skillRoot: targetDir });
+        break;
+      }
+
+      const isEphemeralPackage =
+        SKILL_ROOT.includes(`${sep}node_modules${sep}`) || SKILL_ROOT.includes(`${sep}_npx${sep}`);
+
+      if (isEphemeralPackage || updateAll) {
+        const targets = findInstalledSkillDirs();
+        if (!isEphemeralPackage && existsSync(join(SKILL_ROOT, "SKILL.md"))) {
+          const realRoot = realpathSync(SKILL_ROOT);
+          if (!targets.includes(realRoot)) targets.unshift(realRoot);
+        }
+        if (targets.length === 0) {
+          if (!silent) {
+            console.log("No installed motion-ui skill directories found. Run `npx motion-ui-skill` to install.");
+          }
+          break;
+        }
+        for (const dir of targets) {
+          await checkAndAutoUpdate({ force, silent, skillRoot: dir });
+        }
+      } else {
+        await checkAndAutoUpdate({ force, silent, skillRoot: SKILL_ROOT });
+      }
       break;
     }
     case "search":

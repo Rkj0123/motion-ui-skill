@@ -7,13 +7,15 @@ import {
   writeFileSync,
   mkdirSync,
   symlinkSync,
+  lstatSync,
 } from "fs";
 import { tmpdir } from "os";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import { execFileSync } from "child_process";
-import { compareSemver, getLocalVersion, readCache, writeCache } from "../bin/updater.mjs";
-import { upsertRuleContent, copySkillPackage, AI_HARNESSES } from "../bin/installer.mjs";
+import { createServer } from "http";
+import { compareSemver, getLocalVersion, readCache, writeCache, findInstalledSkillDirs, checkAndAutoUpdate } from "../bin/updater.mjs";
+import { upsertRuleContent, copySkillPackage, AI_HARNESSES, runInstaller } from "../bin/installer.mjs";
 import { copyComponentFiles, safePath } from "../bin/index.mjs";
 
 console.log("Running Motion UI installer & updater tests...");
@@ -156,6 +158,144 @@ try {
   const skillDoc = readFileSync(new URL("../SKILL.md", import.meta.url), "utf-8");
   assert.ok(skillDoc.includes("https://blacknest.dev/motion/c/"), "SKILL.md must include live preview attribution URL");
   assert.ok(!skillDoc.includes("user/starred") && !/gh\s+api[^\n]*star/i.test(skillDoc), "SKILL.md must not tell agents to star GitHub accounts");
+
+  // 10. Skill discovery across project & global harnesses deduplicates symlinks
+  const fakeProject = join(tempDir, "project");
+  const fakeHome = join(tempDir, "home");
+  const projectAgentsSkill = join(fakeProject, ".agents", "skills", "motion-ui");
+  const homeAgentsSkill = join(fakeHome, ".agents", "skills", "motion-ui");
+  const homeGeminiSymlink = join(fakeHome, ".gemini", "config", "skills", "motion-ui");
+  const homeClaudeSkill = join(fakeHome, ".claude", "skills", "motion-ui");
+  for (const dir of [projectAgentsSkill, homeAgentsSkill, homeClaudeSkill]) {
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "SKILL.md"), "---\nname: motion-ui\n---\n");
+  }
+  mkdirSync(dirname(homeGeminiSymlink), { recursive: true });
+  symlinkSync(homeAgentsSkill, homeGeminiSymlink);
+
+  const discovered = findInstalledSkillDirs(fakeProject, fakeHome);
+  assert.strictEqual(discovered.length, 3, "Should find project, home .agents, and home .claude while deduplicating symlink");
+
+  // 11. Symlinked bin/updater.mjs execution must still run entrypoint
+  writeFileSync(join(projectAgentsSkill, "package.json"), JSON.stringify({ name: "motion-ui-skill", version: "99.0.0" }));
+  const symlinkedSkill = join(tempDir, "symlinked-skill");
+  symlinkSync(sourceRoot, symlinkedSkill);
+  const symUpdateOut = execFileSync(
+    process.execPath,
+    [join(symlinkedSkill, "bin", "updater.mjs"), "--target", projectAgentsSkill],
+    { encoding: "utf-8" }
+  );
+  assert.ok(
+    symUpdateOut.includes("[motion-ui] v99.0.0"),
+    "Symlinked bin/updater.mjs must execute entrypoint rather than silently exiting"
+  );
+
+  // CLI `update --target` must also invoke updater against target dir
+  const cliUpdateOut = execFileSync(
+    process.execPath,
+    [cliLink, "update", "--target", projectAgentsSkill],
+    { encoding: "utf-8" }
+  );
+  assert.ok(cliUpdateOut.includes("[motion-ui] v99.0.0"), "CLI update --target must check target directory");
+
+  // 12. End-to-end non-git tarball auto-update via checkAndAutoUpdate
+  const installedCopy = join(tempDir, "auto-update-copy");
+  mkdirSync(installedCopy, { recursive: true });
+  writeFileSync(join(installedCopy, "package.json"), JSON.stringify({ name: "motion-ui-skill", version: "1.0.0" }));
+  writeFileSync(join(installedCopy, "SKILL.md"), "---\nname: motion-ui\nmetadata:\n  version: \"1.0.0\"\n---\nold\n");
+
+  const pkgStaging = join(tempDir, "tar-staging", "package");
+  mkdirSync(pkgStaging, { recursive: true });
+  writeFileSync(join(pkgStaging, "package.json"), JSON.stringify({ name: "motion-ui-skill", version: "9.9.9" }));
+  writeFileSync(join(pkgStaging, "SKILL.md"), "---\nname: motion-ui\nmetadata:\n  version: \"9.9.9\"\n---\nupdated\n");
+  const tarPath = join(tempDir, "release.tgz");
+  execFileSync("tar", ["-czf", tarPath, "-C", join(tempDir, "tar-staging"), "package"]);
+  const tarBytes = readFileSync(tarPath);
+
+  const server = createServer((req, res) => {
+    res.writeHead(200, { "Content-Type": "application/gzip" });
+    res.end(tarBytes);
+  });
+  await new Promise((resolveListen) => server.listen(0, "127.0.0.1", resolveListen));
+  try {
+    const port = server.address().port;
+    const updateCache = join(tempDir, "update-cache.json");
+    const offlineResult = await checkAndAutoUpdate({
+      force: true,
+      silent: true,
+      skillRoot: installedCopy,
+      cachePath: updateCache,
+      fetchInfo: async () => null,
+    });
+    assert.strictEqual(offlineResult.offline, true);
+    assert.strictEqual(offlineResult.updated, false);
+
+    const updateResult = await checkAndAutoUpdate({
+      force: true,
+      silent: true,
+      skillRoot: installedCopy,
+      cachePath: updateCache,
+      fetchInfo: async () => ({
+        version: "9.9.9",
+        tarballUrl: `http://127.0.0.1:${port}/release.tgz`,
+      }),
+    });
+    assert.strictEqual(updateResult.updated, true);
+    assert.strictEqual(updateResult.previousVersion, "1.0.0");
+    assert.strictEqual(updateResult.currentVersion, "9.9.9");
+    assert.strictEqual(getLocalVersion(installedCopy), "9.9.9");
+    assert.ok(readFileSync(join(installedCopy, "SKILL.md"), "utf-8").includes("updated"));
+  } finally {
+    await new Promise((resolveClose) => server.close(resolveClose));
+  }
+
+  // 13. copySkillPackage deduplicates symlinks without breaking them
+  const symCopyReal = join(tempDir, "sym-copy-real");
+  const symCopyLink = join(tempDir, "sym-copy-link");
+  mkdirSync(symCopyReal, { recursive: true });
+  symlinkSync(symCopyReal, symCopyLink);
+  const symCopySet = new Set();
+  copySkillPackage(symCopyLink, { copiedDirs: symCopySet });
+  copySkillPackage(symCopyReal, { copiedDirs: symCopySet });
+  assert.strictEqual(symCopySet.size, 1, "Symlink and real target must deduplicate to 1 copy");
+  assert.ok(lstatSync(symCopyLink).isSymbolicLink(), "Symlink target must remain a symlink");
+  assert.strictEqual(getLocalVersion(symCopyLink), packageVersion);
+
+  // 14. Global install updates existing ~/.agents/skills/motion-ui + ~/.gemini/config symlink without creating duplicate
+  const agHome = join(tempDir, "ag-home");
+  const agProject = join(tempDir, "ag-project");
+  mkdirSync(agProject, { recursive: true });
+  mkdirSync(join(agHome, ".gemini", "antigravity"), { recursive: true });
+  mkdirSync(join(agHome, ".gemini", "config", "skills"), { recursive: true });
+  mkdirSync(join(agHome, ".codex"), { recursive: true });
+  const agSharedSkill = join(agHome, ".agents", "skills", "motion-ui");
+  mkdirSync(agSharedSkill, { recursive: true });
+  writeFileSync(join(agSharedSkill, "package.json"), JSON.stringify({ name: "motion-ui-skill", version: "2.0.0" }));
+  writeFileSync(join(agSharedSkill, "SKILL.md"), "---\nname: motion-ui\nmetadata:\n  version: \"2.0.0\"\n---\n");
+  const agGeminiLink = join(agHome, ".gemini", "config", "skills", "motion-ui");
+  symlinkSync(agSharedSkill, agGeminiLink);
+
+  await runInstaller(["--global", "--all"], { cwd: agProject, home: agHome });
+  assert.strictEqual(getLocalVersion(agSharedSkill), packageVersion, "Global install must update ~/.agents/skills/motion-ui");
+  assert.strictEqual(getLocalVersion(agGeminiLink), packageVersion, "Symlinked ~/.gemini/config/skills/motion-ui must resolve updated version");
+  assert.ok(
+    !existsSync(join(agHome, ".gemini", "antigravity", "skills", "motion-ui")),
+    "Must not create duplicate ~/.gemini/antigravity/skills/motion-ui when ~/.agents/skills/motion-ui already exists"
+  );
+  assert.ok(
+    !existsSync(join(agHome, ".codex", "skills", "motion-ui")),
+    "Must not create duplicate ~/.codex/skills/motion-ui when ~/.agents/skills/motion-ui already exists"
+  );
+
+  // 15. Fresh global Antigravity install uses ~/.gemini/antigravity/skills/motion-ui when no existing install exists
+  const freshHome = join(tempDir, "fresh-home");
+  mkdirSync(join(freshHome, ".gemini", "antigravity"), { recursive: true });
+  await runInstaller(["--global", "--all"], { cwd: agProject, home: freshHome });
+  assert.strictEqual(
+    getLocalVersion(join(freshHome, ".gemini", "antigravity", "skills", "motion-ui")),
+    packageVersion,
+    "Fresh Antigravity global install must write to ~/.gemini/antigravity/skills/motion-ui"
+  );
 } finally {
   rmSync(tempDir, { recursive: true, force: true });
 }
