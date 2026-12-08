@@ -7,10 +7,10 @@
  */
 
 import { existsSync, readFileSync, writeFileSync, rmSync, realpathSync } from "fs";
-import { join, dirname, resolve } from "path";
+import { join, dirname, resolve, sep } from "path";
 import { fileURLToPath } from "url";
 import { tmpdir, homedir } from "os";
-import { execFileSync, execSync } from "child_process";
+import { execFileSync } from "child_process";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -93,27 +93,23 @@ export async function fetchUpstreamInfo(timeoutMs = 2500) {
 
   if (!npmVersion && !ghVersion) return null;
 
+  const npmTarball = npmData?.dist?.tarball || null;
   if (npmVersion && (!ghVersion || compareSemver(npmVersion, ghVersion) >= 0)) {
+    const sameAsGh = Boolean(ghVersion && compareSemver(npmVersion, ghVersion) === 0);
+    const primary = npmTarball || (sameAsGh ? GITHUB_TARBALL_URL : null);
+    if (!primary) return null;
     return {
       version: npmVersion,
-      tarballUrl: npmData?.dist?.tarball || GITHUB_TARBALL_URL,
-      fallbackTarballUrl: GITHUB_TARBALL_URL,
+      tarballUrl: primary,
+      fallbackTarballUrl: sameAsGh && primary !== GITHUB_TARBALL_URL ? GITHUB_TARBALL_URL : null,
     };
   }
 
   return {
     version: ghVersion,
     tarballUrl: GITHUB_TARBALL_URL,
-    fallbackTarballUrl: npmData?.dist?.tarball || null,
+    fallbackTarballUrl: null,
   };
-}
-
-/**
- * Fetch latest version string from upstream with a strict timeout using native fetch.
- */
-export async function fetchUpstreamVersion(timeoutMs = 2500) {
-  const info = await fetchUpstreamInfo(timeoutMs);
-  return info?.version || null;
 }
 
 /**
@@ -182,11 +178,11 @@ export function readCache(cachePath = CACHE_FILE) {
 /**
  * Save update check result to cache.
  */
-export function writeCache(latestVersion, cachePath = CACHE_FILE, extra = {}) {
+export function writeCache(latestVersion, cachePath = CACHE_FILE) {
   try {
     writeFileSync(
       cachePath,
-      JSON.stringify({ timestamp: Date.now(), latestVersion, ...extra }, null, 2) + "\n"
+      JSON.stringify({ timestamp: Date.now(), latestVersion }, null, 2) + "\n"
     );
   } catch {
     // Ignore cache write failures
@@ -217,7 +213,7 @@ export async function applyUpdate(skillRoot = SKILL_ROOT, options = {}) {
   const isGit = existsSync(join(skillRoot, ".git"));
   if (isGit) {
     try {
-      execSync("git pull --ff-only", { cwd: skillRoot, stdio: "pipe", timeout: 20000 });
+      execFileSync("git", ["pull", "--ff-only"], { cwd: skillRoot, stdio: "pipe", timeout: 20000 });
       return { success: true, method: "git" };
     } catch {
       return {
@@ -227,7 +223,7 @@ export async function applyUpdate(skillRoot = SKILL_ROOT, options = {}) {
     }
   }
 
-  const urls = [tarballUrl, fallbackTarballUrl].filter(Boolean);
+  const urls = [...new Set([tarballUrl, fallbackTarballUrl].filter(Boolean))];
   const tempTar = join(tmpdir(), `motion-ui-update-${Date.now()}-${Math.random().toString(36).slice(2)}.tgz`);
 
   let lastError = "Failed to apply update";
@@ -259,10 +255,8 @@ export async function checkAndAutoUpdate(options = {}) {
     force = false,
     silent = false,
     skillRoot = SKILL_ROOT,
-    fetchVersion = null,
-    fetchInfo = null,
+    fetchInfo = fetchUpstreamInfo,
     cachePath = CACHE_FILE,
-    applyFn = applyUpdate,
   } = options;
   const currentVersion = getLocalVersion(skillRoot);
 
@@ -276,15 +270,7 @@ export async function checkAndAutoUpdate(options = {}) {
     }
   }
 
-  let info = null;
-  if (fetchInfo) {
-    info = await fetchInfo();
-  } else if (fetchVersion) {
-    const version = await fetchVersion();
-    info = version ? { version, tarballUrl: GITHUB_TARBALL_URL } : null;
-  } else {
-    info = await fetchUpstreamInfo();
-  }
+  const info = await fetchInfo();
 
   const latestVersion = info?.version || null;
   if (!latestVersion) {
@@ -298,7 +284,7 @@ export async function checkAndAutoUpdate(options = {}) {
     console.log(`\n🔄 [motion-ui] New version available: v${latestVersion} (installed: v${currentVersion})`);
     console.log(`⏳ Auto-updating ${skillRoot}...`);
 
-    const result = await applyFn(skillRoot, {
+    const result = await applyUpdate(skillRoot, {
       tarballUrl: info.tarballUrl,
       fallbackTarballUrl: info.fallbackTarballUrl,
     });
@@ -327,29 +313,44 @@ export function isExecutedDirectly(metaUrl = import.meta.url) {
   }
 }
 
-if (isExecutedDirectly()) {
-  const args = process.argv.slice(2);
+export async function runUpdateCli(args = [], skillRoot = SKILL_ROOT) {
   const force = args.includes("--force") || args.includes("-f");
   const silent = args.includes("--silent") || args.includes("-s");
   const updateAll = args.includes("--all");
   const targetIdx = args.indexOf("--target");
   const targetDir = targetIdx !== -1 && args[targetIdx + 1] ? resolve(args[targetIdx + 1]) : null;
 
-  (async () => {
-    if (targetDir) {
-      await checkAndAutoUpdate({ force, silent, skillRoot: targetDir });
-      return;
+  if (targetDir) {
+    await checkAndAutoUpdate({ force, silent, skillRoot: targetDir });
+    return;
+  }
+
+  const isEphemeralPackage =
+    skillRoot.includes(`${sep}node_modules${sep}`) || skillRoot.includes(`${sep}_npx${sep}`);
+
+  if (isEphemeralPackage || updateAll) {
+    const targets = findInstalledSkillDirs();
+    if (!isEphemeralPackage && existsSync(join(skillRoot, "SKILL.md"))) {
+      const realRoot = realpathSync(skillRoot);
+      if (!targets.includes(realRoot)) targets.unshift(realRoot);
     }
-    if (updateAll) {
-      const dirs = findInstalledSkillDirs();
-      const targets = dirs.length ? dirs : [SKILL_ROOT];
-      for (const dir of targets) {
-        await checkAndAutoUpdate({ force, silent, skillRoot: dir });
+    if (targets.length === 0) {
+      if (!silent) {
+        console.log("No installed motion-ui skill directories found. Run `npx motion-ui-skill` to install.");
       }
       return;
     }
-    await checkAndAutoUpdate({ force, silent, skillRoot: SKILL_ROOT });
-  })()
+    for (const dir of targets) {
+      await checkAndAutoUpdate({ force, silent, skillRoot: dir });
+    }
+    return;
+  }
+
+  await checkAndAutoUpdate({ force, silent, skillRoot });
+}
+
+if (isExecutedDirectly()) {
+  runUpdateCli(process.argv.slice(2))
     .then(() => process.exit(0))
     .catch((err) => {
       console.error(`Update check error: ${err.message}`);

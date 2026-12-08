@@ -14,7 +14,15 @@ import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import { execFileSync } from "child_process";
 import { createServer } from "http";
-import { compareSemver, getLocalVersion, readCache, writeCache, findInstalledSkillDirs, checkAndAutoUpdate } from "../bin/updater.mjs";
+import {
+  compareSemver,
+  getLocalVersion,
+  readCache,
+  writeCache,
+  findInstalledSkillDirs,
+  checkAndAutoUpdate,
+  fetchUpstreamInfo,
+} from "../bin/updater.mjs";
 import { upsertRuleContent, copySkillPackage, AI_HARNESSES, runInstaller } from "../bin/installer.mjs";
 import { copyComponentFiles, safePath } from "../bin/index.mjs";
 
@@ -296,6 +304,50 @@ try {
     packageVersion,
     "Fresh Antigravity global install must write to ~/.gemini/antigravity/skills/motion-ui"
   );
+
+  // 16. fetchUpstreamInfo never falls back to older tarball or duplicates identical URL
+  const origFetch = globalThis.fetch;
+  try {
+    const mockFetch = (npmBody, ghBody) => async (url) => ({
+      ok: true,
+      json: async () => (url.includes("registry.npmjs.org") ? npmBody : ghBody),
+    });
+
+    globalThis.fetch = mockFetch(
+      { version: "2.9.0", dist: { tarball: "https://registry.npmjs.org/motion-ui-skill/-/motion-ui-skill-2.9.0.tgz" } },
+      { version: "3.0.0" }
+    );
+    const ghAhead = await fetchUpstreamInfo();
+    assert.strictEqual(ghAhead.version, "3.0.0");
+    assert.strictEqual(ghAhead.tarballUrl, "https://codeload.github.com/Rkj0123/motion-ui-skill/tar.gz/main");
+    assert.strictEqual(ghAhead.fallbackTarballUrl, null, "Must not fall back to older npm tarball when GitHub is newer");
+
+    globalThis.fetch = mockFetch(
+      { version: "3.0.0", dist: { tarball: "https://registry.npmjs.org/motion-ui-skill/-/motion-ui-skill-3.0.0.tgz" } },
+      { version: "2.9.0" }
+    );
+    const npmAhead = await fetchUpstreamInfo();
+    assert.strictEqual(npmAhead.version, "3.0.0");
+    assert.strictEqual(npmAhead.tarballUrl, "https://registry.npmjs.org/motion-ui-skill/-/motion-ui-skill-3.0.0.tgz");
+    assert.strictEqual(npmAhead.fallbackTarballUrl, null, "Must not fall back to older GitHub tarball when npm is newer");
+
+    globalThis.fetch = mockFetch(
+      { version: "3.0.0", dist: { tarball: "https://registry.npmjs.org/motion-ui-skill/-/motion-ui-skill-3.0.0.tgz" } },
+      { version: "3.0.0" }
+    );
+    const matched = await fetchUpstreamInfo();
+    assert.strictEqual(matched.version, "3.0.0");
+    assert.strictEqual(matched.tarballUrl, "https://registry.npmjs.org/motion-ui-skill/-/motion-ui-skill-3.0.0.tgz");
+    assert.strictEqual(matched.fallbackTarballUrl, "https://codeload.github.com/Rkj0123/motion-ui-skill/tar.gz/main");
+
+    globalThis.fetch = mockFetch({ version: "3.0.0" }, { version: "3.0.0" });
+    const noNpmTar = await fetchUpstreamInfo();
+    assert.strictEqual(noNpmTar.version, "3.0.0");
+    assert.strictEqual(noNpmTar.tarballUrl, "https://codeload.github.com/Rkj0123/motion-ui-skill/tar.gz/main");
+    assert.strictEqual(noNpmTar.fallbackTarballUrl, null, "Must not duplicate identical fallback URL");
+  } finally {
+    globalThis.fetch = origFetch;
+  }
 } finally {
   rmSync(tempDir, { recursive: true, force: true });
 }

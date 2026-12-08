@@ -84,12 +84,6 @@ function canonicalizePath(targetDir) {
   return join(canonicalizePath(parent), basename(abs));
 }
 
-const canonicalCopySets = new WeakMap();
-
-/**
- * Safely copy the skill package into the target directory.
- * Returns true if files were copied, false if skipped (dry-run or deduplicated).
- */
 export function copySkillPackage(targetDir, options = {}) {
   const { dryRun = false, copiedDirs } = options;
   if (dryRun) return false;
@@ -98,16 +92,10 @@ export function copySkillPackage(targetDir, options = {}) {
   const canonTarget = canonicalizePath(absTarget);
 
   if (copiedDirs) {
-    let canonSet = canonicalCopySets.get(copiedDirs);
-    if (!canonSet) {
-      canonSet = new Set(Array.from(copiedDirs, (d) => canonicalizePath(d)));
-      canonicalCopySets.set(copiedDirs, canonSet);
-    }
-    if (copiedDirs.has(absTarget) || canonSet.has(canonTarget)) {
+    if (copiedDirs.has(absTarget) || [...copiedDirs].some((d) => canonicalizePath(d) === canonTarget)) {
       return false;
     }
     copiedDirs.add(absTarget);
-    canonSet.add(canonTarget);
   }
 
   if (!existsSync(canonTarget)) {
@@ -451,14 +439,6 @@ export async function runInstaller(args = [], options = {}) {
   const installOpts = { dryRun: isDryRun, copiedDirs };
 
   if (detected.length === 0) {
-    if (isGlobal && existingGlobalDirs.length > 0) {
-      for (const dir of existingGlobalDirs) {
-        copySkillPackage(dir, installOpts);
-        console.log(c("green", "  ✓ Refreshed existing global skill") + c("dim", ` → ${dir}`));
-      }
-      return;
-    }
-
     console.log(c("yellow", "  No specific AI harnesses detected in current workspace."));
     console.log(c("dim", "  Installing to universal standard: .agents/skills/motion-ui/"));
     console.log();
@@ -466,11 +446,6 @@ export async function runInstaller(args = [], options = {}) {
     if (!isDryRun) {
       copySkillPackage(defaultDest, installOpts);
       console.log(c("green", "  ✓ Universal Skill") + c("dim", ` → ${defaultDest}`));
-      for (const dir of existingProjectDirs) {
-        if (copySkillPackage(dir, installOpts)) {
-          console.log(c("green", "  ✓ Synced existing project skill") + c("dim", ` → ${dir}`));
-        }
-      }
       console.log();
       console.log(c("dim", "  Free & MIT: https://github.com/Rkj0123/motion-ui-skill (★ star to bookmark)"));
     }

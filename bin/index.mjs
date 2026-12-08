@@ -10,11 +10,11 @@
  * - motion-ui-skill add <slug> (installs component into project)
  */
 
-import { existsSync, readFileSync, mkdirSync, writeFileSync, lstatSync, realpathSync } from "fs";
+import { existsSync, readFileSync, mkdirSync, writeFileSync, lstatSync } from "fs";
 import { join, dirname, resolve, isAbsolute, sep } from "path";
 import { fileURLToPath } from "url";
 import { runInstaller } from "./installer.mjs";
-import { checkAndAutoUpdate, findInstalledSkillDirs, getLocalVersion } from "./updater.mjs";
+import { getLocalVersion, isExecutedDirectly, runUpdateCli } from "./updater.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -214,41 +214,9 @@ async function main() {
       await runInstaller(args.slice(1));
       break;
     case "update":
-    case "check-update": {
-      const force = args.includes("--force") || args.includes("-f");
-      const silent = args.includes("--silent") || args.includes("-s");
-      const updateAll = args.includes("--all");
-      const targetIdx = args.indexOf("--target");
-      const targetDir = targetIdx !== -1 && args[targetIdx + 1] ? resolve(args[targetIdx + 1]) : null;
-
-      if (targetDir) {
-        await checkAndAutoUpdate({ force, silent, skillRoot: targetDir });
-        break;
-      }
-
-      const isEphemeralPackage =
-        SKILL_ROOT.includes(`${sep}node_modules${sep}`) || SKILL_ROOT.includes(`${sep}_npx${sep}`);
-
-      if (isEphemeralPackage || updateAll) {
-        const targets = findInstalledSkillDirs();
-        if (!isEphemeralPackage && existsSync(join(SKILL_ROOT, "SKILL.md"))) {
-          const realRoot = realpathSync(SKILL_ROOT);
-          if (!targets.includes(realRoot)) targets.unshift(realRoot);
-        }
-        if (targets.length === 0) {
-          if (!silent) {
-            console.log("No installed motion-ui skill directories found. Run `npx motion-ui-skill` to install.");
-          }
-          break;
-        }
-        for (const dir of targets) {
-          await checkAndAutoUpdate({ force, silent, skillRoot: dir });
-        }
-      } else {
-        await checkAndAutoUpdate({ force, silent, skillRoot: SKILL_ROOT });
-      }
+    case "check-update":
+      await runUpdateCli(args.slice(1), SKILL_ROOT);
       break;
-    }
     case "search":
       handleSearch(args[1]);
       break;
@@ -265,7 +233,7 @@ async function main() {
   }
 }
 
-if (process.argv[1] && realpathSync(process.argv[1]) === __filename) {
+if (isExecutedDirectly(import.meta.url)) {
   main().catch((err) => {
     console.error("Error:", err.message);
     process.exit(1);
