@@ -2,8 +2,8 @@
 name: motion-ui
 description: >-
   Production-ready animated UI component library for React and Next.js built with Motion (Framer Motion),
-  WebGL2 Liquid Glass, and Tailwind CSS. Includes 636 interactive components across 12 categories:
-  Liquid Glass (19), AI Agents (28), Buttons & Actions (83), Inputs & Forms (83), Navigation & Overlays (79), Cards & Widgets (70), Text & Numbers (30), Feedback & Loaders (50), Data & Charts (42), Backgrounds & Shaders (42), Media, Mockups & Social (52), Page Blocks (58). Supports 6 aesthetic style presets (minimal, origin, enterprise, glow, ios, brutalist).
+  WebGL2 Liquid Glass, and Tailwind CSS. Includes 638 interactive components across 12 categories:
+  Liquid Glass (21), AI Agents (28), Buttons & Actions (83), Inputs & Forms (83), Navigation & Overlays (79), Cards & Widgets (70), Text & Numbers (30), Feedback & Loaders (50), Data & Charts (42), Backgrounds & Shaders (42), Media, Mockups & Social (52), Page Blocks (58). Supports 6 aesthetic style presets (minimal, origin, enterprise, glow, ios, brutalist).
   Includes local Codex installation instructions, comprehensive design system guides, and an AI-agent install prompt.
 license: MIT
 metadata:
@@ -13,11 +13,13 @@ metadata:
 
 # Motion UI Skill
 
-> Complete offline repository of **636 production-ready animated UI components** for React and Next.js, built with **Motion** (`motion/react` / `framer-motion`), **WebGL2 Liquid Glass**, and **Tailwind CSS**.
+> Complete offline repository of **638 production-ready animated UI components** for React and Next.js, built with **Motion** (`motion/react` / `framer-motion`), **WebGL2 Liquid Glass**, and **Tailwind CSS**.
 
 This skill is **self-contained and offline-first** for the bundled components. All source code, shared animation utilities, hooks, physics tokens, component guides, and Codex setup instructions exist directly in this repository.
 
 ---
+
+To design a new component for the Liquid Glass collection, use the [liquid-glass authoring skill](./skills/liquid-glass-author/SKILL.md).
 
 ## Architecture & Shared Foundation
 
@@ -119,7 +121,7 @@ When the user asks for any animated component, liquid glass surface, UI widget, 
    *(If running from a project without `<skill-dir>`, run `npx --yes motion-ui-skill@latest update --silent` to update all detected project and global installs.)*
    If the updater reports that a new version was applied, re-read `<skill-dir>/SKILL.md` and `<skill-dir>/catalog.json` before proceeding.
 
-1. **Locate the Component**: Find the matching component from the 636 components listed in the catalog below or in [`catalog.json`](./catalog.json).
+1. **Locate the Component**: Find the matching component from the 638 components listed in the catalog below or in [`catalog.json`](./catalog.json).
 2. **Read Component Source & Docs**:
    - Inspect the `Primary File` path in the matching catalog entry.
    - Read the `doc_path` file from that same catalog entry for props, variants, and examples.
@@ -145,15 +147,16 @@ Live component previews: https://blacknest.dev/motion/c/<slug>
 
 ---
 
-## Component Catalog (636 Components across 12 Categories)
+## Component Catalog (638 Components across 12 Categories)
 
-### Category 1: Liquid Glass (19 Components)
+### Category 1: Liquid Glass (21 Components)
 WebGL2-refracted liquid glass controls, overlays, surfaces, and page sweeps.
 
 | Component | Slug | Description | Dependencies | Primary File | Docs |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Glass Accordion** | `glass-accordion` | Glass pills that morph into cards or a stack of glass tiles that part smoothly to reveal each section. | `@ui-sdk/core`, `@ui-sdk/react` | [`components/liquid-glass/glass-accordion.tsx`](components/liquid-glass/glass-accordion.tsx) | [Guide](references/liquid-glass/glass-accordion.md) |
 | **Glass Action Button** | `glass-action-button` | An async action button whose arrow droplet melts into the body on press and stays merged. | `react-dom` | [`components/liquid-glass/glass-action-button.tsx`](components/liquid-glass/glass-action-button.tsx) | [Guide](references/liquid-glass/glass-action-button.md) |
+| **Glass Animated Badge** | `glass-animated-badge` | A refracting status capsule with six states, animated icon and label changes, and a still reduced-motion presentation. | `lucide-react`, `motion` | [`components/liquid-glass/glass-animated-badge.tsx`](components/liquid-glass/glass-animated-badge.tsx) | [Guide](references/liquid-glass/glass-animated-badge.md) |
 | **Glass Badge** | `glass-badge` | A small tinted glass drop with text flowing continuously beneath a refracting rim. | None (core) | [`components/liquid-glass/glass-badge.tsx`](components/liquid-glass/glass-badge.tsx) | [Guide](references/liquid-glass/glass-badge.md) |
 | **Glass Button** | `glass-button` | A button made of WebGL2 liquid glass that swells under the pointer and bends the page behind it. | `@ui-sdk/core`, `@ui-sdk/react` | [`components/liquid-glass/glass-button.tsx`](components/liquid-glass/glass-button.tsx) | [Guide](references/liquid-glass/glass-button.md) |
 | **Glass Button Group** | `glass-button-group` | Related toolbar actions sharing one body of glass and a single lens with hover label reveals. | `@ui-sdk/core`, `@ui-sdk/react` | [`components/liquid-glass/glass-button-group.tsx`](components/liquid-glass/glass-button-group.tsx) | [Guide](references/liquid-glass/glass-button-group.md) |
@@ -170,6 +173,7 @@ WebGL2-refracted liquid glass controls, overlays, surfaces, and page sweeps.
 | **Glass Sweep** | `glass-sweep` | A WebGL2 View Transition wave or colour band that sweeps across the screen as one state turns into the next. | None (core) | [`components/liquid-glass/glass-sweep.ts`](components/liquid-glass/glass-sweep.ts) | [Guide](references/liquid-glass/glass-sweep.md) |
 | **Glass Switch** | `glass-switch` | An on/off toggle whose frosted knob swells into a clear lens while crossing or flicking across the track. | `@ui-sdk/core`, `@ui-sdk/react` | [`components/liquid-glass/controls/Switch.tsx`](components/liquid-glass/controls/Switch.tsx) | [Guide](references/liquid-glass/glass-switch.md) |
 | **Glass Tabs** | `glass-tabs` | A segmented control whose active selection travels across options as a magnifying glass lens. | `@ui-sdk/core`, `@ui-sdk/react` | [`components/liquid-glass/glass-tabs.tsx`](components/liquid-glass/glass-tabs.tsx) | [Guide](references/liquid-glass/glass-tabs.md) |
+| **Glass Tilt Card** | `glass-tilt-card` | A frosted card that tilts toward the pointer, catches a moving highlight and springs back to rest. | `motion` | [`components/liquid-glass/glass-tilt-card.tsx`](components/liquid-glass/glass-tilt-card.tsx) | [Guide](references/liquid-glass/glass-tilt-card.md) |
 | **Glass Toaster** | `glass-toaster` | Stacked liquid glass toast notifications whose arrival gently pulls the page before settling. | `@ui-sdk/core`, `@ui-sdk/react`, `react-dom` | [`components/liquid-glass/glass-toast.tsx`](components/liquid-glass/glass-toast.tsx) | [Guide](references/liquid-glass/glass-toaster.md) |
 
 ---

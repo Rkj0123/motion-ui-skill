@@ -1,6 +1,6 @@
 # Motion UI
 
-636 animated React and Next.js components across 12 categories, built with Motion, WebGL2 Liquid Glass, and Tailwind CSS, MIT licensed. Copy the source, or run `npx motion-ui-skill`.
+638 animated React and Next.js components across 12 categories, built with Motion, WebGL2 Liquid Glass, and Tailwind CSS, MIT licensed. Copy the source, or run `npx motion-ui-skill`.
 
 **Live site:** https://blacknest.dev/motion/
 
@@ -8,7 +8,7 @@
 
 | Category | Count | What is in it |
 | :--- | ---: | :--- |
-| Liquid Glass | 19 | WebGL2-refracted liquid glass controls, overlays, surfaces, and page sweeps. |
+| Liquid Glass | 21 | WebGL2-refracted liquid glass controls, overlays, surfaces, and page sweeps. |
 | AI Agents | 28 | Conversational AI surfaces: messages, prompt composers, approvals, code blocks, diffs, and streaming activity. |
 | Buttons & Actions | 83 | Tactile 3D keys, magnetic CTAs, hold/slide confirmations, button groups, and micro-action controls. |
 | Inputs & Forms | 83 | Text fields, selects, comboboxes, sliders, switches, checkboxes, OTP inputs, date pickers, and forms. |
@@ -125,7 +125,9 @@ transforms on touch devices. Shared springs and curves live in [`lib/ease.ts`](.
 
 ## Catalogue
 
-The full component list is in [SKILL.md](./SKILL.md#component-catalog-636-components) and [catalog.json](./catalog.json). `catalog.json` holds the same entries in machine-readable form, including every component's file list, dependencies and guide path.
+The full component list is in [SKILL.md](./SKILL.md#component-catalog-638-components) and [catalog.json](./catalog.json). `catalog.json` holds the same entries in machine-readable form, including every component's file list, dependencies and guide path.
+
+The [liquid-glass authoring skill](./skills/liquid-glass-author/SKILL.md) explains how to extend the collection.
 
 Design and motion guides are in [`references/guides/`](./references/guides/).
 

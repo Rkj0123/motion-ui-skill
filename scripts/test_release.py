@@ -120,7 +120,7 @@ def main():
         paths = {item["path"] for item in json.loads(packed.stdout)[0]["files"]}
         if any("__pycache__" in path or path.endswith(".pyc") for path in paths):
             raise AssertionError("npm package includes generated Python cache files")
-        for relative in ("icons/brands/producthunt.tsx", "data/styles.csv", "prompts/install-motion-ui.md", "evals/catalog_eval.py", "test/test_installer.mjs"):
+        for relative in ("skills/liquid-glass-author/SKILL.md", "skills/liquid-glass-author/references/collection.md", "icons/brands/producthunt.tsx", "data/styles.csv", "prompts/install-motion-ui.md", "evals/catalog_eval.py", "test/test_installer.mjs"):
             if relative not in paths:
                 raise AssertionError(f"npm package is missing {relative}")
 

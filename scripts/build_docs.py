@@ -96,6 +96,8 @@ This skill is **self-contained and offline-first** for the bundled components. A
 
 ---
 
+To design a new component for the Liquid Glass collection, use the [liquid-glass authoring skill](./skills/liquid-glass-author/SKILL.md).
+
 ## Architecture & Shared Foundation
 
 All components in this skill share a clean, high-performance foundation located in [`lib/`](./lib) (and [`components/liquid-glass/`](./components/liquid-glass) for WebGL2 Liquid Glass):
@@ -404,6 +406,8 @@ transforms on touch devices. Shared springs and curves live in [`lib/ease.ts`](.
 ## Catalogue
 
 The full component list is in [SKILL.md](./SKILL.md#component-catalog-{total_count}-components) and [catalog.json](./catalog.json). `catalog.json` holds the same entries in machine-readable form, including every component's file list, dependencies and guide path.
+
+The [liquid-glass authoring skill](./skills/liquid-glass-author/SKILL.md) explains how to extend the collection.
 
 Design and motion guides are in [`references/guides/`](./references/guides/).
 

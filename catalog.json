@@ -15293,6 +15293,65 @@
       ],
       "doc_path": "references/liquid-glass/glass-toaster.md"
     },
+    "glass-tilt-card": {
+      "slug": "glass-tilt-card",
+      "name": "Glass Tilt Card",
+      "category": "liquid-glass",
+      "verb": "Tilt",
+      "featured": true,
+      "description": "A frosted card that tilts toward the pointer, catches a moving highlight and springs back to rest.",
+      "dependencies": [
+        "motion",
+        "react"
+      ],
+      "component_files": [
+        "components/liquid-glass/glass-tilt-card.tsx"
+      ],
+      "util_files": [
+        "lib/hooks/use-motion-preference.ts",
+        "lib/ease.ts",
+        "lib/hooks/use-hover-capable.ts",
+        "components/liquid-glass/glass-card.tsx",
+        "components/liquid-glass/glass-layer.tsx",
+        "components/liquid-glass/dom-snapshot.ts",
+        "components/liquid-glass/engine.ts"
+      ],
+      "preview_files": [
+        "components/previews/liquid-glass/glass-tilt-card.preview.tsx"
+      ],
+      "doc_path": "references/liquid-glass/glass-tilt-card.md"
+    },
+    "glass-animated-badge": {
+      "slug": "glass-animated-badge",
+      "name": "Glass Animated Badge",
+      "category": "liquid-glass",
+      "verb": "Shift",
+      "featured": true,
+      "description": "A refracting status capsule with six states, animated icon and label changes, and a still reduced-motion presentation.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "react",
+        "tailwind-merge"
+      ],
+      "component_files": [
+        "components/liquid-glass/glass-animated-badge.tsx"
+      ],
+      "util_files": [
+        "components/motion/animated-badge.tsx",
+        "lib/utils.ts",
+        "lib/hooks/use-motion-preference.ts",
+        "lib/ease.ts",
+        "components/liquid-glass/glass-layer.tsx",
+        "components/liquid-glass/dom-snapshot.ts",
+        "components/liquid-glass/engine.ts"
+      ],
+      "preview_files": [
+        "components/previews/liquid-glass/glass-animated-badge.preview.tsx"
+      ],
+      "doc_path": "references/liquid-glass/glass-animated-badge.md"
+    },
     "glass-sweep": {
       "slug": "glass-sweep",
       "name": "Glass Sweep",

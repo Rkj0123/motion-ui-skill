@@ -2,7 +2,7 @@
 """
 Deterministic recategorization and Liquid Glass catalog builder for Motion UI.
 
-Redistributes all 617 existing components + 19 Liquid Glass components (636 total)
+Redistributes the existing components and the Liquid Glass collection
 into the 12 canonical categories, sets featured flags and Liquid Glass verbs, and
 validates completeness.
 
@@ -225,6 +225,20 @@ LIQUID_GLASS_SPECS = [
         "verb": "Arrive",
         "description": "Stacked liquid glass toast notifications whose arrival gently pulls the page before settling.",
         "entry": "components/liquid-glass/glass-toast.tsx",
+    },
+    {
+        "slug": "glass-tilt-card",
+        "name": "Glass Tilt Card",
+        "verb": "Tilt",
+        "description": "A frosted card that tilts toward the pointer, catches a moving highlight and springs back to rest.",
+        "entry": "components/liquid-glass/glass-tilt-card.tsx",
+    },
+    {
+        "slug": "glass-animated-badge",
+        "name": "Glass Animated Badge",
+        "verb": "Shift",
+        "description": "A refracting status capsule with six states, animated icon and label changes, and a still reduced-motion presentation.",
+        "entry": "components/liquid-glass/glass-animated-badge.tsx",
     },
     {
         "slug": "glass-sweep",
@@ -936,8 +950,9 @@ def collect_liquid_glass_closure(entry_rel: str) -> tuple[list[str], list[str]]:
         seen.append(rel)
         text = (ROOT / current).read_text(encoding="utf-8")
         for spec in stmt_re.findall(text) + dyn_re.findall(text):
-            if spec.startswith("."):
-                dep = resolve_relative_import(ROOT / current, spec)
+            if spec.startswith((".", "@/")):
+                dep = (resolve_relative_import(ROOT / current, spec) if spec.startswith(".")
+                       else resolve_relative_import(ROOT / "catalog.json", spec[2:]))
                 dep_rel = str(dep.as_posix())
                 if dep_rel not in seen:
                     queue.append(dep)
@@ -1025,21 +1040,21 @@ def main() -> int:
     updated = build_updated_catalog(original)
     counts = Counter(item["category"] for item in updated["components"].values())
 
-    if len(updated["components"]) != 636:
-        raise AssertionError(f"Expected 636 components, got {len(updated['components'])}")
+    if len(updated["components"]) != len(EXPLICIT_CATEGORY_MAP) + len(LIQUID_GLASS_SPECS):
+        raise AssertionError(f"Missing or duplicate component spec, got {len(updated['components'])}")
     if len(updated["categories"]) != 12:
         raise AssertionError(f"Expected 12 categories, got {len(updated['categories'])}")
-    if counts["liquid-glass"] != 19:
-        raise AssertionError(f"Expected 19 liquid-glass components, got {counts['liquid-glass']}")
+    if counts["liquid-glass"] != len(LIQUID_GLASS_SPECS):
+        raise AssertionError(f"Missing or duplicate liquid-glass spec, got {counts['liquid-glass']}")
 
     if args.check:
         if original != updated:
             print("catalog.json is out of date; run: python3 scripts/recategorize.py --write", file=sys.stderr)
             return 1
-        print("recategorize check PASS (636 components across 12 categories)")
+        print(f"recategorize check PASS ({len(updated['components'])} components across 12 categories)")
     else:
         CATALOG_PATH.write_text(json.dumps(updated, indent=2) + "\n", encoding="utf-8")
-        print("Wrote catalog.json (636 components across 12 categories):")
+        print(f"Wrote catalog.json ({len(updated['components'])} components across 12 categories):")
 
     for cat in CATEGORIES:
         print(f"  {cat['slug']:<14} {counts[cat['slug']]:>3}  {cat['name']}")

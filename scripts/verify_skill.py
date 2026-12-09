@@ -6,6 +6,8 @@ import re
 import sys
 from pathlib import Path
 
+from recategorize import EXPLICIT_CATEGORY_MAP, LIQUID_GLASS_SPECS
+
 
 ROOT = Path(__file__).resolve().parent.parent
 FORBIDDEN = ("b" + "eui", "starc" + "007/ui-components")
@@ -24,7 +26,8 @@ def main() -> int:
     category_slugs = [cat["slug"] for cat in categories]
     require(len(category_slugs) == 12, f"expected 12 categories, got {len(category_slugs)}")
     require(len(set(category_slugs)) == 12, "duplicate category slugs")
-    require(len(components) == 636, f"expected 636 components, got {len(components)}")
+    expected_glass = {spec["slug"] for spec in LIQUID_GLASS_SPECS}
+    require(set(components) == set(EXPLICIT_CATEGORY_MAP) | expected_glass, "catalogue does not match component specifications")
 
     orphan_categories = sorted(
         {item.get("category") for item in components.values()} - set(category_slugs)
@@ -35,7 +38,7 @@ def main() -> int:
         slug: sum(item.get("category") == slug for item in components.values())
         for slug in category_slugs
     }
-    require(actual_categories.get("liquid-glass") == 19, actual_categories.get("liquid-glass"))
+    require({slug for slug, item in components.items() if item.get("category") == "liquid-glass"} == expected_glass, "liquid-glass membership")
     for slug, count in actual_categories.items():
         require(count > 0, f"empty category: {slug}")
 
@@ -44,7 +47,8 @@ def main() -> int:
     require((ROOT / "THIRD_PARTY_LICENSES.md").is_file(), "THIRD_PARTY_LICENSES.md")
     require((ROOT / "lib/styles.ts").is_file(), "lib/styles.ts")
     require((ROOT / "references/guides/style-presets.md").is_file(), "style guide")
-    require(not list((ROOT / "skills").rglob("SKILL.md")), "nested skill entrypoint")
+    author_skill = ROOT / "skills/liquid-glass-author/SKILL.md"
+    require(set((ROOT / "skills").rglob("SKILL.md")) == {author_skill}, "liquid-glass authoring entrypoint")
     require(not list((ROOT / ".agents").rglob("SKILL.md")), "nested skill entrypoint")
 
     listed = []
