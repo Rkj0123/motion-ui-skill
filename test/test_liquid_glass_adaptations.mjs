@@ -95,9 +95,39 @@ try {
   const [first, second] = container.querySelectorAll('[aria-label="Export status"]');
   const button = (group, name) => [...group.querySelectorAll("button")].find(node => node.textContent.trim() === name || node.getAttribute("aria-label") === name);
   assert.equal(first.querySelectorAll("button").length, 6);
-  await act(() => button(first, "Failed").click());
-  assert.equal(container.querySelectorAll('[role="status"]')[0].textContent, "Failed");
-  assert.equal(button(first, "Failed").getAttribute("aria-pressed"), "true");
+  const lens = first.querySelector("[data-status-lens]");
+  assert.ok(lens, "one traveling lens marks the selected cell");
+  assert.equal(lens.getAttribute("aria-hidden"), "true");
+  function position() {
+    const translate = axis => Number(new RegExp("translate" + axis + "\\(([-.\\d]+)").exec(lens.style.transform)?.[1] ?? 0);
+    return [translate("X"), translate("Y")];
+  }
+  const isAt = (x, y) => position().every((value, i) => Math.abs(value - [x, y][i]) < 0.01);
+  async function until(predicate) {
+    for (let i = 0; i < 150 && !predicate(); i++) await delay(10);
+    assert.ok(predicate(), "the selector reached its expected position");
+  }
+  const choose = name => act(() => button(first, name).click());
+  const reduced = process.argv.includes("--reduce");
+  await choose("Saved");
+  if (reduced) {
+    await delay(20);
+    assert.ok(isAt(0, 100), "reduced motion places the lens directly on Saved");
+  } else {
+    await until(() => {
+      const [x, y] = position();
+      return x > 1 && x < 199 && y > 1 && y < 99;
+    });
+  }
+  await choose("Failed");
+  await until(() => isAt(200, 100));
+  for (const name of ["Scheduled", "Queued", "Saved", "Needs review", "Exporting", "Failed"]) {
+    await choose(name);
+    assert.equal(first.querySelector("[data-status-lens]"), lens, "retarget the mounted lens");
+    assert.equal(first.querySelectorAll('[aria-pressed="true"]').length, 1);
+    assert.equal(button(first, name).getAttribute("aria-pressed"), "true");
+    assert.equal(container.querySelector('[role="status"]').textContent, name);
+  }
   assert.equal(button(second, "Exporting").getAttribute("aria-pressed"), "true", "two demos are independent");
   console.log("PASS: no-WebGL2 fallback, status updates, icon overrides, nested actions and pointer behavior", process.argv.includes("--reduce") ? "(reduced motion)" : "(normal motion)");
 } finally {

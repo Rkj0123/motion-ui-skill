@@ -4,8 +4,7 @@ import { GlassTiltCard } from "../../liquid-glass/glass-tilt-card";
 
 export function GlassTiltCardPreview() {
   return (
-    <div className="relative isolate grid min-h-64 w-full min-w-0 max-w-md items-center overflow-clip rounded-[28px] bg-[#132c67] px-[7%] py-9"
-      style={{ backgroundImage: "linear-gradient(148deg,#203e8d,#164fbd 45%,#182a5c 85%)" }}>
+    <div className="relative isolate grid min-h-64 w-full min-w-0 max-w-md items-center overflow-clip rounded-[28px] bg-[#203f87] px-[7%] py-9">
       <div aria-hidden className="absolute left-[39%] top-1/2 aspect-square w-[66%] -translate-y-1/2 rounded-full bg-[#f77a3b] shadow-[0_14px_18px_#07153770]"
         style={{ backgroundImage: "repeating-radial-gradient(circle,transparent 0 2px,rgba(99,30,15,.50) 2.3px 3px,rgba(255,223,166,.55) 3.3px 4px),linear-gradient(115deg,#a13324,#ff994e 31%,#ffe9b2 45%,#ed6537 62%,#b53c29)" }}>
         <span className="absolute inset-[34%] grid place-items-center rounded-full bg-[#293479]">

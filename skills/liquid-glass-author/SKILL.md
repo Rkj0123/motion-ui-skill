@@ -28,6 +28,10 @@ Start with the interaction. For an adaptation, open the original component and p
 
 ## Calibrate the glass against the original
 
+Start the demo on a solid background. Add imagery only when it demonstrates a capability that a plain surface cannot show. For refraction, a few meter bars or record grooves crossing the glass often suffice.
+
+Carry the material through the whole interaction, including the controls around the primary component. For a segmented selector, keep the labels planted and move one glass highlight between them. On a wrapped control the highlight should travel between rows as well as columns, reverse smoothly on a second choice and land immediately with reduced motion.
+
 Place a recognizable edge across the silhouette in the preview. The groove of a record, a row of meter bars or a single letter works well: follow the same feature outside the glass, through the rim and into the center. If its path disappears beneath the surface, lower the face tint or frost until the bend reads, then restore foreground contrast locally. Keep this detail on the backdrop where the renderer can sample it. A gradient painted on top of the glass cannot demonstrate refraction.
 
 Tie one optical change to the component’s input. On a tilting pane, the reflection can travel across the bevel as the normal changes. On a status change, pigment and the shape of the capsule can settle with the new value. Keep content in a separate, readable layer. Check the material at rest as well as at peak motion: the edge should still describe the shape after the response ends.
