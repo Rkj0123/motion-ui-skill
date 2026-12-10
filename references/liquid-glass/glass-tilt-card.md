@@ -1,7 +1,7 @@
 ---
 title: "Glass Tilt Card"
 verb: "Tilt"
-description: "A frosted reading pane that tilts toward a mouse pointer with a moving highlight."
+description: "A beveled glass pane that tilts toward the pointer and catches light along its rim."
 category: "liquid-glass"
 documentation: "references/liquid-glass/glass-tilt-card.md"
 license: "MIT"
@@ -9,7 +9,7 @@ license: "MIT"
 
 # Glass Tilt Card
 
-A frosted pane turns about two axes while the pointer travels over it. The same spring that turns the pane positions its highlight. Leaving the pane returns it to rest. Place it across a background with a visible edge so the rim has detail to refract.
+Place the pane across an edge in the artwork. Its bezel bends a narrow band of that edge while a light frost softens the center. As the pointer moves, the pane tips and its leading rim catches a narrow reflection. The type stays on the pane. Leaving or cancelling the gesture lets the bevel and the reflection settle together.
 
 ## Install
 
@@ -22,11 +22,11 @@ npx motion-ui-skill add glass-tilt-card
 ```tsx
 import { GlassTiltCard } from "@/components/liquid-glass/glass-tilt-card";
 
-export function SummitPass() {
+export function SleeveNotes() {
   return (
     <GlassTiltCard max={12} className="w-64 max-w-full p-5">
-      <h3>Mont Blanc</h3>
-      <p>Western Alps</p>
+      <h3>After Hours</h3>
+      <p>Mara Vale</p>
     </GlassTiltCard>
   );
 }
@@ -36,7 +36,7 @@ export function SummitPass() {
 | --- | --- | --- |
 | `children` | Required | Native foreground content, including links. |
 | `max` | `12` | End-to-end travel in degrees on each axis. At the default, each edge gives six degrees of tilt. |
-| `glare` | `true` | Draws a pointer-tracked reflection above the glass and beneath the content. |
+| `glare` | `true` | Moves a soft reflection and an edge glint with the pointer. Disable it to keep the fixed bevel while tilting. |
 | `className` | Optional | Sizes, pads and rounds the glass face. |
 
 The resting CSS surface remains readable without WebGL2. Touch and reduced motion show the pane at rest. This component adds no tab stop of its own.

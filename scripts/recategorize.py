@@ -230,14 +230,14 @@ LIQUID_GLASS_SPECS = [
         "slug": "glass-tilt-card",
         "name": "Glass Tilt Card",
         "verb": "Tilt",
-        "description": "A frosted card that tilts toward the pointer, catches a moving highlight and springs back to rest.",
+        "description": "A smoked glass pane that bends its backdrop at the bevel and turns a narrow reflection with the pointer.",
         "entry": "components/liquid-glass/glass-tilt-card.tsx",
     },
     {
         "slug": "glass-animated-badge",
         "name": "Glass Animated Badge",
         "verb": "Shift",
-        "description": "A refracting status capsule with six states, animated icon and label changes, and a still reduced-motion presentation.",
+        "description": "A status lens with six glass tints that swells as the new icon and label settle into place.",
         "entry": "components/liquid-glass/glass-animated-badge.tsx",
     },
     {

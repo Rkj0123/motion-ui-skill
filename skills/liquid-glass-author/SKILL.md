@@ -26,6 +26,12 @@ Start with the interaction. For an adaptation, open the original component and p
 3. Start large reading panes at the `GlassCard` defaults, including its dark optics and CSS shadow. For more separation over a dense backdrop, compare `GlassDialog`'s stronger frost. Adjust tint for legibility, then frost for backdrop detail, then the rim for the silhouette. Verify both dark and light backgrounds before adding another reflection or outline.
 4. Assign each transform to one owner. A pane with custom tilt can use a pointer target with stable bounds, a transformed child, and a glass surface with `swell={false}`. For a pressable button keep the built-in response. For a passive badge disable press and pull. If a genuinely moving background must be resampled, scope capture and enable `live` only while needed. For a moving pane over a still background, inspect `slack` and `followGlass` first. [Glass layer](../../components/liquid-glass/glass-layer.tsx) · [Card presets](../../components/liquid-glass/glass-card.tsx)
 
+## Calibrate the glass against the original
+
+Place a recognizable edge across the silhouette in the preview. The groove of a record, a row of meter bars or a single letter works well: follow the same feature outside the glass, through the rim and into the center. If its path disappears beneath the surface, lower the face tint or frost until the bend reads, then restore foreground contrast locally. Keep this detail on the backdrop where the renderer can sample it. A gradient painted on top of the glass cannot demonstrate refraction.
+
+Tie one optical change to the component’s input. On a tilting pane, the reflection can travel across the bevel as the normal changes. On a status change, pigment and the shape of the capsule can settle with the new value. Keep content in a separate, readable layer. Check the material at rest as well as at peak motion: the edge should still describe the shape after the response ends.
+
 ## Make motion interruptible
 
 Keep the semantic state and the visual spring separate. Update pointer targets with refs or motion values. Let one spring settle into the latest target after exit, cancel, or a rapid reversal. Save React state for discrete changes such as a confirmed value. Animate a label only when its key changes. For a changing host size, measure the content when it changes and notify the layer with `glass-measure` when applying new geometry. A permanently running capture loop is expensive even if the glass appears still.

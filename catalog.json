@@ -15299,19 +15299,21 @@
       "category": "liquid-glass",
       "verb": "Tilt",
       "featured": true,
-      "description": "A frosted card that tilts toward the pointer, catches a moving highlight and springs back to rest.",
+      "description": "A smoked glass pane that bends its backdrop at the bevel and turns a narrow reflection with the pointer.",
       "dependencies": [
+        "clsx",
         "motion",
-        "react"
+        "react",
+        "tailwind-merge"
       ],
       "component_files": [
         "components/liquid-glass/glass-tilt-card.tsx"
       ],
       "util_files": [
-        "lib/hooks/use-motion-preference.ts",
         "lib/ease.ts",
         "lib/hooks/use-hover-capable.ts",
-        "components/liquid-glass/glass-card.tsx",
+        "lib/hooks/use-motion-preference.ts",
+        "lib/utils.ts",
         "components/liquid-glass/glass-layer.tsx",
         "components/liquid-glass/dom-snapshot.ts",
         "components/liquid-glass/engine.ts"
@@ -15327,7 +15329,7 @@
       "category": "liquid-glass",
       "verb": "Shift",
       "featured": true,
-      "description": "A refracting status capsule with six states, animated icon and label changes, and a still reduced-motion presentation.",
+      "description": "A status lens with six glass tints that swells as the new icon and label settle into place.",
       "dependencies": [
         "clsx",
         "lucide-react",

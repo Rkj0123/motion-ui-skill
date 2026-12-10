@@ -42,14 +42,17 @@ try {
   const { GlassAnimatedBadge } = await load("glass-animated-badge");
   // Simulate a persistent status surface receiving updates before its previous animation settles.
   let previousHost;
+  const fallbackMaterials = new Set();
   for (const status of ["neutral", "info", "loading", "success", "warning", "danger"]) {
     await render(h(GlassAnimatedBadge, { status, size: "sm", "aria-label": status }, status));
     assert.ok(host(), status + " has a fallback without WebGL2");
     assert.ok(container.textContent.includes(status), status + " has a native label");
     assert.ok(container.querySelector('[aria-label="' + status + '"]'), "passes accessible attributes");
     if (previousHost) assert.equal(host(), previousHost, "the optical host survives a status change");
+    fallbackMaterials.add([host().className, host().getAttribute("style")].join(" "));
     previousHost = host();
   }
+  assert.equal(fallbackMaterials.size, 6, "each status changes the capsule material even without WebGL2");
   const custom = h("i", { "data-custom-icon": "" });
   await render(h(GlassAnimatedBadge, { status: "success", size: "md", icon: custom }, "Complete"));
   assert.ok(container.querySelector("[data-custom-icon]"));
@@ -89,14 +92,13 @@ try {
   }
   const { GlassAnimatedBadgePreview } = await server.ssrLoadModule("/components/previews/liquid-glass/glass-animated-badge.preview.tsx");
   await render(h("div", null, h(GlassAnimatedBadgePreview), h(GlassAnimatedBadgePreview)));
-  const [first, second] = container.querySelectorAll("select");
-  const original = second.value;
-  await act(() => {
-    first.value = "danger";
-    first.dispatchEvent(new window.Event("change", { bubbles: true }));
-  });
+  const [first, second] = container.querySelectorAll('[aria-label="Export status"]');
+  const button = (group, name) => [...group.querySelectorAll("button")].find(node => node.textContent.trim() === name || node.getAttribute("aria-label") === name);
+  assert.equal(first.querySelectorAll("button").length, 6);
+  await act(() => button(first, "Failed").click());
   assert.equal(container.querySelectorAll('[role="status"]')[0].textContent, "Failed");
-  assert.equal(second.value, original, "two demos are independent");
+  assert.equal(button(first, "Failed").getAttribute("aria-pressed"), "true");
+  assert.equal(button(second, "Exporting").getAttribute("aria-pressed"), "true", "two demos are independent");
   console.log("PASS: no-WebGL2 fallback, status updates, icon overrides, nested actions and pointer behavior", process.argv.includes("--reduce") ? "(reduced motion)" : "(normal motion)");
 } finally {
   await act(() => app.unmount());

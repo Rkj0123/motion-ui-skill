@@ -4,20 +4,27 @@ import { GlassTiltCard } from "../../liquid-glass/glass-tilt-card";
 
 export function GlassTiltCardPreview() {
   return (
-    <div className="relative grid w-full min-w-0 max-w-md place-items-center overflow-clip rounded-3xl px-5 py-10"
-      style={{ background: "linear-gradient(156deg,#c1d8d9 0 30%,#668b87 30% 46%,#28534e 46% 66%,#113630 66%)" }}>
-      <GlassTiltCard className="w-64 max-w-full rounded-3xl p-5">
-        <div className="flex items-center justify-between text-xs font-medium">
-          <span>Summit pass</span>
-          <svg aria-hidden width="32" height="21" viewBox="0 0 32 21" fill="none" stroke="currentColor" strokeWidth="1.5">
-            <path d="m1 19 8-12 5 7 7-12 10 17H1Z M17 9l4 2 3-4" />
-          </svg>
-        </div>
-        <h3 className="mt-8 text-3xl leading-none font-semibold tracking-tight">Mont Blanc</h3>
-        <p className="mt-2 text-sm tabular-nums">4,806 m · Western Alps</p>
-      </GlassTiltCard>
+    <div className="relative isolate grid min-h-64 w-full min-w-0 max-w-md items-center overflow-clip rounded-[28px] bg-[#132c67] px-[7%] py-9"
+      style={{ backgroundImage: "linear-gradient(148deg,#203e8d,#164fbd 45%,#182a5c 85%)" }}>
+      <div aria-hidden className="absolute left-[39%] top-1/2 aspect-square w-[66%] -translate-y-1/2 rounded-full bg-[#f77a3b] shadow-[0_14px_18px_#07153770]"
+        style={{ backgroundImage: "repeating-radial-gradient(circle,transparent 0 2px,rgba(99,30,15,.50) 2.3px 3px,rgba(255,223,166,.55) 3.3px 4px),linear-gradient(115deg,#a13324,#ff994e 31%,#ffe9b2 45%,#ed6537 62%,#b53c29)" }}>
+        <span className="absolute inset-[34%] grid place-items-center rounded-full bg-[#293479]">
+          <span className="size-2 rounded-full bg-[#182e67]" />
+        </span>
+      </div>
+      <div className="relative grid w-[78%] max-w-60">
+        <GlassTiltCard className="w-full rounded-[20px] px-5 py-4">
+          <div className="flex items-center justify-between gap-2 font-mono text-[9px] font-semibold tracking-[.16em]">
+            <span>STEREO</span>
+            <span aria-hidden className="flex -space-x-1"><i className="size-3 rounded-full border border-current" /><i className="size-3 rounded-full border border-current" /></span>
+          </div>
+          <h3 className="my-5 font-serif text-[clamp(32px,5vw,49px)] italic leading-[.89] tracking-[-.065em]">After<br />Hours</h3>
+          <div className="flex flex-wrap justify-between gap-1 border-t border-white/35 pt-2 font-mono text-[9px] tracking-[.08em]">
+            <span>SIDE A</span><span>33⅓ RPM</span>
+          </div>
+        </GlassTiltCard>
+      </div>
     </div>
   );
 }
-
 export default GlassTiltCardPreview;
