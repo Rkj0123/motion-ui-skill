@@ -75,6 +75,7 @@ export type PasswordStrengthMessagesInput = Partial<Omit<PasswordStrengthMessage
  * use a plain password field for sign in. Scoring happens on the device, nothing is sent anywhere.
  */
 export interface PasswordStrengthProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "value" | "defaultValue" | "children"> {
+  renderStrengthFill?: (state: number) => React.ReactNode;
   label: string;
   value?: string;
   defaultValue?: string;
@@ -230,7 +231,7 @@ function ErrorRow({ id, text, reduced }: { id: string; text: string; reduced: bo
   </motion.span>;
 }
 
-export const PasswordStrength = forwardRef<HTMLInputElement, PasswordStrengthProps>(function PasswordStrength({ label, value: valueProp, defaultValue = "", onValueChange, onChange, rules = defaultPasswordRules, error, revealed: revealedProp, onRevealedChange, messages: messagesProp, shortLength, countCharacters, id, className, ...props }, ref) {
+export const PasswordStrength = forwardRef<HTMLInputElement, PasswordStrengthProps>(function PasswordStrength({ renderStrengthFill, label, value: valueProp, defaultValue = "", onValueChange, onChange, rules = defaultPasswordRules, error, revealed: revealedProp, onRevealedChange, messages: messagesProp, shortLength, countCharacters, id, className, ...props }, ref) {
   const messages: PasswordStrengthMessages = { ...defaultPasswordStrengthMessages, ...messagesProp, levels: { ...defaultPasswordStrengthMessages.levels, ...messagesProp?.levels } };
   const options: EstimateStrengthOptions = { shortLength, levels: messages.levels, countCharacters };
   const generated = useId();
@@ -288,14 +289,14 @@ export const PasswordStrength = forwardRef<HTMLInputElement, PasswordStrengthPro
     </motion.div>
     <AnimatePresence initial={false}>{error ? <ErrorRow key="error" id={errorId} text={error} reduced={reduced} /> : null}</AnimatePresence>
     <div className={styles.meterRow}>
-      <div className={styles.meter} role="meter" aria-label={messages.meterLabel} aria-valuemin={0} aria-valuemax={4} aria-valuenow={strength.level} aria-valuetext={strength.level ? strength.label : messages.noPassword}>
+      <div className={[styles.meter, renderStrengthFill && "relative isolate"].filter(Boolean).join(" ")} role="meter" aria-label={messages.meterLabel} aria-valuemin={0} aria-valuemax={4} aria-valuenow={strength.level} aria-valuetext={strength.level ? strength.label : messages.noPassword}>
         {[0, 1, 2, 3].map(index => {
           const on = index < strength.level;
           // A pasted password fills left to right; clearing empties right to left.
           const wave = on ? index - track.previousLevel : track.previousLevel - 1 - index;
           return <span key={index} className={styles.segment}><motion.span className={styles.fill} initial={false} animate={{ x: on ? "0%" : "-101%" }} transition={reduced ? { duration: 0 } : { ...motionTokens.spring.smooth, delay: Math.max(0, wave) * (on ? .05 : .03) }} /></span>;
         })}
-      </div>
+      {renderStrengthFill?.(strength.level)}</div>
       <span className={styles.word} aria-hidden="true">
         <AnimatePresence mode="popLayout" initial={false} custom={track.direction}>
           {strength.level ? <motion.span key={strength.label} className={styles.wordText} custom={track.direction} variants={reduced ? fade : rise} initial="enter" animate="center" exit="exit">{strength.label}</motion.span> : null}

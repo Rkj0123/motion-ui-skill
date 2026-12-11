@@ -1,0 +1,14 @@
+import {readFileSync,readdirSync} from "node:fs";
+import {resolve,dirname} from "node:path";
+import {fileURLToPath} from "node:url";
+import ts from "typescript";
+const root=resolve(dirname(fileURLToPath(import.meta.url)),"../../..");
+const host=process.env.MOTION_SHOWCASE_ROOT||resolve(root,"../motion-ui-showcase");
+const lane=JSON.parse(readFileSync(resolve(root,"data/liquid-glass-lanes/media.json")));
+const files=Object.values(lane).flatMap(({slug:s})=>["components/liquid-glass/"+s+".tsx","components/previews/liquid-glass/"+s+".preview.tsx"]).concat(readdirSync(resolve(root,"components/liquid-glass/lanes/media")).filter(s=>s.endsWith(".tsx")).map(f=>"components/liquid-glass/lanes/media/"+f),"test/glass-lanes/typography/styles.d.ts").map(f=>resolve(root,f));
+const opts={jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.ESNext,moduleResolution:ts.ModuleResolutionKind.Bundler,target:ts.ScriptTarget.ES2023,strict:true,esModuleInterop:true,skipLibCheck:true,baseUrl:root,paths:{"@/*":["./*"],"gsap":[resolve(host,"node_modules/gsap/types/index.d.ts")],"next/image":[resolve(host,"src/site/shims/next-image.tsx")],"next/link":[resolve(host,"src/site/shims/next-link.tsx")],"next/font/google":[resolve(host,"src/site/shims/next-font.ts")]},noEmit:true};
+const p=ts.createProgram(files,opts);
+const issues=ts.getPreEmitDiagnostics(p).filter(d=>files.includes(d.file?.fileName));
+console.log(ts.formatDiagnostics(issues,{getCurrentDirectory:()=>root,getCanonicalFileName:s=>s,getNewLine:()=>"\n"}));
+if(issues.length)process.exit(1);
+console.log(`PASS ${Object.keys(lane).length} component/preview pairs and ${files.length-2*Object.keys(lane).length-1} optical modules; strict TypeScript with native app adapters`);

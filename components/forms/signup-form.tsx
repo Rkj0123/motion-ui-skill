@@ -56,6 +56,8 @@ type SignupFormErrors = Partial<Record<keyof SignupFormValues, string>>;
 
 export type SignupFormProps = Readonly<
   {
+    renderFormSurface?: (state: "invalid" | "busy" | "idle") => React.ReactNode;
+    renderSubmitCap?: (state: boolean, content: React.ReactNode) => React.ReactNode;
     title?: string;
     subtitle?: string;
     submitLabel?: string;
@@ -103,6 +105,8 @@ function validateSignup(values: SignupFormValues): SignupFormErrors {
 export const SignupForm = forwardRef<HTMLFormElement, SignupFormProps>(
   function SignupForm(
     {
+      renderFormSurface,
+      renderSubmitCap = (_state, content) => content,
       className,
       title = "Create your account",
       subtitle = "Start building with a free account today.",
@@ -205,12 +209,12 @@ export const SignupForm = forwardRef<HTMLFormElement, SignupFormProps>(
         noValidate
         onSubmit={handleSubmit}
         onReset={handleReset}
-        className={cn(
+        className={[cn(
           "w-full max-w-md rounded-3xl bg-white p-6 font-sans md:p-8",
           className,
-        )}
+        ), renderFormSurface && "relative isolate"].filter(Boolean).join(" ")}
         {...props}
-      >
+      >{renderFormSurface?.(submitError || Object.keys(errors).length > 0 ? "invalid" : busy ? "busy" : "idle")}
         <div className="mb-7">
           <h2 className="font-sans text-2xl font-semibold tracking-tight text-neutral-950">
             {title}
@@ -462,13 +466,11 @@ export const SignupForm = forwardRef<HTMLFormElement, SignupFormProps>(
           type="submit"
           disabled={busy}
           className="mt-6 flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-neutral-950 px-4 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {busy ? (
+        >{renderSubmitCap(busy, <>{busy ? (
             <Loader2 size={16} className="animate-spin" aria-hidden />
           ) : null}
           {busy ? "Creating account…" : submitLabel}
-          {!busy ? <ChevronRight size={15} aria-hidden /> : null}
-        </button>
+          {!busy ? <ChevronRight size={15} aria-hidden /> : null}</>)}</button>
 
         <p className="mt-5 text-center text-sm text-neutral-500">
           {loginPrompt}{" "}

@@ -2,7 +2,7 @@
 
 import { RotateCcw } from "lucide-react";
 import { useState } from "react";
-import { GlassActionButton } from "@/components/liquid-glass";
+import { GlassActionButton } from "@/components/liquid-glass/glass-action-button";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

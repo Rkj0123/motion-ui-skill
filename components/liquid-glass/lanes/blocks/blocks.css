@@ -1,0 +1,36 @@
+@layer base.glass {
+:where([data-block-surface], [data-block-key], [data-block-detail]) {
+  position: relative;
+  isolation: isolate;
+}
+}
+
+[data-block-glass] {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--surface, Canvas) 95%, #87a0c2);
+  box-shadow: inset 0 1px 1px #fff9, inset 0 -1px 2px #1b314a3b;
+}
+[data-block-glass="strip"] {
+  background: color-mix(in srgb, var(--surface, Canvas) 90%, #81b3c8);
+}
+[data-block-glass="tab"] {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+[data-block-key], [data-block-detail] {
+  box-shadow: inset 0 1px 0 #ffffff55, inset 0 -1px 1px #16294733;
+  transition: background-color .18s ease-out, box-shadow .18s ease-out;
+}
+[data-block-key]:active, [data-block-key][aria-pressed="true"],
+[data-block-key][aria-expanded="true"], [data-block-detail]:focus-within {
+  box-shadow: inset 0 1px 2px #152d4e55, inset 0 -1px 1px #ffffff70;
+}
+:where([data-block-key], [data-block-detail]) :focus-visible {
+  outline-offset: 2px;
+}
+@media(prefers-reduced-motion: reduce) {
+  [data-block-key], [data-block-detail] { transition-duration: 0s; }
+}

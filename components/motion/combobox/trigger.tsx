@@ -11,11 +11,12 @@ import { cn } from "@/lib/utils";
 import { mergeRefs, useComboboxContext } from "./context";
 
 export interface ComboboxTriggerProps {
+  renderDisclosure?: (state: boolean, content: React.ReactNode) => React.ReactNode;
   children: ReactNode;
   className?: string;
 }
 
-export function ComboboxTrigger({ children, className }: ComboboxTriggerProps) {
+export function ComboboxTrigger({ renderDisclosure = (_state, content) => content, children, className }: ComboboxTriggerProps) {
   const context = useComboboxContext("ComboboxTrigger");
 
   return (
@@ -36,7 +37,7 @@ export function ComboboxTrigger({ children, className }: ComboboxTriggerProps) {
         className,
       )}
     >
-      <span className="min-w-0 flex-1 text-left">{children}</span>
+      {renderDisclosure(context.open, <span className="min-w-0 flex-1 text-left">{children}</span>)}
       <span aria-hidden className="shrink-0 text-muted-foreground">
         <ChevronsUpDown className="size-4" />
       </span>

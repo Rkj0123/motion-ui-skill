@@ -1,0 +1,130 @@
+{
+  "rain-prism-background": {
+    "verb": "Refract",
+    "description": "A narrow glass cylinder bends the grain of Rain Prism and follows the pointer on a spring."
+  },
+  "linen-weave-background": {
+    "verb": "Refract",
+    "description": "A narrow glass cylinder bends the grain of Linen Weave and follows the pointer on a spring."
+  },
+  "sand-drift-background": {
+    "verb": "Refract",
+    "description": "A narrow glass cylinder bends the grain of Sand Drift and follows the pointer on a spring."
+  },
+  "arc-bands-background": {
+    "verb": "Refract",
+    "description": "A narrow glass cylinder bends the grain of Arc Bands and follows the pointer on a spring."
+  },
+  "dark-arc-bands-background": {
+    "verb": "Refract",
+    "description": "A narrow glass cylinder bends the grain of Dark Arc Bands and follows the pointer on a spring."
+  },
+  "dark-carbon-spotlight-background": {
+    "verb": "Refract",
+    "description": "A narrow glass cylinder bends the grain of Dark Carbon Spotlight and follows the pointer on a spring."
+  },
+  "diagonal-box-pattern": {
+    "verb": "Refract",
+    "description": "A narrow glass cylinder bends the grain of Diagonal Box and follows the pointer on a spring."
+  },
+  "reverse-diagonal-box-pattern": {
+    "verb": "Refract",
+    "description": "A narrow glass cylinder bends the grain of Reverse Diagonal Box and follows the pointer on a spring."
+  },
+  "line-grid-pattern": {
+    "verb": "Refract",
+    "description": "A narrow glass cylinder bends the grain of Line Grid and follows the pointer on a spring."
+  },
+  "sunrise-horizon-background": {
+    "verb": "Refract",
+    "description": "A narrow glass cylinder bends the grain of Sunrise Horizon and follows the pointer on a spring."
+  },
+  "paper-fold-background": {
+    "verb": "Refract",
+    "description": "A beveled glass tile enlarges the pattern of Paper Fold and follows the pointer on a spring."
+  },
+  "terrazzo-fragment-background": {
+    "verb": "Refract",
+    "description": "A beveled glass tile enlarges the pattern of Terrazzo Fragment and follows the pointer on a spring."
+  },
+  "frost-mesh-background": {
+    "verb": "Refract",
+    "description": "A beveled glass tile enlarges the pattern of Frost Mesh and follows the pointer on a spring."
+  },
+  "halftone-pop-background": {
+    "verb": "Refract",
+    "description": "A beveled glass tile enlarges the pattern of Halftone Pop and follows the pointer on a spring."
+  },
+  "dark-midnight-mesh-background": {
+    "verb": "Refract",
+    "description": "A beveled glass tile enlarges the pattern of Dark Midnight Mesh and follows the pointer on a spring."
+  },
+  "graph-paper-pattern": {
+    "verb": "Refract",
+    "description": "A beveled glass tile enlarges the pattern of Graph Paper and follows the pointer on a spring."
+  },
+  "dot-grid-pattern": {
+    "verb": "Refract",
+    "description": "A beveled glass tile enlarges the pattern of Dot Grid and follows the pointer on a spring."
+  },
+  "fine-grain-pattern": {
+    "verb": "Refract",
+    "description": "A beveled glass tile enlarges the pattern of Fine Grain and follows the pointer on a spring."
+  },
+  "aurora-background": {
+    "verb": "Refract",
+    "description": "A round glass lens gathers the surrounding color of Aurora Background and follows the pointer on a spring."
+  },
+  "coral-glow-background": {
+    "verb": "Refract",
+    "description": "A round glass lens gathers the surrounding color of Coral Glow and follows the pointer on a spring."
+  },
+  "mint-lagoon-background": {
+    "verb": "Refract",
+    "description": "A round glass lens gathers the surrounding color of Mint Lagoon and follows the pointer on a spring."
+  },
+  "sunset-bloom-background": {
+    "verb": "Refract",
+    "description": "A round glass lens gathers the surrounding color of Sunset Bloom and follows the pointer on a spring."
+  },
+  "honey-ember-background": {
+    "verb": "Refract",
+    "description": "A round glass lens gathers the surrounding color of Honey Ember and follows the pointer on a spring."
+  },
+  "tropical-tide-background": {
+    "verb": "Refract",
+    "description": "A round glass lens gathers the surrounding color of Tropical Tide and follows the pointer on a spring."
+  },
+  "cherry-petal-background": {
+    "verb": "Refract",
+    "description": "A round glass lens gathers the surrounding color of Cherry Petal and follows the pointer on a spring."
+  },
+  "ink-wash-background": {
+    "verb": "Refract",
+    "description": "A round glass lens gathers the surrounding color of Ink Wash and follows the pointer on a spring."
+  },
+  "soft-spotlight-background": {
+    "verb": "Refract",
+    "description": "A round glass lens gathers the surrounding color of Soft Spotlight and follows the pointer on a spring."
+  },
+  "dark-aurora-background": {
+    "verb": "Refract",
+    "description": "A round glass lens gathers the surrounding color of Dark Aurora and follows the pointer on a spring."
+  },
+  "dark-ember-background": {
+    "verb": "Refract",
+    "description": "A round glass lens gathers the surrounding color of Dark Ember and follows the pointer on a spring."
+  },
+  "dark-teal-depth-background": {
+    "verb": "Refract",
+    "description": "A round glass lens gathers the surrounding color of Dark Teal Depth and follows the pointer on a spring."
+  },
+  "dark-ink-field-background": {
+    "verb": "Refract",
+    "description": "A round glass lens gathers the surrounding color of Dark Ink Field and follows the pointer on a spring."
+  },
+  "dark-rose-noir-background": {
+    "verb": "Refract",
+    "description": "A round glass lens gathers the surrounding color of Dark Rose Noir and follows the pointer on a spring."
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "motion-ui-skill",
   "version": "2.3.1",
-  "description": "Open-source AI agent skill and CLI with 636 animated React/Next.js UI components powered by Motion, WebGL2 Liquid Glass, and Tailwind CSS.",
+  "description": "Open-source AI agent skill and CLI with animated React/Next.js UI components powered by Motion, WebGL2 Liquid Glass, and Tailwind CSS.",
   "license": "MIT",
   "author": "Rkj0123",
   "homepage": "https://blacknest.dev/motion/",
@@ -41,6 +41,8 @@
     "data",
     "lib",
     "references",
+    "registry",
+    "skills",
     "scripts/**/*.py",
     "scripts/**/*.mjs",
     "catalog.json",
@@ -55,13 +57,14 @@
     "icons"
   ],
   "scripts": {
-    "test": "node test/test_installer.mjs && npm run test:previews",
+    "test": "node test/test_installer.mjs && npm run test:previews && node test/test_liquid_glass_adaptations.mjs && node test/test_liquid_glass_adaptations.mjs --reduce && npm run test:glass-catalogue && node test/glass-lanes/blocks/layout.mjs && node test/glass-lanes/shared/pulse.mjs && node test/glass-lanes/shared/motion-preference.mjs",
     "promo:setup": "npm install",
     "promo:dev": "vite --port 5173",
     "promo:record": "node promo/scripts/record.js",
     "promo:build-video": "python3 promo/scripts/build_videos.py",
     "promo:all": "node promo/scripts/run_all.js",
-    "test:previews": "node test/test_preview_contracts.mjs"
+    "test:previews": "node test/test_preview_contracts.mjs",
+    "test:glass-catalogue": "python3 -B test/test_glass_catalogue.py"
   },
   "devDependencies": {
     "@playwright/test": "^1.50.0",
@@ -72,6 +75,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
     "clsx": "^2.1.1",
+    "jsdom": "^26.1.0",
     "lucide-react": "^0.469.0",
     "motion": "^13.1.0",
     "postcss": "^8.4.49",
@@ -80,7 +84,7 @@
     "shiki": "^4.4.3",
     "tailwind-merge": "^2.6.0",
     "tailwindcss": "^3.4.17",
-    "vite": "^6.0.7",
-    "typescript": "^5.7.3"
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7"
   }
 }

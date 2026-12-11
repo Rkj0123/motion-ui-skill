@@ -13,6 +13,8 @@ import { cn } from "@/lib/cn";
 
 export type TextareaFieldInputProps = Readonly<
   {
+    renderTextarea?: (state: boolean, content: React.ReactNode) => React.ReactNode;
+    renderCount?: (state: boolean, content: React.ReactNode) => React.ReactNode;
     label?: string;
     hint?: string;
     error?: boolean;
@@ -29,6 +31,8 @@ export const TextareaFieldInput = forwardRef<
   TextareaFieldInputProps
 >(function TextareaFieldInput(
   {
+    renderTextarea = (_state, content) => content,
+    renderCount = (_state, content) => content,
     className,
     containerClassName,
     id,
@@ -101,13 +105,11 @@ export const TextareaFieldInput = forwardRef<
               "text-xs text-neutral-400 tabular-nums",
               atLimit && "text-amber-600",
             )}
-          >
-            {length}/{safeMaxLength}
-          </span>
+          >{renderCount(atLimit, <>{length}/{safeMaxLength}</>)}</span>
         ) : null}
       </div>
 
-      <textarea
+      {renderTextarea(error, <textarea
         ref={ref}
         id={inputId}
         rows={rows}
@@ -134,7 +136,7 @@ export const TextareaFieldInput = forwardRef<
           className,
         )}
         {...props}
-      />
+      />)}
 
       {error ? (
         <p id={errorId} role="alert" className="mt-1.5 text-xs text-rose-600">

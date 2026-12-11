@@ -82,6 +82,7 @@ export function RadioGroup({
 }
 
 export interface RadioGroupItemProps {
+  renderIndicator?: (state: boolean) => React.ReactNode;
   value: string;
   label?: string;
   disabled?: boolean;
@@ -90,6 +91,7 @@ export interface RadioGroupItemProps {
 }
 
 export function RadioGroupItem({
+  renderIndicator,
   value,
   label,
   disabled,
@@ -137,7 +139,7 @@ export function RadioGroupItem({
             transition={reduce ? { duration: 0 } : SPRING_LAYOUT}
           />
         ) : null}
-      </motion.button>
+      {renderIndicator?.(selected)}</motion.button>
       {label ? (
         <span className={cn("select-none text-sm text-foreground", disabled && "opacity-60")}>
           {label}

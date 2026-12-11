@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Play, Plus } from "lucide-react";
-import { GlassButton } from "@/components/liquid-glass";
+import { GlassButton } from "@/components/liquid-glass/glass-button";
 
 const COLS = 13;
 const ROWS = 7;

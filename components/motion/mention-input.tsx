@@ -51,6 +51,8 @@ export interface MentionInputHandle {
 }
 
 export interface MentionInputProps {
+  renderComposerWell?: (state: boolean) => React.ReactNode;
+  renderMentionPane?: (state: boolean) => React.ReactNode;
   value?: MentionValue;
   defaultValue?: MentionValue;
   onChange?: (value: MentionValue) => void;
@@ -164,6 +166,8 @@ function Highlight({ text, query }: { text: string; query: string }) {
  * The value carries plain text plus a structured `mentions` array with offsets, ready to store or notify.
  */
 export const MentionInput = forwardRef<MentionInputHandle, MentionInputProps>(function MentionInput({
+  renderComposerWell,
+  renderMentionPane,
   value: valueProp, defaultValue, onChange, people, channels, onMentionAdd, onSubmit, submitOnEnter = false,
   placeholder, minRows = 1, maxRows = 8, placement = "auto", maxSuggestions = 6, disabled, name, id,
   "aria-label": ariaLabel, "aria-describedby": describedBy, className,
@@ -445,7 +449,7 @@ export const MentionInput = forwardRef<MentionInputHandle, MentionInputProps>(fu
   const countLabel = open ? (suggestions.length ? `${suggestions.length} ${trigger?.kind === "person" ? (suggestions.length === 1 ? "person" : "people") : (suggestions.length === 1 ? "channel" : "channels")}` : "No matches") : "";
 
   return <div ref={rootRef} className={[styles.root, className].filter(Boolean).join(" ")} data-disabled={disabled || undefined}>
-    <motion.div ref={fieldRef} className={styles.field} style={{ height }} data-focused={focused || undefined}>
+    <motion.div ref={fieldRef} className={[styles.field, renderComposerWell && "relative isolate"].filter(Boolean).join(" ")} style={{ height }} data-focused={focused || undefined}>{renderComposerWell?.(focused)}
       <div ref={backdropRef} className={styles.backdrop} aria-hidden="true">{mirror}{"\u200b"}</div>
       <textarea
         ref={areaRef}
@@ -484,7 +488,7 @@ export const MentionInput = forwardRef<MentionInputHandle, MentionInputProps>(fu
         animate={{ opacity: 1, scale: 1, y: 0, transition: reduced ? { duration: duration.fast } : { ...spring.snappy, opacity: { duration: duration.fast, ease: enter } } }}
         exit={{ ...popIn, transition: { duration: duration.exit * .7, ease: standard } }}
         onMouseDown={event => event.preventDefault()}
-      >
+      >{renderMentionPane?.(shown)}
         <div ref={bodyRef} className={styles.popoverBody}>
           {suggestions.length ? <ul ref={listRef} id={listId} role="listbox" aria-label={trigger?.kind === "person" ? "People" : "Channels"} className={styles.list}>
             <motion.li aria-hidden="true" className={styles.highlight} style={{ y: hy, height: hh }} />

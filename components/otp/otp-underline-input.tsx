@@ -240,6 +240,7 @@ function useOtpField({
 
 export type OtpUnderlineInputProps = Readonly<
   {
+    renderUnderline?: (state: "error" | "filled" | "empty") => React.ReactNode;
     length?: number;
     value?: string;
     defaultValue?: string;
@@ -259,6 +260,7 @@ export const OtpUnderlineInput = forwardRef<
   OtpUnderlineInputProps
 >(function OtpUnderlineInput(
   {
+    renderUnderline,
     className,
     length = 6,
     value,
@@ -346,7 +348,7 @@ export const OtpUnderlineInput = forwardRef<
                 error && "bg-rose-500",
               )}
             />
-          </div>
+          {renderUnderline?.(error ? "error" : digit ? "filled" : "empty")}</div>
         ))}
       </div>
     </div>

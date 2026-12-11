@@ -20,6 +20,8 @@ export type RadioGroupFieldOption = Readonly<{
 
 export type RadioGroupFieldInputProps = Readonly<
   {
+    renderSelection?: (state: boolean) => React.ReactNode;
+    renderChoiceSurface?: (state: boolean) => React.ReactNode;
     label?: string;
     hint?: string;
     error?: boolean;
@@ -60,6 +62,8 @@ export const RadioGroupFieldInput = forwardRef<
   RadioGroupFieldInputProps
 >(function RadioGroupFieldInput(
   {
+    renderSelection,
+    renderChoiceSurface,
     className,
     containerClassName,
     id,
@@ -109,13 +113,13 @@ export const RadioGroupFieldInput = forwardRef<
       aria-describedby={error ? errorId : hint ? hintId : undefined}
       data-slot="radio-group-field-input"
       data-error={error || undefined}
-      className={cn(
+      className={[cn(
         "w-full max-w-sm border-0 p-0 font-sans",
         containerClassName,
         className,
-      )}
+      ), renderChoiceSurface && "relative isolate"].filter(Boolean).join(" ")}
       {...props}
-    >
+    >{renderChoiceSurface?.(Boolean(current))}
       <legend className="mb-2 block text-sm font-medium text-neutral-900">
         {label}
         {required ? (
@@ -185,7 +189,7 @@ export const RadioGroupFieldInput = forwardRef<
                       isSelected && error && "scale-100 bg-rose-500",
                       !isSelected && "scale-0 bg-transparent",
                     )}
-                  />
+                  >{renderSelection?.(isSelected)}</span>
                 </span>
               </span>
 

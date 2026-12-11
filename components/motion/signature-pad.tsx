@@ -234,6 +234,7 @@ function download(blob: Blob, name: string) {
  */
 export interface SignaturePadProps {
   /** Printed under the baseline, such as the signer's name. */
+  renderInkIndicator?: (state: boolean) => React.ReactNode;
   signer?: string;
   /** Resting hint on the baseline before the first stroke. */
   hint?: string;
@@ -259,7 +260,7 @@ function useReducedFlag() {
   return !!useReducedMotion() && hydrated;
 }
 
-export function SignaturePad({ signer, hint = "Sign here", defaultColor = "black", defaultWidth = "medium", onChange, fileName = "signature", label = "Signature pad", className }: SignaturePadProps) {
+export function SignaturePad({ renderInkIndicator, signer, hint = "Sign here", defaultColor = "black", defaultWidth = "medium", onChange, fileName = "signature", label = "Signature pad", className }: SignaturePadProps) {
   const uid = useId().replace(/[^a-zA-Z0-9-]/g, "");
   const reduced = useReducedFlag();
   const [history, setHistory] = useState<History>({ past: [], present: [], future: [], fresh: null });
@@ -480,7 +481,7 @@ export function SignaturePad({ signer, hint = "Sign here", defaultColor = "black
     <div className={styles.toolbar}>
       <div className={styles.group}>
         <Choice label="Ink color" options={COLORS} value={color} onChange={next => { setColor(next); setStatus(`${INK[next].label} selected`); }} layoutId={`${uid}-color`} reduced={reduced}
-          render={option => <span className={styles.swatch} data-color={option} />} name={option => INK[option].label} />
+          render={option => <span className={[styles.swatch, renderInkIndicator && "relative isolate"].filter(Boolean).join(" ")} data-color={option} >{renderInkIndicator?.(option === color)}</span>} name={option => INK[option].label} />
         <span className={styles.divider} aria-hidden="true" />
         <Choice label="Stroke width" options={SIZES} value={width} onChange={next => { setWidth(next); setStatus(`${WIDTHS[next].label} nib selected`); }} layoutId={`${uid}-width`} reduced={reduced}
           render={option => <span className={styles.weight} style={{ width: WIDTHS[option].size + 2, height: WIDTHS[option].size + 2 }} />} name={option => WIDTHS[option].label} />
