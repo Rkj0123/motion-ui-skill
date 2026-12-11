@@ -40,7 +40,7 @@ Tie one optical change to the component’s input. On a tilting pane, the reflec
 
 Keep the semantic state and the visual spring separate. Update pointer targets with refs or motion values. Let one spring settle into the latest target after exit, cancel, or a rapid reversal. Save React state for discrete changes such as a confirmed value. Animate a label only when its key changes. For a changing host size, measure the content when it changes and notify the layer with `glass-measure` when applying new geometry. A permanently running capture loop is expensive even if the glass appears still.
 
-Use the closest entry's spring or easing as the starting point. A dragged control should stay close to the pointer; an arriving pane can overshoot once. An exit can be shorter because its destination is already known. With reduced motion, show the final state, preserve the action, stop optional loops and skip decorative tilt. Guard mouse-only responses on touch and release listeners, timers and observers on teardown.
+Use the closest entry's spring or easing as the starting point. A dragged control should stay close to the pointer; an arriving pane can overshoot once. An exit can be shorter because its destination is already known. With reduced motion, show the final state, preserve the action, stop optional loops and skip decorative tilt. Test changing the preference while the surface is at rest and during a held gesture. A canceled pull requires a fresh pointer press. Guard mouse-only responses on touch and release listeners, timers and observers on teardown.
 
 ## Deliver the catalogue entry
 

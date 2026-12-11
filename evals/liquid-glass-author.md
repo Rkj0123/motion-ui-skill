@@ -27,3 +27,7 @@ entry in addition to this design review.
 ### State feedback on stationary glass
 
 In a data panel or progress label, set `swell={false}` and pass the committed state to `pulse`. The resting surface has no flash. A state change cues its light while the bounds and text stay fixed. Change state again during the first cue and confirm that the same surface responds. Reduced motion suppresses the flash, and a disabled control stays still. Test this separately from the pointer press on a swell-enabled button.
+
+### Change motion preference mid-interaction
+
+Let a hover swell settle, then enable reduced motion without moving the pointer. The next frame restores the resting geometry. Enable reduced motion while a pointer holds and pulls the glass, then restore normal motion before lifting. The old pull stays canceled. The next pointer press can start a new pull.
