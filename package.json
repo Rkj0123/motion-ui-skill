@@ -57,7 +57,7 @@
     "icons"
   ],
   "scripts": {
-    "test": "node test/test_installer.mjs && npm run test:previews && node test/test_liquid_glass_adaptations.mjs && node test/test_liquid_glass_adaptations.mjs --reduce && npm run test:glass-catalogue && node test/glass-lanes/blocks/layout.mjs",
+    "test": "node test/test_installer.mjs && npm run test:previews && node test/test_liquid_glass_adaptations.mjs && node test/test_liquid_glass_adaptations.mjs --reduce && npm run test:glass-catalogue && node test/glass-lanes/blocks/layout.mjs && node test/glass-lanes/shared/pulse.mjs",
     "promo:setup": "npm install",
     "promo:dev": "vite --port 5173",
     "promo:record": "node promo/scripts/record.js",

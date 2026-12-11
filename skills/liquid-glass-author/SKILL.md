@@ -34,7 +34,7 @@ Carry the material through the whole interaction, including the controls around 
 
 Place a recognizable edge across the silhouette in the preview. The groove of a record, a row of meter bars or a single letter works well: follow the same feature outside the glass, through the rim and into the center. If its path disappears beneath the surface, lower the face tint or frost until the bend reads, then restore foreground contrast locally. Keep this detail on the backdrop where the renderer can sample it. A gradient painted on top of the glass cannot demonstrate refraction.
 
-Tie one optical change to the component’s input. On a tilting pane, the reflection can travel across the bevel as the normal changes. On a status change, pigment and the shape of the capsule can settle with the new value. Keep content in a separate, readable layer. Check the material at rest as well as at peak motion: the edge should still describe the shape after the response ends.
+Tie one optical change to the component’s input. On a tilting pane, the reflection can travel across the bevel as the normal changes. On a status change, pigment and the shape of the capsule can settle with the new value. Pass the committed state as `GlassLayer.pulse` to cue the change once. Use `swell={false}` for a stationary surface that responds with light. Keep content in a separate, readable layer. Check the material at rest as well as at peak motion: the edge should still describe the shape after the response ends.
 
 ## Make motion interruptible
 

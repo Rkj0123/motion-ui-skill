@@ -23,3 +23,7 @@ slug and the state exercised so later runs can reproduce the review.
 
 Run the catalogue coverage and clean-consumer install checks across every source
 entry in addition to this design review.
+
+### State feedback on stationary glass
+
+In a data panel or progress label, set `swell={false}` and pass the committed state to `pulse`. The resting surface has no flash. A state change cues its light while the bounds and text stay fixed. Change state again during the first cue and confirm that the same surface responds. Reduced motion suppresses the flash, and a disabled control stays still. Test this separately from the pointer press on a swell-enabled button.
