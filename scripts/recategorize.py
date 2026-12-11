@@ -15,10 +15,12 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 from collections import Counter
 from pathlib import Path
+
+from glass_catalogue import (NATIVE_CONVERSIONS, closure as collect_liquid_glass_closure,
+                             composition_specs, generated_barrel, resolve_file as resolve_relative_import)
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / "catalog.json"
@@ -926,54 +928,16 @@ FEATURED_SLUGS = {
 }
 
 
-def resolve_relative_import(base_file: Path, specifier: str) -> Path:
-    candidate = (base_file.parent / specifier).resolve()
-    for suffix in ("", ".ts", ".tsx"):
-        target = Path(f"{candidate}{suffix}")
-        if target.is_file():
-            return target.relative_to(ROOT.resolve())
-    raise FileNotFoundError(f"Unresolved relative import '{specifier}' in {base_file}")
-
-
-def collect_liquid_glass_closure(entry_rel: str) -> tuple[list[str], list[str]]:
-    seen: list[str] = []
-    queue: list[Path] = [Path(entry_rel)]
-    packages: set[str] = set()
-    stmt_re = re.compile(r"""(?:^|\n)\s*(?:import|export)\s+(?:type\s+)?(?:[\w*{}\s,]+\s+from\s+)?['"]([^'"]+)['"]""")
-    dyn_re = re.compile(r"""\bimport\(\s*['"]([^'"]+)['"]\s*\)""")
-
-    while queue:
-        current = queue.pop(0)
-        rel = str(current.as_posix())
-        if rel in seen:
-            continue
-        seen.append(rel)
-        text = (ROOT / current).read_text(encoding="utf-8")
-        for spec in stmt_re.findall(text) + dyn_re.findall(text):
-            if spec.startswith((".", "@/")):
-                dep = (resolve_relative_import(ROOT / current, spec) if spec.startswith(".")
-                       else resolve_relative_import(ROOT / "catalog.json", spec[2:]))
-                dep_rel = str(dep.as_posix())
-                if dep_rel not in seen:
-                    queue.append(dep)
-            else:
-                pkg = "/".join(spec.split("/")[:2]) if spec.startswith("@") else spec.split("/")[0]
-                packages.add(pkg)
-
-    if "@ui-sdk/react" in packages:
-        packages.add("@ui-sdk/core")
-    if not packages:
-        packages.add("react")
-
-    util_files = seen[1:]
-    return util_files, sorted(packages)
+def adaptation_specs(existing: dict) -> list[dict]:
+    return composition_specs(existing, EXPLICIT_CATEGORY_MAP, LIQUID_GLASS_SPECS)
 
 
 def build_updated_catalog(original: dict) -> dict:
     existing = original.get("components", {})
     valid_categories = {cat["slug"] for cat in CATEGORIES}
-    lg_slugs = {spec["slug"] for spec in LIQUID_GLASS_SPECS}
-    base_existing = {slug: entry for slug, entry in existing.items() if slug not in lg_slugs}
+    glass_specs = LIQUID_GLASS_SPECS + adaptation_specs(existing)
+    lg_slugs = {spec["slug"] for spec in glass_specs}
+    base_existing = {slug: entry for slug, entry in existing.items() if slug not in lg_slugs and not entry.get("source_slug")}
 
     missing_from_map = sorted(set(base_existing.keys()) - set(EXPLICIT_CATEGORY_MAP.keys()))
     extra_in_map = sorted(set(EXPLICIT_CATEGORY_MAP.keys()) - set(base_existing.keys()))
@@ -995,7 +959,7 @@ def build_updated_catalog(original: dict) -> dict:
             new_entry.pop("featured", None)
         updated_components[slug] = new_entry
 
-    for spec in LIQUID_GLASS_SPECS:
+    for spec in glass_specs:
         slug = spec["slug"]
         if slug in updated_components:
             raise ValueError(f"Slug collision on Liquid Glass component '{slug}'")
@@ -1006,17 +970,26 @@ def build_updated_catalog(original: dict) -> dict:
             if not (ROOT / required).is_file():
                 raise FileNotFoundError(f"Missing required Liquid Glass file: {required}")
         util_files, deps = collect_liquid_glass_closure(entry_file)
+        preview_deps = {}
+        preview_files, preview_pkgs = collect_liquid_glass_closure(preview_file)
+        extra = sorted(set(preview_files) - {entry_file, *util_files})
+        pkgs = sorted(set(preview_pkgs) - set(deps))
+        if extra: preview_deps["preview_util_files"] = extra
+        if pkgs: preview_deps["preview_dependencies"] = pkgs
         updated_components[slug] = {
             "slug": slug,
             "name": spec["name"],
             "category": "liquid-glass",
             "verb": spec["verb"],
-            "featured": True,
+            **({"featured": True} if slug in FEATURED_SLUGS else {}),
+            **({"source_slug": spec.get("source_slug", NATIVE_CONVERSIONS.get(slug))}
+               if "source_slug" in spec or slug in NATIVE_CONVERSIONS else {}),
             "description": spec["description"],
             "dependencies": deps,
             "component_files": [entry_file],
             "util_files": util_files,
             "preview_files": [preview_file],
+            **preview_deps,
             "doc_path": doc_path,
         }
 
@@ -1040,19 +1013,26 @@ def main() -> int:
     updated = build_updated_catalog(original)
     counts = Counter(item["category"] for item in updated["components"].values())
 
-    if len(updated["components"]) != len(EXPLICIT_CATEGORY_MAP) + len(LIQUID_GLASS_SPECS):
+    glass_count = len(LIQUID_GLASS_SPECS) + len(adaptation_specs(original["components"]))
+    if len(updated["components"]) != len(EXPLICIT_CATEGORY_MAP) + glass_count:
         raise AssertionError(f"Missing or duplicate component spec, got {len(updated['components'])}")
     if len(updated["categories"]) != 12:
         raise AssertionError(f"Expected 12 categories, got {len(updated['categories'])}")
-    if counts["liquid-glass"] != len(LIQUID_GLASS_SPECS):
+    if counts["liquid-glass"] != glass_count:
         raise AssertionError(f"Missing or duplicate liquid-glass spec, got {counts['liquid-glass']}")
 
+    barrel = ROOT / "components/liquid-glass/catalogue-exports.ts"
+    barrel_source = generated_barrel(adaptation_specs(original["components"]))
     if args.check:
+        if not barrel.exists() or barrel.read_text(encoding="utf-8") != barrel_source:
+            print("Glass barrel is out of date; run scripts/recategorize.py --write", file=sys.stderr)
+            return 1
         if original != updated:
             print("catalog.json is out of date; run: python3 scripts/recategorize.py --write", file=sys.stderr)
             return 1
         print(f"recategorize check PASS ({len(updated['components'])} components across 12 categories)")
     else:
+        barrel.write_text(barrel_source, encoding="utf-8")
         CATALOG_PATH.write_text(json.dumps(updated, indent=2) + "\n", encoding="utf-8")
         print(f"Wrote catalog.json ({len(updated['components'])} components across 12 categories):")
 

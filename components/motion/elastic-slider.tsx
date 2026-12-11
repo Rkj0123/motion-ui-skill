@@ -9,6 +9,7 @@ export interface ElasticSliderMark { value: number; label?: string; }
 
 export interface ElasticSliderProps {
   /** Visible label; it also names the thumb. */
+  renderElasticThumb?: (state: boolean) => React.ReactNode;
   label: string;
   value?: number;
   defaultValue?: number;
@@ -62,7 +63,7 @@ const bubbleEnter = { ...spring.snappy, opacity: { duration: duration.fast, ease
  * end and springs back with the release velocity, a value tag hangs off the thumb and sways with its speed, and marks act as detents
  * the thumb clicks into. Arrows, Shift+arrows, PageUp, PageDown, Home, and End work as in a native range input.
  */
-export function ElasticSlider({ label, value, defaultValue, onValueChange, onValueCommit, min = 0, max = 100, step: stepProp = 1, largeStep, marks, format, showValue = true, startIcon, endIcon, name, disabled, className }: ElasticSliderProps) {
+export function ElasticSlider({ renderElasticThumb, label, value, defaultValue, onValueChange, onValueCommit, min = 0, max = 100, step: stepProp = 1, largeStep, marks, format, showValue = true, startIcon, endIcon, name, disabled, className }: ElasticSliderProps) {
   const reduced = useReducedMotion() ?? false;
   const labelId = useId();
   const step = stepProp > 0 ? stepProp : 1;
@@ -278,7 +279,7 @@ export function ElasticSlider({ label, value, defaultValue, onValueChange, onVal
           <motion.div className={styles.layer} style={{ x: thumbX }}>
             <motion.div className={styles.shift} style={{ x: over }}>
               <motion.div ref={thumbRef} role="slider" data-thumb="" className={styles.thumb} tabIndex={disabled ? -1 : 0} aria-labelledby={labelId} aria-valuemin={min} aria-valuemax={max} aria-valuenow={current} aria-valuetext={text} aria-orientation="horizontal" aria-disabled={disabled || undefined}
-                initial={false} animate={{ scale: dragging ? 1.28 : 1 }} transition={reduced ? { duration: 0 } : spring.snappy} onKeyDown={onKeyDown} onBlur={() => setKeyed(false)} />
+                initial={false} animate={{ scale: dragging ? 1.28 : 1 }} transition={reduced ? { duration: 0 } : spring.snappy} onKeyDown={onKeyDown} onBlur={() => setKeyed(false)} >{renderElasticThumb?.(dragging)}</motion.div>
             </motion.div>
           </motion.div>
         </div>

@@ -50,6 +50,7 @@ const SKILL_COPY_ITEMS = [
   "components",
   "lib",
   "references",
+  "registry",
   "skills",
   "scripts",
 ];

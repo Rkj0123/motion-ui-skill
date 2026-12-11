@@ -6,7 +6,7 @@ import re
 import sys
 from pathlib import Path
 
-from recategorize import EXPLICIT_CATEGORY_MAP, LIQUID_GLASS_SPECS
+from recategorize import EXPLICIT_CATEGORY_MAP, LIQUID_GLASS_SPECS, adaptation_specs
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,7 +26,7 @@ def main() -> int:
     category_slugs = [cat["slug"] for cat in categories]
     require(len(category_slugs) == 12, f"expected 12 categories, got {len(category_slugs)}")
     require(len(set(category_slugs)) == 12, "duplicate category slugs")
-    expected_glass = {spec["slug"] for spec in LIQUID_GLASS_SPECS}
+    expected_glass = {spec["slug"] for spec in LIQUID_GLASS_SPECS + adaptation_specs(components)}
     require(set(components) == set(EXPLICIT_CATEGORY_MAP) | expected_glass, "catalogue does not match component specifications")
 
     orphan_categories = sorted(
@@ -54,7 +54,7 @@ def main() -> int:
     listed = []
     for slug, item in components.items():
         listed.append(slug)
-        for field in ("component_files", "util_files", "preview_files"):
+        for field in ("component_files", "util_files", "preview_files", "preview_util_files"):
             for relative in item.get(field, []):
                 path = Path(relative)
                 require(not path.is_absolute() and ".." not in path.parts, relative)

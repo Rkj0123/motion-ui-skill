@@ -1,0 +1,31 @@
+@layer base.glass {
+:where([data-transcript-panel], [data-transcript-action]) {
+  position: relative;
+  isolation: isolate;
+}
+}
+[data-transcript-lens] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background-color: color-mix(in srgb, var(--surface, Canvas) 92%, #7891a9);
+  box-shadow: inset 0 1px 1px #fff8, inset 0 -1px 2px #28475d38;
+}
+[data-transcript-lens="aqua"] {background-color: color-mix(in srgb, var(--surface, Canvas) 79%, #42b7ab)}
+[data-transcript-lens="amber"] {background-color: color-mix(in srgb, var(--surface, Canvas) 78%, #d6a34f)}
+[data-transcript-lens="iris"] {background-color: color-mix(in srgb, var(--surface, Canvas) 83%, #9186d1)}
+[data-transcript-action] {
+  box-shadow: inset 0 1px 0 #ffffff45, inset 0 -1px 1px #15252e24;
+  transition: background-color .16s ease-out, box-shadow .16s ease-out;
+}
+@media (hover: hover) {
+  [data-transcript-action]:enabled:hover {box-shadow: inset 0 1px 1px #ffffff80, inset 0 -1px 2px #21364b3b}
+}
+[data-transcript-action]:active,
+[data-transcript-action][aria-pressed="true"],
+[data-transcript-action][aria-expanded="true"] {box-shadow: inset 0 1px 2px #233b5047, inset 0 -1px 1px #ffffff90}
+@media (prefers-reduced-motion: reduce) {
+  [data-transcript-action] {transition-duration: 0s}
+}

@@ -27,6 +27,8 @@ export interface CascaderOption {
 }
 
 export interface CascaderProps extends Omit<HTMLMotionProps<"div">, "onChange"> {
+  renderBranchMark?: (state: boolean, content: React.ReactNode) => React.ReactNode;
+  renderBranchSurface?: (state: number) => React.ReactNode;
   options: CascaderOption[];
   value?: string[];
   onChange?: (path: string[], selectedOption: CascaderOption) => void;
@@ -36,6 +38,8 @@ export interface CascaderProps extends Omit<HTMLMotionProps<"div">, "onChange"> 
 }
 
 export function Cascader({
+  renderBranchMark = (_state, content) => content,
+  renderBranchSurface,
   options,
   value: controlledValue,
   onChange,
@@ -116,12 +120,12 @@ export function Cascader({
 
   return (
     <motion.div
-      className={cn(
+      className={[cn(
         "flex w-80 flex-col rounded-2xl border border-border bg-card shadow-sm overflow-hidden",
         className
-      )}
+      ), renderBranchSurface && "relative isolate"].filter(Boolean).join(" ")}
       {...props}
-    >
+    >{renderBranchSurface?.(activeTierPath.length)}
       {/* Search & Breadcrumb Bar */}
       <div className="border-b border-border/70 p-2.5 bg-muted/30">
         {searchable && (
@@ -249,7 +253,7 @@ export function Cascader({
                       ) : (
                         <div className="size-1.5 rounded-full bg-current" />
                       )}
-                      <span>{opt.label}</span>
+                      <span>{renderBranchMark(isSelected, opt.label)}</span>
                     </div>
 
                     <div className="flex items-center gap-1.5">

@@ -2,7 +2,7 @@
 
 import { AlarmClock } from "lucide-react";
 import { useEffect, useState } from "react";
-import { GlassSlideToConfirm } from "@/components/liquid-glass";
+import { GlassSlideToConfirm } from "@/components/liquid-glass/glass-slide-to-confirm";
 
 const clock = () =>
   new Date().toLocaleTimeString([], {

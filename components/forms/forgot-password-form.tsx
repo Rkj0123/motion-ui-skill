@@ -46,6 +46,8 @@ function FormLink({ href, className, children }: FormLinkProps) {
 
 export type ForgotPasswordFormProps = Readonly<
   {
+    renderFormSurface?: (state: "invalid" | "busy" | "idle") => React.ReactNode;
+    renderSubmitCap?: (state: boolean, content: React.ReactNode) => React.ReactNode;
     title?: string;
     subtitle?: string;
     submitLabel?: string;
@@ -64,6 +66,8 @@ export const ForgotPasswordForm = forwardRef<
   ForgotPasswordFormProps
 >(function ForgotPasswordForm(
   {
+    renderFormSurface,
+    renderSubmitCap = (_state, content) => content,
     className,
     title = "Reset your password",
     subtitle = "Enter the email linked to your account and we'll send a reset link.",
@@ -175,9 +179,9 @@ export const ForgotPasswordForm = forwardRef<
         onSubmit={handleSubmit}
         onReset={handleReset}
         aria-busy={busy}
-        className="rounded-3xl bg-white p-6 font-sans md:p-8"
+        className={["rounded-3xl bg-white p-6 font-sans md:p-8", renderFormSurface && "relative isolate"].filter(Boolean).join(" ")}
         {...props}
-      >
+      >{renderFormSurface?.(submitError || Boolean(error) ? "invalid" : busy ? "busy" : "idle")}
         <FormLink
           href={backHref}
           className="mb-5 inline-flex items-center gap-1.5 text-sm text-neutral-500 underline underline-offset-2 transition-colors hover:text-neutral-900"
@@ -249,13 +253,11 @@ export const ForgotPasswordForm = forwardRef<
           type="submit"
           disabled={busy}
           className="mt-6 flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-neutral-950 px-4 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {busy ? (
+        >{renderSubmitCap(busy, <>{busy ? (
             <Loader2 size={16} className="animate-spin" aria-hidden />
           ) : null}
           {busy ? "Sending…" : submitLabel}
-          {!busy ? <ChevronRight size={15} aria-hidden /> : null}
-        </button>
+          {!busy ? <ChevronRight size={15} aria-hidden /> : null}</>)}</button>
       </form>
     </div>
   );

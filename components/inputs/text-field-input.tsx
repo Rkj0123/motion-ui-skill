@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 
 export type TextFieldInputProps = Readonly<
   {
+    renderControl?: (state: boolean, content: React.ReactNode) => React.ReactNode;
     label?: string;
     hint?: string;
     error?: boolean;
@@ -17,6 +18,7 @@ export type TextFieldInputProps = Readonly<
 export const TextFieldInput = forwardRef<HTMLInputElement, TextFieldInputProps>(
   function TextFieldInput(
     {
+      renderControl = (_state, content) => content,
       className,
       containerClassName,
       id,
@@ -54,7 +56,7 @@ export const TextFieldInput = forwardRef<HTMLInputElement, TextFieldInputProps>(
           ) : null}
         </label>
 
-        <input
+        {renderControl(error, <input
           ref={ref}
           id={inputId}
           type={type}
@@ -70,7 +72,7 @@ export const TextFieldInput = forwardRef<HTMLInputElement, TextFieldInputProps>(
             className,
           )}
           {...props}
-        />
+        />)}
 
         {error ? (
           <p id={errorId} role="alert" className="mt-1.5 text-xs text-rose-600">

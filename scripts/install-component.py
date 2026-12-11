@@ -127,7 +127,7 @@ def install_component(catalog, slug, dest_dir, include_previews=False, style=Non
     
     files_to_copy = list(item.get("component_files", [])) + list(item.get("util_files", []))
     if include_previews:
-        files_to_copy += list(item.get("preview_files", []))
+        files_to_copy += list(item.get("preview_files", [])) + list(item.get("preview_util_files", []))
     if style:
         files_to_copy += ["lib/styles.ts", "lib/ease.ts"]
 
@@ -166,7 +166,7 @@ def install_component(catalog, slug, dest_dir, include_previews=False, style=Non
     print(f"\n✨ Successfully copied {copied} file(s) to {dest}!")
     
     # Check dependencies
-    deps = item.get("dependencies", [])
+    deps = sorted(set(item.get("dependencies", [])) | (set(item.get("preview_dependencies", [])) if include_previews else set()))
     if deps:
         deps_str = " ".join(deps)
         print("\n📦 Required External Dependencies:")

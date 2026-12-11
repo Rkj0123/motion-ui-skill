@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
 import { createServer } from "vite";
@@ -90,6 +91,47 @@ try {
     for (let i = 0; i < 100 && !atRest(); i++) await delay(20);
     assert.ok(atRest(), "pointer cancellation settles the pane");
   }
+  const catalogue = JSON.parse(readFileSync(new URL("../catalog.json", import.meta.url))).components;
+  const authoredBackdrops = Object.values(catalogue).filter(entry =>
+    /^components\/background-(gradient|pattern)\//.test(entry.component_files[0])
+  );
+  assert.ok(authoredBackdrops.length > 0);
+  for (const original of authoredBackdrops) {
+    const entry = catalogue["glass-" + original.slug];
+    assert.equal(entry.source_slug, original.slug);
+    assert.ok(entry.util_files.includes(original.component_files[0]), original.slug + " installs its own artwork");
+    const variant = await load(entry.slug);
+    const Background = Object.values(variant)[0];
+    const ref = { current: null };
+    let forwarded = 0;
+    await render(h(Background, { ref, onPointerMove: () => forwarded++ }, action));
+    assert.equal(ref.current, container.firstElementChild);
+    assert.equal(ref.current.dataset.slot, original.slug);
+    assert.ok(host()?.closest('[aria-hidden="true"]'));
+    assert.equal(host().contains(container.querySelector("button")), false);
+    const before = clicks;
+    await act(() => container.querySelector("button").click());
+    assert.equal(clicks, before + 1, original.slug + " preserves interactive children");
+    ref.current.getBoundingClientRect = () => ({ left: 0, top: 0, width: 200, height: 100 });
+    const move = new window.MouseEvent("pointermove", { bubbles: true, clientX: 165, clientY: 85 });
+    Object.defineProperty(move, "pointerType", { value: "mouse" });
+    ref.current.dispatchEvent(move);
+    assert.equal(forwarded, 1);
+    if (original === authoredBackdrops[0]) {
+      const resting = () => ["", "none"].includes(host().style.transform);
+      if (process.argv.includes("--reduce")) {
+        await delay(60);
+        assert.ok(resting(), "reduced motion keeps the background lens still");
+      } else {
+        for (let i = 0; i < 50 && resting(); i++) await delay(10);
+        assert.ok(!resting(), "background lens follows pointer");
+        ref.current.dispatchEvent(new window.MouseEvent("pointercancel", { bubbles: true }));
+        for (let i = 0; i < 100 && !resting(); i++) await delay(10);
+        assert.ok(resting(), "background lens settles on cancellation");
+      }
+    }
+  }
+  console.log("PASS:", authoredBackdrops.length, "source backgrounds, optical layers, refs and child actions");
   const { GlassAnimatedBadgePreview } = await server.ssrLoadModule("/components/previews/liquid-glass/glass-animated-badge.preview.tsx");
   await render(h("div", null, h(GlassAnimatedBadgePreview), h(GlassAnimatedBadgePreview)));
   const [first, second] = container.querySelectorAll('[aria-label="Export status"]');

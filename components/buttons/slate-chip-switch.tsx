@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 
 export type SlateChipSwitchProps = Readonly<
   {
+    renderThumb?: (state: boolean) => React.ReactNode;
     checked?: boolean;
     defaultChecked?: boolean;
     onCheckedChange?: (checked: boolean) => void;
@@ -36,6 +37,7 @@ export const SlateChipSwitch = forwardRef<
 >(
   (
     {
+      renderThumb,
       className,
       checked,
       defaultChecked = false,
@@ -84,7 +86,7 @@ export const SlateChipSwitch = forwardRef<
         />
 
         <span aria-hidden="true" data-layer="chip-track" className={CHIP_TRACK}>
-          <span data-layer="chip-thumb" className={CHIP_THUMB} />
+          <span data-layer="chip-thumb" className={CHIP_THUMB} >{renderThumb?.(isOn)}</span>
         </span>
       </label>
     );

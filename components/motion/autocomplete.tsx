@@ -20,6 +20,7 @@ export interface AutocompleteItem {
 }
 
 export interface AutocompleteProps extends Omit<HTMLMotionProps<"div">, "onChange"> {
+  renderSearchLens?: (state: boolean) => React.ReactNode;
   items: AutocompleteItem[];
   value?: string;
   onChange?: (item: AutocompleteItem) => void;
@@ -29,6 +30,7 @@ export interface AutocompleteProps extends Omit<HTMLMotionProps<"div">, "onChang
 }
 
 export function Autocomplete({
+  renderSearchLens,
   items,
   value = "",
   onChange,
@@ -98,7 +100,7 @@ export function Autocomplete({
     <motion.div ref={containerRef} className={cn("relative w-full max-w-sm", className)} {...props}>
       {/* Search Input Box */}
       <div className="relative flex items-center rounded-xl border border-border bg-card shadow-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
-        <Search className="absolute left-3 size-4 text-muted-foreground pointer-events-none" />
+        <Search className="absolute left-3 size-4 text-muted-foreground pointer-events-none" />{renderSearchLens?.(isOpen)}
         <input
           ref={inputRef}
           type="text"

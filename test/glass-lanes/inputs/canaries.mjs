@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+import { createRef } from "react";
+import { win, h, act, stage, render, get, key, edit, close } from "./setup.mjs";
+try {
+  const NumberField=await get("glass-number-field","GlassNumberField");
+  let steps=[]; await render(h(NumberField,{min:0,max:1,step:0.5,onChange:n=>steps.push(n)}));
+  const [minus,plus]=stage.querySelectorAll("button");
+  assert.equal(minus.disabled,true); await act(()=>plus.click());
+  await key(stage.firstElementChild,"ArrowUp"); assert.equal(plus.disabled,true);
+  await key(stage.firstElementChild,"ArrowDown");assert.deepEqual(steps,[0.5,1,0.5]);
+  assert.equal(stage.querySelector("output").textContent,"0.5");
+  await render(h(NumberField,{value:0,min:0,max:2,onChange:n=>steps.push(n)}));await act(()=>plus.click());
+  assert.equal(stage.querySelector("output").textContent,"0"); assert.equal(steps.at(-1),1);
+  const Password=await get("glass-password-input","GlassPasswordInput");
+  let changes=[]; await render(h(Password,{id:"secret","aria-describedby":"external",onChange:(...a)=>changes.push(a)}));
+  const password=stage.querySelector("input"),eye=stage.querySelector("button");
+  const initialLayers = [...stage.querySelectorAll("canvas")];
+  await edit(password,"Abc123!x");assert.deepEqual(changes,[["Abc123!x",true]]);
+  assert.deepEqual([...stage.querySelectorAll("canvas")], initialLayers, "scoring does not mount a transient GPU canvas");
+  assert.ok(stage.querySelector('[role="status"]').textContent.includes("Strong"));
+  assert.ok(password.getAttribute("aria-describedby").split(" ").includes("external"));
+  await act(()=>eye.click());assert.equal(password.type,"text");assert.equal(stage.querySelector("input"),password);
+  await act(()=>eye.click());assert.equal(password.type,"password");
+  await render(h(Password,{disabled:true,value:"fixed"}));assert.ok(stage.querySelector("button").disabled);
+  const Field=await get("glass-input","GlassInput");
+  const ref=createRef();let focus=0,blur=0,typed=[];
+  const props={ref,label:"Contact",onFocus:()=>focus++,onBlur:()=>blur++,onChange:s=>typed.push(s),leftIcon:h("i",{"data-custom":""})};
+  await render(h(Field,props));const input=ref.current,facet=stage.querySelector("[data-input-facet]");
+  assert.ok(input instanceof win.HTMLInputElement);assert.equal(stage.querySelector("label").htmlFor,input.id);assert.ok(stage.querySelector("[data-field-jewel] [data-custom]"));
+  await act(()=>input.focus());assert.equal(focus,1);assert.equal(facet.dataset.finish,"active");
+  await edit(input,"mira");assert.deepEqual(typed,["mira"]);await act(()=>input.blur());assert.equal(blur,1);
+  await render(h(Field,{...props,error:"Enter an address",value:"fixed"}));
+  assert.equal(stage.querySelector("[data-input-facet]"),facet);assert.equal(facet.dataset.finish,"invalid");assert.equal(input.getAttribute("aria-invalid"),"true");
+  assert.equal(document.getElementById(input.getAttribute("aria-describedby")).textContent,"Enter an address");
+  await render(h(Field,{...props,success:true,value:"valid"})); assert.equal(facet.dataset.finish,"good");
+  console.log("PASS: number bounds, key and controlled values; password validity, reveal and description; native input ref, callbacks and four optical states (no WebGL2; "+(process.argv.includes("--reduce")?"reduced":"normal")+" motion).");
+} finally { await close(); }

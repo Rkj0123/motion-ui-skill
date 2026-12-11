@@ -20,11 +20,12 @@ const SPRING_BOUNCY = { type: "spring", stiffness: 500, damping: 14, mass: 0.7 }
 
 export interface RangeSliderProps extends SliderOptions {
   /** Render a tick dot at each step. */
+  renderThumb?: (state: boolean) => React.ReactNode;
   showTicks?: boolean;
   className?: string;
 }
 
-export function RangeSlider({ showTicks = true, className, ...options }: RangeSliderProps) {
+export function RangeSlider({ renderThumb, showTicks = true, className, ...options }: RangeSliderProps) {
   const reduce = useReducedMotion();
   const { percent, dragging, min, max, step, trackProps, sliderProps } = useSlider(options);
 
@@ -87,7 +88,7 @@ export function RangeSlider({ showTicks = true, className, ...options }: RangeSl
         transition={SPRING_BOUNCY}
         className="absolute top-1/2 h-5 w-1.5 rounded-sm bg-foreground shadow-sm outline-none ring-inset ring-foreground/30 focus-visible:ring-4"
         style={{ left, x: thumbX, y: "-50%" }}
-      />
+      >{renderThumb?.(dragging)}</motion.div>
     </div>
   );
 }

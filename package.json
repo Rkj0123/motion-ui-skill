@@ -41,6 +41,7 @@
     "data",
     "lib",
     "references",
+    "registry",
     "skills",
     "scripts/**/*.py",
     "scripts/**/*.mjs",
@@ -56,13 +57,14 @@
     "icons"
   ],
   "scripts": {
-    "test": "node test/test_installer.mjs && npm run test:previews && node test/test_liquid_glass_adaptations.mjs && node test/test_liquid_glass_adaptations.mjs --reduce",
+    "test": "node test/test_installer.mjs && npm run test:previews && node test/test_liquid_glass_adaptations.mjs && node test/test_liquid_glass_adaptations.mjs --reduce && npm run test:glass-catalogue && node test/glass-lanes/blocks/layout.mjs",
     "promo:setup": "npm install",
     "promo:dev": "vite --port 5173",
     "promo:record": "node promo/scripts/record.js",
     "promo:build-video": "python3 promo/scripts/build_videos.py",
     "promo:all": "node promo/scripts/run_all.js",
-    "test:previews": "node test/test_preview_contracts.mjs"
+    "test:previews": "node test/test_preview_contracts.mjs",
+    "test:glass-catalogue": "python3 -B test/test_glass_catalogue.py"
   },
   "devDependencies": {
     "@playwright/test": "^1.50.0",

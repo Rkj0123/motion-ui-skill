@@ -1,0 +1,425 @@
+{
+  "marquee": {
+    "slug": "glass-marquee",
+    "export": "GlassMarquee",
+    "verb": "Scroll",
+    "description": "Each moving child carries its own polished edge through the marquee seam.",
+    "reference": "glass-card",
+    "response": "Each moving child carries its own polished edge through the marquee seam."
+  },
+  "cylinder-carousel": {
+    "slug": "glass-cylinder-carousel",
+    "export": "GlassCylinderCarousel",
+    "verb": "Rotate",
+    "description": "The highlight travels with each carousel face through its projected arc as drag changes rotation.",
+    "reference": "glass-card",
+    "response": "The highlight travels with each carousel face through its projected arc as drag changes rotation."
+  },
+  "aspect-ratio": {
+    "slug": "glass-aspect-ratio",
+    "export": "GlassAspectRatio",
+    "verb": "Frame",
+    "description": "The aperture holds the requested ratio and its cool rim brightens when the media entrance finishes.",
+    "reference": "glass-card",
+    "response": "The aperture holds the requested ratio and its cool rim brightens when the media entrance finishes."
+  },
+  "audio-player": {
+    "slug": "glass-audio-player",
+    "export": "GlassAudioPlayer",
+    "verb": "Listen",
+    "description": "A tinted play lens marks playback while a beveled progress edge follows scrubbing.",
+    "reference": "glass-button",
+    "response": "A tinted play lens marks playback while a beveled progress edge follows scrubbing."
+  },
+  "audio-recorder": {
+    "slug": "glass-audio-recorder",
+    "export": "GlassAudioRecorder",
+    "verb": "Record",
+    "description": "Recording colors the waveform window and recording key together. Pausing clears their tint.",
+    "reference": "glass-button",
+    "response": "Recording colors the waveform window and recording key together. Pausing clears their tint."
+  },
+  "laptop": {
+    "slug": "glass-laptop",
+    "export": "GlassLaptop",
+    "verb": "Present",
+    "description": "The display perimeter catches the pointer highlight while the lower bar follows the selected hardware finish.",
+    "reference": "glass-card",
+    "response": "The display perimeter catches the pointer highlight while the lower bar follows the selected hardware finish."
+  },
+  "phone": {
+    "slug": "glass-phone",
+    "export": "GlassPhone",
+    "verb": "Frame",
+    "description": "The cover glass follows the phone screen through full and cropped views, including its camera island.",
+    "reference": "glass-card",
+    "response": "The cover glass follows the phone screen through full and cropped views, including its camera island."
+  },
+  "ipad": {
+    "slug": "glass-ipad",
+    "export": "GlassIpad",
+    "verb": "Frame",
+    "description": "The tablet screen and camera carry separate reflective edges as the frame is cropped or resized.",
+    "reference": "glass-card",
+    "response": "The tablet screen and camera carry separate reflective edges as the frame is cropped or resized."
+  },
+  "apple-watch": {
+    "slug": "glass-apple-watch",
+    "export": "GlassAppleWatch",
+    "verb": "Wear",
+    "description": "A curved watch crystal sits over the display and the crown catches a separate rim highlight.",
+    "reference": "glass-card",
+    "response": "A curved watch crystal sits over the display and the crown catches a separate rim highlight."
+  },
+  "browser": {
+    "slug": "glass-browser",
+    "export": "GlassBrowser",
+    "verb": "Browse",
+    "description": "The location field and content viewport catch independent reflections in the selected browser theme.",
+    "reference": "glass-card",
+    "response": "The location field and content viewport catch independent reflections in the selected browser theme."
+  },
+  "ipod": {
+    "slug": "glass-ipod",
+    "export": "GlassIpod",
+    "verb": "Cue",
+    "description": "Pointer movement across the click wheel and display picks out concentric polished rims.",
+    "reference": "glass-button",
+    "response": "Pointer movement across the click wheel and display picks out concentric polished rims."
+  },
+  "polaroid-image": {
+    "slug": "glass-polaroid-image",
+    "export": "GlassPolaroidImage",
+    "verb": "Develop",
+    "description": "The photographic aperture and the wider print edge carry separate highlights through the print rotation.",
+    "reference": "glass-card",
+    "response": "The photographic aperture and the wider print edge carry separate highlights through the print rotation."
+  },
+  "instagram-post": {
+    "slug": "glass-instagram-post",
+    "export": "GlassInstagramPost",
+    "verb": "React",
+    "description": "Each social action catches a press glint within the post’s glass enclosure.",
+    "reference": "glass-button",
+    "response": "Each social action catches a press glint within the post’s glass enclosure."
+  },
+  "threads-post": {
+    "slug": "glass-threads-post",
+    "export": "GlassThreadsPost",
+    "verb": "React",
+    "description": "Liking the post changes pigment on its reaction key while the photo retains its clear beveled edge.",
+    "reference": "glass-button",
+    "response": "Liking the post changes pigment on its reaction key while the photo retains its clear beveled edge."
+  },
+  "now-playing-bar": {
+    "slug": "glass-now-playing-bar",
+    "export": "GlassNowPlayingBar",
+    "verb": "Play",
+    "description": "Play changes the transport lens and the progress bevel stays attached to the authored fill width.",
+    "reference": "glass-button",
+    "response": "Play changes the transport lens and the progress bevel stays attached to the authored fill width."
+  },
+  "twitter-post": {
+    "slug": "glass-twitter-post",
+    "export": "GlassTwitterPost",
+    "verb": "Reply",
+    "description": "The action row gains a fine glass rail and each native action compresses its own bevel on press.",
+    "reference": "glass-button",
+    "response": "The action row gains a fine glass rail and each native action compresses its own bevel on press."
+  },
+  "film-strip": {
+    "slug": "glass-film-strip",
+    "export": "GlassFilmStrip",
+    "verb": "Expose",
+    "description": "Each negative and frame number catches a short reflection within the strip’s original perforations.",
+    "reference": "glass-card",
+    "response": "Each negative and frame number catches a short reflection within the strip’s original perforations."
+  },
+  "discord-chat": {
+    "slug": "glass-discord-chat",
+    "export": "GlassDiscordChat",
+    "verb": "Send",
+    "description": "Typing tints the send lens. Submitting the draft clears the lens and adds the message to the glass scroll area.",
+    "reference": "glass-button",
+    "response": "Typing tints the send lens. Submitting the draft clears the lens and adds the message to the glass scroll area."
+  },
+  "linked-in-profile": {
+    "slug": "glass-linked-in-profile",
+    "export": "GlassLinkedInProfile",
+    "verb": "Connect",
+    "description": "The avatar carries a rounded crystal rim and both profile actions respond to pointer pressure.",
+    "reference": "glass-button",
+    "response": "The avatar carries a rounded crystal rim and both profile actions respond to pointer pressure."
+  },
+  "facebook-post": {
+    "slug": "glass-facebook-post",
+    "export": "GlassFacebookPost",
+    "verb": "React",
+    "description": "The statistics rail stays legible while the post’s reaction, comment and share keys catch individual highlights.",
+    "reference": "glass-button",
+    "response": "The statistics rail stays legible while the post’s reaction, comment and share keys catch individual highlights."
+  },
+  "twitter-profile": {
+    "slug": "glass-twitter-profile",
+    "export": "GlassTwitterProfile",
+    "verb": "Follow",
+    "description": "The cover and avatar have separate polished edges, and pressing Follow depresses the key bevel.",
+    "reference": "glass-button",
+    "response": "The cover and avatar have separate polished edges, and pressing Follow depresses the key bevel."
+  },
+  "gallery-grid": {
+    "slug": "glass-gallery-grid",
+    "export": "GlassGalleryGrid",
+    "verb": "Browse",
+    "description": "The lead photo and two crops receive individual panes that follow the gallery grid.",
+    "reference": "glass-card",
+    "response": "The lead photo and two crops receive individual panes that follow the gallery grid."
+  },
+  "glass-overlay-image": {
+    "slug": "glass-photo-overlay",
+    "export": "GlassPhotoOverlay",
+    "verb": "Explore",
+    "description": "A beveled information plate sits on the image while the like, share and explore controls catch separate press highlights.",
+    "reference": "glass-button",
+    "response": "A beveled information plate sits on the image while the like, share and explore controls catch separate press highlights."
+  },
+  "photo-album": {
+    "slug": "glass-photo-album",
+    "export": "GlassPhotoAlbum",
+    "verb": "Turn",
+    "description": "Moving through the album changes the selected marker while the photograph stays beneath a fixed glass rim.",
+    "reference": "glass-button",
+    "response": "Moving through the album changes the selected marker while the photograph stays beneath a fixed glass rim."
+  },
+  "github-repo": {
+    "slug": "glass-github-repo",
+    "export": "GlassGithubRepo",
+    "verb": "Star",
+    "description": "Starring the repository tints the star lens and updates its count. Removing the star clears both.",
+    "reference": "glass-button",
+    "response": "Starring the repository tints the star lens and updates its count. Removing the star clears both."
+  },
+  "museum-placard": {
+    "slug": "glass-museum-placard",
+    "export": "GlassMuseumPlacard",
+    "verb": "Flip",
+    "description": "Two beveled labels rotate with the placard and its flip control takes the reverse-side tint.",
+    "reference": "glass-button",
+    "response": "Two beveled labels rotate with the placard and its flip control takes the reverse-side tint."
+  },
+  "gallery-wall": {
+    "slug": "glass-gallery-wall",
+    "export": "GlassGalleryWall",
+    "verb": "Hang",
+    "description": "A slim polished mat follows the photograph and its inset paper frame.",
+    "reference": "glass-card",
+    "response": "A slim polished mat follows the photograph and its inset paper frame."
+  },
+  "linked-in-post": {
+    "slug": "glass-linked-in-post",
+    "export": "GlassLinkedInPost",
+    "verb": "Discuss",
+    "description": "The linked content and its four social actions carry separate bevels, leaving the post text readable.",
+    "reference": "glass-button",
+    "response": "The linked content and its four social actions carry separate bevels, leaving the post text readable."
+  },
+  "transform-box-frame": {
+    "slug": "glass-transform-box-frame",
+    "export": "GlassTransformBoxFrame",
+    "verb": "Transform",
+    "description": "Four glass handles and the media pane follow the authored box dimensions and corner colors.",
+    "reference": "glass-card",
+    "response": "Four glass handles and the media pane follow the authored box dimensions and corner colors."
+  },
+  "transform-plus-frame": {
+    "slug": "glass-transform-plus-frame",
+    "export": "GlassTransformPlusFrame",
+    "verb": "Align",
+    "description": "The drafting crosses and inset pane keep their highlights aligned to the adjustable frame.",
+    "reference": "glass-card",
+    "response": "The drafting crosses and inset pane keep their highlights aligned to the adjustable frame."
+  },
+  "sticky-note-polaroid-frame": {
+    "slug": "glass-sticky-note-polaroid-frame",
+    "export": "GlassStickyNotePolaroidFrame",
+    "verb": "Pin",
+    "description": "The snapshot and tilted sticky note reflect at different edges while retaining their original overlap.",
+    "reference": "glass-card",
+    "response": "The snapshot and tilted sticky note reflect at different edges while retaining their original overlap."
+  },
+  "hard-shadow-polaroid-frame": {
+    "slug": "glass-hard-shadow-polaroid-frame",
+    "export": "GlassHardShadowPolaroidFrame",
+    "verb": "Mount",
+    "description": "The print’s inset glass and hard outer edge share the geometry of its adjustable shadow.",
+    "reference": "glass-card",
+    "response": "The print’s inset glass and hard outer edge share the geometry of its adjustable shadow."
+  },
+  "circle-cut-frame": {
+    "slug": "glass-circle-cut-frame",
+    "export": "GlassCircleCutFrame",
+    "verb": "Cut",
+    "description": "The image sits below a polished inner edge while the original perforations define the outer frame.",
+    "reference": "glass-card",
+    "response": "The image sits below a polished inner edge while the original perforations define the outer frame."
+  },
+  "music-player": {
+    "slug": "glass-music-player",
+    "export": "GlassMusicPlayer",
+    "verb": "Play",
+    "description": "The transport key tints during playback while the artwork and progress fill keep separate glass edges.",
+    "reference": "glass-button",
+    "response": "The transport key tints during playback while the artwork and progress fill keep separate glass edges."
+  },
+  "photo-contact-sheet": {
+    "slug": "glass-photo-contact-sheet",
+    "export": "GlassPhotoContactSheet",
+    "verb": "Inspect",
+    "description": "Each frame number and thumbnail has its own glass edge, aligned to the contact sheet grid.",
+    "reference": "glass-card",
+    "response": "Each frame number and thumbnail has its own glass edge, aligned to the contact sheet grid."
+  },
+  "music-playlist": {
+    "slug": "glass-music-playlist",
+    "export": "GlassMusicPlaylist",
+    "verb": "Queue",
+    "description": "Selecting a track tints its row and clears the previously active one.",
+    "reference": "glass-button",
+    "response": "Selecting a track tints its row and clears the previously active one."
+  },
+  "stamp-postcard": {
+    "slug": "glass-stamp-postcard",
+    "export": "GlassStampPostcard",
+    "verb": "Post",
+    "description": "The photograph and angled postage stamp carry separate highlights without covering the address text.",
+    "reference": "glass-card",
+    "response": "The photograph and angled postage stamp carry separate highlights without covering the address text."
+  },
+  "team-member": {
+    "slug": "glass-team-member",
+    "export": "GlassTeamMember",
+    "verb": "Meet",
+    "description": "The portrait catches light around its edge while the revealed contact keys compress under a press.",
+    "reference": "glass-button",
+    "response": "The portrait catches light around its edge while the revealed contact keys compress under a press."
+  },
+  "testimonial": {
+    "slug": "glass-testimonial",
+    "export": "GlassTestimonial",
+    "verb": "Read",
+    "description": "The quote stays behind a polished face while navigation keys carry the change from one reviewer to the next.",
+    "reference": "glass-button",
+    "response": "The quote stays behind a polished face while navigation keys carry the change from one reviewer to the next."
+  },
+  "travel-postcard": {
+    "slug": "glass-travel-postcard",
+    "export": "GlassTravelPostcard",
+    "verb": "Visit",
+    "description": "The travel photograph, stamp and inset print catch light on their own planes.",
+    "reference": "glass-card",
+    "response": "The travel photograph, stamp and inset print catch light on their own planes."
+  },
+  "slow-living-polaroid": {
+    "slug": "glass-slow-living-polaroid",
+    "export": "GlassSlowLivingPolaroid",
+    "verb": "Collect",
+    "description": "A fine glass edge follows the skewed photo mount and preserves its tape and caption.",
+    "reference": "glass-card",
+    "response": "A fine glass edge follows the skewed photo mount and preserves its tape and caption."
+  },
+  "image-open-tilt": {
+    "slug": "glass-image-open-tilt",
+    "export": "GlassImageOpenTilt",
+    "verb": "Expand",
+    "description": "The thumbnail’s bevel travels with its tilt and the expanded image gets a larger glass perimeter with its own close key.",
+    "reference": "glass-button",
+    "response": "The thumbnail’s bevel travels with its tilt and the expanded image gets a larger glass perimeter with its own close key."
+  },
+  "voice-note": {
+    "slug": "glass-voice-note",
+    "export": "GlassVoiceNote",
+    "verb": "Listen",
+    "description": "Playback colors the primary lens, scrubbing stays on the waveform, and the time key keeps its own polished edge.",
+    "reference": "glass-button",
+    "response": "Playback colors the primary lens, scrubbing stays on the waveform, and the time key keeps its own polished edge.",
+    "additional_exports": [
+      "GlassVoiceNoteGroup"
+    ]
+  },
+  "image-compare": {
+    "slug": "glass-image-compare",
+    "export": "GlassImageCompare",
+    "verb": "Compare",
+    "description": "Dragging carries the glass handle with the dividing line and brightens its bevel until release.",
+    "reference": "glass-button",
+    "response": "Dragging carries the glass handle with the dividing line and brightens its bevel until release."
+  },
+  "carousel": {
+    "slug": "glass-carousel",
+    "export": "GlassCarousel",
+    "verb": "Slide",
+    "description": "Slides keep their optical edges through travel; playback tint and the expanding marker follow the carousel state.",
+    "reference": "glass-button",
+    "response": "Slides keep their optical edges through travel; playback tint and the expanding marker follow the carousel state."
+  },
+  "circular-orbit": {
+    "slug": "glass-circular-orbit",
+    "export": "GlassCircularOrbit",
+    "verb": "Orbit",
+    "description": "Each photograph carries its own small glass perimeter through the orbital transform.",
+    "reference": "glass-card",
+    "response": "Each photograph carries its own small glass perimeter through the orbital transform."
+  },
+  "profile-card": {
+    "slug": "glass-profile-card",
+    "export": "GlassProfileCard",
+    "verb": "Connect",
+    "description": "The inset profile emblem catches light and the native action and website controls each receive a pressure bevel.",
+    "reference": "glass-button",
+    "response": "The inset profile emblem catches light and the native action and website controls each receive a pressure bevel."
+  },
+  "story-card": {
+    "slug": "glass-story-card",
+    "export": "GlassStoryCard",
+    "verb": "Read",
+    "description": "As a story reaches the center its edge changes pigment and the navigation arrows retain independent glass faces.",
+    "reference": "glass-button",
+    "response": "As a story reaches the center its edge changes pigment and the navigation arrows retain independent glass faces."
+  },
+  "skeumorphic-music-card": {
+    "slug": "glass-skeumorphic-music-card",
+    "export": "GlassSkeumorphicMusicCard",
+    "verb": "Spin",
+    "description": "The record cover and pressed transport buttons catch different highlights while the progress bevel follows its fill.",
+    "reference": "glass-button",
+    "response": "The record cover and pressed transport buttons catch different highlights while the progress bevel follows its fill."
+  },
+  "split-showcase": {
+    "slug": "glass-split-showcase",
+    "export": "GlassSplitShowcase",
+    "verb": "Compare",
+    "description": "Each project panel’s bevel travels with its own spring and its link keeps a separate glass pressure response.",
+    "reference": "glass-button",
+    "response": "Each project panel’s bevel travels with its own spring and its link keeps a separate glass pressure response.",
+    "additional_exports": [
+      "GlassVercelLogo",
+      "GlassTracwellLogo"
+    ]
+  },
+  "hover-img": {
+    "slug": "glass-hover-img",
+    "export": "GlassHoverImg",
+    "verb": "Reveal",
+    "description": "The floating thumbnail carries a polished edge as it tracks the hovered project row.",
+    "reference": "glass-card",
+    "response": "The floating thumbnail carries a polished edge as it tracks the hovered project row."
+  },
+  "draggable-marquee": {
+    "slug": "glass-draggable-marquee",
+    "export": "GlassDraggableMarquee",
+    "verb": "Drag",
+    "description": "Each artwork carries a small glass rim as pointer drag or keyboard travel moves the strip.",
+    "reference": "glass-card",
+    "response": "Each artwork carries a small glass rim as pointer drag or keyboard travel moves the strip."
+  }
+}

@@ -657,13 +657,24 @@ function localeOf(lang: string) {
   return is
 }
 
+// Nested CSS filter groups cannot share a backing canvas while either is live.
+// Reuse the small capture-sized surfaces on subsequent snapshots.
+const filteredSurfaces: HTMLCanvasElement[] = []
+const blurredSurfaces: HTMLCanvasElement[] = []
+const blurOnly = /^blur\(([\d.]+)px\)$/
+function gaussianRadius(filter: string) {
+  return Number(blurOnly.exec(filter)?.[1]) || 0
+}
+
 export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: DomSnapshotOptions) {
-  const { origin, region, pinnedIn, skip, onStale, cacheKey = document.documentElement.className, found } = options
+  const { origin, pinnedIn, skip, onStale, cacheKey = document.documentElement.className, found } = options
   const originX = origin.left
   const originY = origin.top
   const deferred: { element: Element; opacity: number }[] = []
-  const intersects = (rect: DOMRect) =>
-    !region || (rect.right > region.left && rect.left < region.right && rect.bottom > region.top && rect.top < region.bottom)
+  let region = options.region
+  let filterDepth = 0
+  const intersects = (rect: DOMRect, halo = 0) =>
+    !region || (rect.right + halo > region.left && rect.left - halo < region.right && rect.bottom + halo > region.top && rect.top - halo < region.bottom)
   const lang = localeOf(document.documentElement.lang)
   const range = document.createRange()
 
@@ -677,7 +688,7 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
       found?.pinned.push(element)
       return
     }
-    const drawChildren = () => {
+    const drawChildren = (childOpacity = opacity) => {
       const inFlexOrGrid = /flex|grid/.test(style.display)
       const children: { node: ChildNode; childStyle: CSSStyleDeclaration | null; layer: number; z: number; rect?: DOMRect }[] = []
       for (const node of element.childNodes) {
@@ -694,7 +705,7 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
         let rect: DOMRect | undefined
         if (childStyle.position !== 'fixed' && childStyle.position !== 'sticky' && childStyle.display !== 'contents') {
           rect = node.getBoundingClientRect()
-          if (isEmpty(rect) || !intersects(rect)) continue
+          if (isEmpty(rect) || !intersects(rect, gaussianRadius(childStyle.filter) * 3)) continue
         }
         const [layer, z] = layerOf(childStyle, inFlexOrGrid)
         children.push({ node, childStyle, layer, z, rect })
@@ -702,9 +713,9 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
       // The sort is stable: within a layer, document order.
       children.sort((a, b) => a.layer - b.layer || a.z - b.z)
       for (const { node, childStyle, rect } of children) {
-        if (childStyle) walk(node as Element, opacity, false, childStyle, rect)
+        if (childStyle) walk(node as Element, childOpacity, false, childStyle, rect)
         else if (node.nodeType === Node.TEXT_NODE) {
-          ctx.globalAlpha = opacity
+          ctx.globalAlpha = childOpacity
           drawText(ctx, node as Text, style, originX, originY, lang, intersects, range)
         }
       }
@@ -717,7 +728,8 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
     const rect = measured ?? element.getBoundingClientRect()
     // Screen-reader-only text (a 1 px square) and empty boxes are not painted, a hairline is;
     // nothing outside the region is visited.
-    if (isEmpty(rect) || !intersects(rect)) return
+    const filterBlur = gaussianRadius(style.filter)
+    if (isEmpty(rect) || !intersects(rect, filterBlur * 3)) return
     if (found) {
       if (isDeferred) found.touched = true
       else if (!found.loose) {
@@ -737,6 +749,55 @@ export function drawDom(ctx: CanvasRenderingContext2D, root: Element, options: D
       ctx.clip(shape)
     }
     try {
+      // CSS filter blurs this element *with* its descendants, before the result
+      // is composited over earlier siblings. A per-primitive filter produces hard
+      // clipped ovals in the aurora background and blends siblings incorrectly.
+      if (filterBlur > .01 && filterDepth < 4 && "filter" in ctx) {
+        const dst = ctx
+        const m = dst.getTransform()
+        const pxPerCss = Math.max(Math.hypot(m.a, m.b), Math.hypot(m.c, m.d))
+        const halo = Math.ceil(filterBlur * 3 * pxPerCss)
+        const w = dst.canvas.width + halo * 2, h = dst.canvas.height + halo * 2
+        // Preserve the full Gaussian halo even for large filters; cap working
+        // resolution instead of allocating page-sized textures or clipping it.
+        // A broad Gaussian has no high-frequency detail left. Resolve it at
+        // roughly seven device pixels per sigma, then interpolate the soft field.
+        const res = Math.min(1, 1024 / Math.max(1, w, h), 7 / Math.max(1, filterBlur * pxPerCss))
+        const canvas = filteredSurfaces[filterDepth] ??= document.createElement("canvas")
+        const bw = Math.max(1, Math.ceil(w * res)), bh = Math.max(1, Math.ceil(h * res))
+        if (canvas.width !== bw) canvas.width = bw
+        if (canvas.height !== bh) canvas.height = bh
+        const sub = canvas.getContext("2d")
+        if (sub) {
+          const oldRegion = region
+          const margin = filterBlur * 3
+          if (region) region = {left: region.left - margin, top: region.top - margin, right: region.right + margin, bottom: region.bottom + margin}
+          sub.setTransform(1, 0, 0, 1, 0, 0)
+          sub.clearRect(0, 0, bw, bh)
+          sub.setTransform(m.a * res, m.b * res, m.c * res, m.d * res, (m.e + halo) * res, (m.f + halo) * res)
+          ctx = sub
+          filterDepth++
+          try { paintBox(element, style, rect, box, 1, () => drawChildren(1)) }
+          finally { filterDepth--; ctx = dst; region = oldRegion }
+          const softened = blurredSurfaces[filterDepth] ??= document.createElement("canvas")
+          if (softened.width !== bw) softened.width = bw
+          if (softened.height !== bh) softened.height = bh
+          const target = softened.getContext("2d")
+          if (!target) { paintBox(element, style, rect, box, opacity, drawChildren); return }
+          target.clearRect(0, 0, bw, bh)
+          target.filter = `blur(${filterBlur * pxPerCss * res}px)`
+          target.drawImage(canvas, 0, 0)
+          target.filter = "none"
+          dst.save()
+          try {
+            dst.setTransform(1, 0, 0, 1, 0, 0)
+            dst.globalAlpha = opacity
+            dst.imageSmoothingEnabled = true
+            dst.drawImage(softened, -halo, -halo, bw / res, bh / res)
+          } finally { dst.restore() }
+          return
+        }
+      }
       paintBox(element, style, rect, box, opacity, drawChildren)
     } finally {
       if (shape) ctx.restore()

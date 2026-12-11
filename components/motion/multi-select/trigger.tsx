@@ -13,11 +13,13 @@ import { cn } from "@/lib/utils";
 import { mergeRefs, useMultiSelectContext } from "./context";
 
 export interface MultiSelectTriggerProps {
+  renderDisclosure?: (state: boolean, content: React.ReactNode) => React.ReactNode;
   children: ReactNode;
   className?: string;
 }
 
 export function MultiSelectTrigger({
+  renderDisclosure = (_state, content) => content,
   children,
   className,
 }: MultiSelectTriggerProps) {
@@ -51,10 +53,10 @@ export function MultiSelectTrigger({
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
         {children}
       </div>
-      <ChevronsUpDown
+      {renderDisclosure(context.open, <ChevronsUpDown
         aria-hidden="true"
         className="size-4 shrink-0 text-muted-foreground"
-      />
+      />)}
     </div>
   );
 }

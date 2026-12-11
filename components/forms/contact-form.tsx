@@ -27,6 +27,8 @@ type ContactFormErrors = Partial<Record<keyof ContactFormValues, string>>;
 
 export type ContactFormProps = Readonly<
   {
+    renderFormSurface?: (state: "invalid" | "busy" | "idle") => React.ReactNode;
+    renderSubmitCap?: (state: boolean, content: React.ReactNode) => React.ReactNode;
     title?: string;
     subtitle?: string;
     submitLabel?: string;
@@ -65,6 +67,8 @@ function validateContact(
 export const ContactForm = forwardRef<HTMLDivElement, ContactFormProps>(
   function ContactForm(
     {
+      renderFormSurface,
+      renderSubmitCap = (_state, content) => content,
       className,
       title = "Get in touch",
       subtitle = "We usually reply within one business day.",
@@ -188,9 +192,9 @@ export const ContactForm = forwardRef<HTMLDivElement, ContactFormProps>(
           noValidate
           onSubmit={handleSubmit}
           onReset={handleReset}
-          className="rounded-3xl bg-white p-6 font-sans md:p-8"
+          className={["rounded-3xl bg-white p-6 font-sans md:p-8", renderFormSurface && "relative isolate"].filter(Boolean).join(" ")}
           {...props}
-        >
+        >{renderFormSurface?.(submitError || Object.keys(errors).length > 0 ? "invalid" : busy ? "busy" : "idle")}
           <input
             ref={honeypotRef}
             type="text"
@@ -401,13 +405,11 @@ export const ContactForm = forwardRef<HTMLDivElement, ContactFormProps>(
             type="submit"
             disabled={busy}
             className="mt-6 flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-neutral-950 px-4 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {busy ? (
+          >{renderSubmitCap(busy, <>{busy ? (
               <Loader2 size={16} className="animate-spin" aria-hidden />
             ) : null}
             {busy ? "Sending…" : submitLabel}
-            {!busy ? <ChevronRight size={15} aria-hidden /> : null}
-          </button>
+            {!busy ? <ChevronRight size={15} aria-hidden /> : null}</>)}</button>
         </form>
       </div>
     );

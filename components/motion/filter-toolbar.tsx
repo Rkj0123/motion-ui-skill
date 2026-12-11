@@ -22,6 +22,7 @@ export interface FilterMenuProps {
   align?: "start" | "end";
 }
 export interface FilterToolbarProps {
+  renderFilterRail?: (state: number) => React.ReactNode;
   filters: FilterChip[];
   onRemove: (id: string) => void;
   onClearAll?: () => void;
@@ -395,7 +396,7 @@ export function FilterMenu({ fields, onSelect, active = [], label = "Add filter"
   </div>;
 }
 
-export function FilterToolbar({ filters, onRemove, onClearAll, children, label = "Active filters", addFilter }: FilterToolbarProps) {
+export function FilterToolbar({ renderFilterRail, filters, onRemove, onClearAll, children, label = "Active filters", addFilter }: FilterToolbarProps) {
   const reduced = useReducedMotion() ?? false;
   const root = useRef<HTMLDivElement>(null), list = useRef<HTMLDivElement>(null);
   const armed = useRef(0), pendingFocus = useRef<number | null>(null);
@@ -436,7 +437,7 @@ export function FilterToolbar({ filters, onRemove, onClearAll, children, label =
   // The note waits for the leaving chips to fade before it rises in.
   const emptyText = reduced ? text : { ...text, transition: { ...enter, delay: motionTokens.duration.instant * .75 } };
   return <div ref={root} className={styles.toolbar} role="group" aria-label={label}>
-    <motion.div className={styles.frame} style={{ height: frameHeight }}>
+    <motion.div className={styles.frame} style={{ height: frameHeight }}>{renderFilterRail?.(filters.length)}
       <div ref={list} className={styles.chips}>
         <AnimatePresence initial={false}>
           {filters.map((filter, index) => <motion.span className={styles.slot} key={filter.id} {...slot(8)}><motion.span className={styles.chip} {...chip}><span className={styles.chipLabel}>{filter.label}{filter.value ? <span className={styles.value}><span className={styles.separator}> · </span><MorphText text={filter.value} /></span> : null}</span><button type="button" data-chip-remove={filter.id} aria-label={`Remove ${filter.label}${filter.value ? `: ${filter.value}` : ""}`} onClick={event => { if (document.activeElement === event.currentTarget) pendingFocus.current = index; onRemove(filter.id); }}><X size={14} strokeWidth={1.8} aria-hidden="true" /></button></motion.span></motion.span>)}

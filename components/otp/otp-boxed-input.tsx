@@ -263,6 +263,8 @@ function useResendTimer(initialSeconds: number, onResend?: () => void) {
 
 export type OtpBoxedInputProps = Readonly<
   {
+    renderCellMark?: (state: "focus" | "filled" | "empty") => React.ReactNode;
+    renderVerificationBadge?: (state: number, content: React.ReactNode) => React.ReactNode;
     length?: number;
     value?: string;
     defaultValue?: string;
@@ -284,6 +286,8 @@ export type OtpBoxedInputProps = Readonly<
 export const OtpBoxedInput = forwardRef<HTMLDivElement, OtpBoxedInputProps>(
   function OtpBoxedInput(
     {
+      renderCellMark,
+      renderVerificationBadge = (_state, content) => content,
       className,
       length = 6,
       value,
@@ -340,9 +344,7 @@ export const OtpBoxedInput = forwardRef<HTMLDivElement, OtpBoxedInputProps>(
                   ? "text-emerald-600"
                   : "text-foreground",
             )}
-          >
-            <Mail size={20} strokeWidth={1.75} aria-hidden />
-          </div>
+          >{renderVerificationBadge(filledCount, <><Mail size={20} strokeWidth={1.75} aria-hidden /></>)}</div>
 
           <p
             id={`${otp.groupId}-label`}
@@ -418,7 +420,7 @@ export const OtpBoxedInput = forwardRef<HTMLDivElement, OtpBoxedInputProps>(
                   className="pointer-events-none absolute inset-x-0 top-1/2 mx-auto h-6 w-0.5 -translate-y-1/2 animate-pulse bg-muted-foreground"
                 />
               ) : null}
-            </div>
+            {renderCellMark?.(activeIndex === index ? "focus" : digit ? "filled" : "empty")}</div>
           ))}
         </div>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { Flame, Headphones, Smartphone, Watch } from "lucide-react";
-import { GlassCard } from "@/components/liquid-glass";
+import { GlassCard } from "@/components/liquid-glass/glass-card";
 
 const wallpaper =
   "linear-gradient(155deg, #0a84ff 0 24%, #5e5ce6 24% 46%, #bf5af2 46% 66%, #ff375f 66% 84%, #ff9f0a 84%)";

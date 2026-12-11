@@ -16,6 +16,7 @@ export interface ChipOption { value: string; label: string; }
  * Arrow keys move between chips, Space or Enter toggles, and each chip is a pressed or unpressed button.
  */
 export interface ChipGroupProps {
+  renderGroupRail?: (state: number) => React.ReactNode;
   options: ChipOption[];
   value: string[];
   onValueChange: (value: string[]) => void;
@@ -203,7 +204,7 @@ function MoreChip({ hidden, expanded, tabbable, reduce, onToggle, onFocusChip, r
   </motion.button>;
 }
 
-export function ChipGroup({ options, value, onValueChange, label, multiple = true, maxVisible = Infinity, className }: ChipGroupProps) {
+export function ChipGroup({ renderGroupRail, options, value, onValueChange, label, multiple = true, maxVisible = Infinity, className }: ChipGroupProps) {
   const id = useId();
   const reduce = !!useReducedMotion();
   const [expanded, setExpanded] = useState(false);
@@ -242,13 +243,13 @@ export function ChipGroup({ options, value, onValueChange, label, multiple = tru
 
   return <LayoutGroup id={id}>
     <HeightFrame morphKey={`${expanded}|${value.join(",")}`} reduce={reduce}>
-      <div className={[styles.group, className].filter(Boolean).join(" ")} role="group" aria-label={label} onKeyDown={onKeyDown}>
+      <div className={[[styles.group, className].filter(Boolean).join(" "), renderGroupRail && "relative isolate"].filter(Boolean).join(" ")} role="group" aria-label={label} onKeyDown={onKeyDown}>
         <AnimatePresence mode="popLayout" initial={false}>
           {/* Chips revealed by the overflow grow in one after another, in reading order. */}
           {visible.map((option, index) => <Chip key={option.value} option={option} selected={value.includes(option.value)} tabbable={tabStop === option.value} reduce={reduce} delay={expanded ? Math.min(Math.max(0, index - maxVisible) * motionTokens.stagger.item, .3) : 0} onToggle={toggle} onFocusChip={setActive} />)}
           {showMore ? <MoreChip key={MORE} hidden={hidden} expanded={expanded} tabbable={tabStop === MORE} reduce={reduce} onToggle={toggleMore} onFocusChip={setActive} /> : null}
         </AnimatePresence>
-      </div>
+      {renderGroupRail?.(value.length)}</div>
     </HeightFrame>
   </LayoutGroup>;
 }

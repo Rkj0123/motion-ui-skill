@@ -12,6 +12,7 @@ import { useHaptic } from "@/lib/hooks/use-haptic";
 import { cn } from "@/lib/utils";
 
 export interface RatingProps extends Omit<HTMLMotionProps<"div">, "onChange"> {
+  renderStar?: (state: number) => React.ReactNode;
   value?: number;
   defaultValue?: number;
   max?: number;
@@ -30,6 +31,7 @@ const SIZE_CLASSES = {
 };
 
 export function Rating({
+  renderStar,
   value: controlledValue,
   defaultValue = 0,
   max = 5,
@@ -157,7 +159,7 @@ export function Rating({
                 )}
               />
             </div>
-          </motion.button>
+          {renderStar?.(idx === Math.max(0, Math.ceil(activeVal) - 1) ? fillPercent : -1)}</motion.button>
         );
       })}
 

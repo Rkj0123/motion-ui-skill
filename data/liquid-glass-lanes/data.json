@@ -1,0 +1,338 @@
+{
+  "file-tree": {
+    "slug": "glass-file-tree",
+    "export": "GlassFileTree",
+    "verb": "Branch",
+    "description": "Opening a folder unfolds its children beneath a beveled tree item; selection lights the row under its filename.",
+    "reference": "glass-button",
+    "response": "Opening a folder unfolds its children beneath a beveled tree item; selection lights the row under its filename."
+  },
+  "table": {
+    "slug": "glass-table",
+    "export": "GlassTable",
+    "verb": "Inspect",
+    "description": "Selecting or hovering a virtual row traces its edge while the active column and row update the glass table face.",
+    "reference": "glass-card",
+    "response": "Selecting or hovering a virtual row traces its edge while the active column and row update the glass table face."
+  },
+  "timeline": {
+    "slug": "glass-timeline",
+    "export": "GlassTimeline",
+    "verb": "Expand",
+    "description": "A timeline marker brightens as its event opens, keeping the status icon above the lens.",
+    "reference": "glass-badge",
+    "response": "A timeline marker brightens as its event opens, keeping the status icon above the lens."
+  },
+  "tree-view": {
+    "slug": "glass-tree-view",
+    "export": "GlassTreeView",
+    "verb": "Branch",
+    "description": "Selection lights the active tree branch; its disclosure chevron and text move with the folder.",
+    "reference": "glass-button",
+    "response": "Selection lights the active tree branch; its disclosure chevron and text move with the folder."
+  },
+  "sortable-list": {
+    "slug": "glass-sortable-list",
+    "export": "GlassSortableList",
+    "verb": "Reorder",
+    "description": "A glass grip and keyline lift with the dragged item and settle into its reordered slot.",
+    "reference": "glass-card",
+    "response": "A glass grip and keyline lift with the dragged item and settle into its reordered slot."
+  },
+  "metric-card": {
+    "slug": "glass-metric-card",
+    "export": "GlassMetricCard",
+    "verb": "Read",
+    "description": "A beveled change indicator reflects the trend while the value and sparkline settle in the reading pane.",
+    "reference": "glass-card",
+    "response": "A beveled change indicator reflects the trend while the value and sparkline settle in the reading pane."
+  },
+  "team-members-table": {
+    "slug": "glass-team-members-table",
+    "export": "GlassTeamMembersTable",
+    "verb": "Inspect",
+    "description": "Member status pills stay readable as a cool rim follows the inspected row and its action control.",
+    "reference": "glass-card",
+    "response": "Member status pills stay readable as a cool rim follows the inspected row and its action control."
+  },
+  "orders-table": {
+    "slug": "glass-orders-table",
+    "export": "GlassOrdersTable",
+    "verb": "Sort",
+    "description": "Changing the sort direction lights the active header lens while the rows reorder beneath it.",
+    "reference": "glass-button",
+    "response": "Changing the sort direction lights the active header lens while the rows reorder beneath it."
+  },
+  "users-select-table": {
+    "slug": "glass-users-select-table",
+    "export": "GlassUsersSelectTable",
+    "verb": "Select",
+    "description": "The selection count and select-all lens respond to individual checkmarks in the user list.",
+    "reference": "glass-badge",
+    "response": "The selection count and select-all lens respond to individual checkmarks in the user list."
+  },
+  "recent-transactions-table": {
+    "slug": "glass-recent-transactions-table",
+    "export": "GlassRecentTransactionsTable",
+    "verb": "Page",
+    "description": "Paging updates the glass page counter between beveled previous and next controls.",
+    "reference": "glass-card",
+    "response": "Paging updates the glass page counter between beveled previous and next controls."
+  },
+  "tasks-table": {
+    "slug": "glass-tasks-table",
+    "export": "GlassTasksTable",
+    "verb": "Complete",
+    "description": "Completing a task changes the glass check button and the text in the same task row.",
+    "reference": "glass-card",
+    "response": "Completing a task changes the glass check button and the text in the same task row."
+  },
+  "customers-table": {
+    "slug": "glass-customers-table",
+    "export": "GlassCustomersTable",
+    "verb": "Read",
+    "description": "A beveled recurring-revenue readout sits above individual customer rows that pick up a narrow highlight on hover.",
+    "reference": "glass-card",
+    "response": "A beveled recurring-revenue readout sits above individual customer rows that pick up a narrow highlight on hover."
+  },
+  "resource-links-panel": {
+    "slug": "glass-resource-links-panel",
+    "export": "GlassResourceLinksPanel",
+    "verb": "Visit",
+    "description": "Hovering or focusing an individual resource traces its link and icon with a shared highlight.",
+    "reference": "glass-button",
+    "response": "Hovering or focusing an individual resource traces its link and icon with a shared highlight."
+  },
+  "github-contribution": {
+    "slug": "glass-github-contribution",
+    "export": "GlassGithubContribution",
+    "verb": "Browse",
+    "description": "The year picker opens from a glass trigger and marks the selected year above the contribution grid.",
+    "reference": "glass-button",
+    "response": "The year picker opens from a glass trigger and marks the selected year above the contribution grid."
+  },
+  "terminal-log": {
+    "slug": "glass-terminal-log",
+    "export": "GlassTerminalLog",
+    "verb": "Follow",
+    "description": "Appending log entries pulses the glass terminal header while a bright cursor marks the input line.",
+    "reference": "glass-card",
+    "response": "Appending log entries pulses the glass terminal header while a bright cursor marks the input line."
+  },
+  "donut-chart": {
+    "slug": "glass-donut-chart",
+    "export": "GlassDonutChart",
+    "verb": "Measure",
+    "description": "The circular segments carry a bright upper edge around the glass total readout.",
+    "reference": "glass-card",
+    "response": "The circular segments carry a bright upper edge around the glass total readout."
+  },
+  "github-activity": {
+    "slug": "glass-github-activity",
+    "export": "GlassGithubActivity",
+    "verb": "Explore",
+    "description": "A floating glass date readout follows the cell under inspection, and the repository drawer opens from a glass toggle.",
+    "reference": "glass-popover",
+    "response": "A floating glass date readout follows the cell under inspection, and the repository drawer opens from a glass toggle."
+  },
+  "sortable-data-table": {
+    "slug": "glass-sortable-data-table",
+    "export": "GlassSortableDataTable",
+    "verb": "Sort",
+    "description": "Column controls show the active sort while selected rows and the glass selection count follow changes.",
+    "reference": "glass-button",
+    "response": "Column controls show the active sort while selected rows and the glass selection count follow changes."
+  },
+  "sparkline": {
+    "slug": "glass-sparkline",
+    "export": "GlassSparkline",
+    "verb": "Scrub",
+    "description": "A highlighted endpoint moves along the beveled sparkline as the value in the glass caption changes.",
+    "reference": "glass-card",
+    "response": "A highlighted endpoint moves along the beveled sparkline as the value in the glass caption changes."
+  },
+  "gauge": {
+    "slug": "glass-gauge",
+    "export": "GlassGauge",
+    "verb": "Measure",
+    "description": "A lit edge follows the gauge arc while its center readout and threshold badge react to value changes.",
+    "reference": "glass-card",
+    "response": "A lit edge follows the gauge arc while its center readout and threshold badge react to value changes."
+  },
+  "bar-chart": {
+    "slug": "glass-bar-chart",
+    "export": "GlassBarChart",
+    "verb": "Scrub",
+    "description": "Each bar carries an illuminated edge; scrubbing updates the value readout inside its glass face.",
+    "reference": "glass-card",
+    "response": "Each bar carries an illuminated edge; scrubbing updates the value readout inside its glass face."
+  },
+  "activity-heatmap": {
+    "slug": "glass-activity-heatmap",
+    "export": "GlassActivityHeatmap",
+    "verb": "Inspect",
+    "description": "Day cells retain their activity colors while the selected date rises into a glass tooltip.",
+    "reference": "glass-card",
+    "response": "Day cells retain their activity colors while the selected date rises into a glass tooltip."
+  },
+  "line-chart": {
+    "slug": "glass-line-chart",
+    "export": "GlassLineChart",
+    "verb": "Trace",
+    "description": "Toggling a series changes its glass legend key; the cursor readout follows highlighted points on its line.",
+    "reference": "glass-button",
+    "response": "Toggling a series changes its glass legend key; the cursor readout follows highlighted points on its line."
+  },
+  "streamgraph": {
+    "slug": "glass-streamgraph",
+    "export": "GlassStreamgraph",
+    "verb": "Trace",
+    "description": "The active stream picks up a lit edge beneath its floating value readout and its glass legend switch.",
+    "reference": "glass-button",
+    "response": "The active stream picks up a lit edge beneath its floating value readout and its glass legend switch."
+  },
+  "brush-chart": {
+    "slug": "glass-brush-chart",
+    "export": "GlassBrushChart",
+    "verb": "Brush",
+    "description": "The range window and both brush handles refract the overview as the time range narrows or expands.",
+    "reference": "glass-card",
+    "response": "The range window and both brush handles refract the overview as the time range narrows or expands."
+  },
+  "ridgeline": {
+    "slug": "glass-ridgeline",
+    "export": "GlassRidgeline",
+    "verb": "Compare",
+    "description": "The raised ridge and its median catch a highlight while a glass readout tracks the chosen distribution.",
+    "reference": "glass-card",
+    "response": "The raised ridge and its median catch a highlight while a glass readout tracks the chosen distribution."
+  },
+  "treemap": {
+    "slug": "glass-treemap",
+    "export": "GlassTreemap",
+    "verb": "Zoom",
+    "description": "Selecting an area drills into its beveled tiles while a glass breadcrumb returns to the parent.",
+    "reference": "glass-button",
+    "response": "Selecting an area drills into its beveled tiles while a glass breadcrumb returns to the parent."
+  },
+  "waffle-chart": {
+    "slug": "glass-waffle-chart",
+    "export": "GlassWaffleChart",
+    "verb": "Pin",
+    "description": "Pinning a category engages its legend lens and highlights the matching grid cells.",
+    "reference": "glass-card",
+    "response": "Pinning a category engages its legend lens and highlights the matching grid cells."
+  },
+  "slope-chart": {
+    "slug": "glass-slope-chart",
+    "export": "GlassSlopeChart",
+    "verb": "Compare",
+    "description": "A lit line joins each pair of values, and a glass tooltip follows the active pair as ranks change.",
+    "reference": "glass-card",
+    "response": "A lit line joins each pair of values, and a glass tooltip follows the active pair as ranks change."
+  },
+  "comparison-table": {
+    "slug": "glass-comparison-table",
+    "export": "GlassComparisonTable",
+    "verb": "Compare",
+    "description": "Selecting a comparison column changes its picker lens above beveled feature indicators and the action below.",
+    "reference": "glass-button",
+    "response": "Selecting a comparison column changes its picker lens above beveled feature indicators and the action below."
+  },
+  "advanced-data-table": {
+    "slug": "glass-advanced-data-table",
+    "export": "GlassAdvancedDataTable",
+    "verb": "Explore",
+    "description": "Sorting, paging and expanding records use individual glass controls while the row focus follows the data.",
+    "reference": "glass-button",
+    "response": "Sorting, paging and expanding records use individual glass controls while the row focus follows the data."
+  },
+  "code-snippet-deck": {
+    "slug": "glass-code-snippet-deck",
+    "export": "GlassCodeSnippetDeck",
+    "verb": "Switch",
+    "description": "Choosing a snippet moves its selection highlight; copy and parameter controls catch their own glass reflections.",
+    "reference": "glass-button",
+    "response": "Choosing a snippet moves its selection highlight; copy and parameter controls catch their own glass reflections."
+  },
+  "density-lens": {
+    "slug": "glass-density-lens",
+    "export": "GlassDensityLens",
+    "verb": "Magnify",
+    "description": "The moving magnifier carries a clear optical rim around its enlarged copy of the inspected content.",
+    "reference": "glass-range-slider",
+    "response": "The moving magnifier carries a clear optical rim around its enlarged copy of the inspected content."
+  },
+  "dependency-trace": {
+    "slug": "glass-dependency-trace",
+    "export": "GlassDependencyTrace",
+    "verb": "Trace",
+    "description": "Selecting a dependency illuminates its node and connecting paths while the graph readout catches the change.",
+    "reference": "glass-card",
+    "response": "Selecting a dependency illuminates its node and connecting paths while the graph readout catches the change."
+  },
+  "expandable-data-row": {
+    "slug": "glass-expandable-data-row",
+    "export": "GlassExpandableDataRow",
+    "verb": "Expand",
+    "description": "Opening a record reveals its details from the beveled row trigger and keeps its available actions on glass.",
+    "reference": "glass-button",
+    "response": "Opening a record reveals its details from the beveled row trigger and keeps its available actions on glass."
+  },
+  "interactive-area-chart": {
+    "slug": "glass-interactive-area-chart",
+    "export": "GlassInteractiveAreaChart",
+    "verb": "Explore",
+    "description": "Switching ranges lights the glass range key while the point and floating value readout trace the curve.",
+    "reference": "glass-button",
+    "response": "Switching ranges lights the glass range key while the point and floating value readout trace the curve."
+  },
+  "interactive-timeline": {
+    "slug": "glass-interactive-timeline",
+    "export": "GlassInteractiveTimeline",
+    "verb": "Expand",
+    "description": "Opening a milestone brightens the round glass marker beside the details and their secondary action.",
+    "reference": "glass-badge",
+    "response": "Opening a milestone brightens the round glass marker beside the details and their secondary action."
+  },
+  "metric-hud": {
+    "slug": "glass-metric-hud",
+    "export": "GlassMetricHud",
+    "verb": "Monitor",
+    "description": "Selecting a metric engages its reading pane; the data line and inspection marker take a polished edge.",
+    "reference": "glass-button",
+    "response": "Selecting a metric engages its reading pane; the data line and inspection marker take a polished edge."
+  },
+  "recovery-ledger": {
+    "slug": "glass-recovery-ledger",
+    "export": "GlassRecoveryLedger",
+    "verb": "Restore",
+    "description": "Opening a checkpoint brightens its beveled marker while the restore control stays available within the record.",
+    "reference": "glass-badge",
+    "response": "Opening a checkpoint brightens its beveled marker while the restore control stays available within the record."
+  },
+  "smart-comparison": {
+    "slug": "glass-smart-comparison",
+    "export": "GlassSmartComparison",
+    "verb": "Filter",
+    "description": "Filtering narrows the visible features beneath glass plan selectors and disclosure controls.",
+    "reference": "glass-button",
+    "response": "Filtering narrows the visible features beneath glass plan selectors and disclosure controls."
+  },
+  "chart": {
+    "slug": "glass-chart",
+    "export": "GlassChart",
+    "verb": "Inspect",
+    "description": "The plot sits in a polished reading pane; tooltip and legend content carry individual glass lenses that preserve their labels.",
+    "reference": "glass-card",
+    "response": "The plot sits in a polished reading pane; tooltip and legend content carry individual glass lenses that preserve their labels."
+  },
+  "status-bars": {
+    "slug": "glass-status-bars",
+    "export": "GlassStatusBars",
+    "verb": "Inspect",
+    "description": "Day bars retain their status colors and the incident details open in a glass readout above the focused day.",
+    "reference": "glass-badge",
+    "response": "Day bars retain their status colors and the incident details open in a glass readout above the focused day."
+  }
+}
