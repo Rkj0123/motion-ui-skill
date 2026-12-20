@@ -187,7 +187,7 @@ function handleAdd(slug, args) {
     console.log(`  npm install ${comp.dependencies.join(" ")}\n`);
   }
   console.log(`✨ Component '${slug}' installed successfully!`);
-  console.log(`Free & MIT: https://github.com/Rkj0123/motion-ui-skill (★ star to bookmark)\n`);
+  console.log(`Enjoying Motion UI? Star the repo on GitHub: https://github.com/Rkj0123/motion-ui-skill\n`);
 }
 
 async function main() {

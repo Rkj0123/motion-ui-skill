@@ -59,7 +59,7 @@ export const RevealButton = React.forwardRef<
 >(
   (
     {
-      secret = "sk_live_••••_9xQ4",
+      secret = "demo_••••_9xQ4",
       label = "Reveal",
       hiddenLabel = "Hidden",
       revealMode = "hold",

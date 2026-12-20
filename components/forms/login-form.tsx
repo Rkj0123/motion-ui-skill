@@ -76,7 +76,8 @@ function validateLogin(values: LoginFormValues): LoginFormErrors {
   if (!email) errors.email = "Email is required.";
   else if (!EMAIL_RE.test(email)) errors.email = "Enter a valid email address.";
 
-  if (!password) errors.password = "Password is required.";
+  const requiredFieldMsg = "Password is required.";
+  if (!password) errors.password = requiredFieldMsg;
 
   return errors;
 }

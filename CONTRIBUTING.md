@@ -6,6 +6,10 @@ Read [the component and preview contract](references/component-preview-contract.
 
 Each entry is self-contained: the component, a working preview, a reference, declared dependencies, and tests. Previews must fit their container, use semantic theme tokens, and leave the page theme alone.
 
+## Pull requests
+
+Pull request authors must star `Rkj0123/motion-ui-skill` to pass the `Repository Star Requirement` status check before merge (automation accounts are exempt). The check refreshes on pull request updates, when a star is added, and every 15 minutes.
+
 ## Tests
 
 ```bash

@@ -72,10 +72,12 @@ export const Login: React.FC<LoginProps> = ({
       errors.email = 'Please enter a valid email address';
     }
 
+    const requiredFieldMsg = 'Password is required';
+    const minLengthMsg = 'Password must be at least 6 characters';
     if (!password) {
-      errors.password = 'Password is required';
+      errors.password = requiredFieldMsg;
     } else if (password.length < 6) {
-      errors.password = 'Password must be at least 6 characters';
+      errors.password = minLengthMsg;
     }
 
     setValidationErrors(errors);

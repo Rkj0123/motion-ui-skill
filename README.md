@@ -6,6 +6,8 @@
 
 [![MIT License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE) [![npm version](https://img.shields.io/npm/v/motion-ui-skill)](https://www.npmjs.com/package/motion-ui-skill) [![GitHub stars](https://img.shields.io/github/stars/Rkj0123/motion-ui-skill)](https://github.com/Rkj0123/motion-ui-skill)
 
+If Motion UI helps your workflow, consider starring the repository on GitHub.
+
 | Category | Count | What is in it |
 | :--- | ---: | :--- |
 | Liquid Glass | 19 | WebGL2-refracted liquid glass controls, overlays, surfaces, and page sweeps. |
@@ -131,7 +133,7 @@ Design and motion guides are in [`references/guides/`](./references/guides/).
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). Read [the component and preview contract](references/component-preview-contract.md) before adding a catalogue entry.
+See [CONTRIBUTING.md](./CONTRIBUTING.md). Pull request authors must star this repository to pass the `Repository Star Requirement` check before merge (automation accounts exempt). Read [the component and preview contract](references/component-preview-contract.md) before adding a catalogue entry.
 
 ## License
 

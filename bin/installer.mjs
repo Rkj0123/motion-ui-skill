@@ -447,7 +447,7 @@ export async function runInstaller(args = [], options = {}) {
       copySkillPackage(defaultDest, installOpts);
       console.log(c("green", "  ✓ Universal Skill") + c("dim", ` → ${defaultDest}`));
       console.log();
-      console.log(c("dim", "  Free & MIT: https://github.com/Rkj0123/motion-ui-skill (★ star to bookmark)"));
+      console.log(c("dim", "  Enjoying Motion UI? Star the repo on GitHub: https://github.com/Rkj0123/motion-ui-skill"));
     }
     return;
   }
@@ -529,7 +529,7 @@ export async function runInstaller(args = [], options = {}) {
   console.log();
   console.log(c("cyan", "  Just ask your agent:") + c("bold", ' "Build an animated card using motion-ui"'));
   if (!isDryRun) {
-    console.log(c("dim", "  Free & MIT: https://github.com/Rkj0123/motion-ui-skill (★ star to bookmark)"));
+    console.log(c("dim", "  Enjoying Motion UI? Star the repo on GitHub: https://github.com/Rkj0123/motion-ui-skill"));
   }
   console.log();
 }

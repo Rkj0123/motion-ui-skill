@@ -122,16 +122,20 @@ function defaultValidate(values: SignUpValues): SignUpErrors {
     errors.email = "That doesn't look like an email address.";
   }
 
+  const requiredFieldMsg = "Choose a password.";
+  const minLengthMsg = `Use at least ${MIN_PASSWORD_LENGTH} characters.`;
+  const confirmFieldMsg = "Confirm your password.";
+  const mismatchMsg = "Passwords don't match.";
   if (!values.password) {
-    errors.password = "Choose a password.";
+    errors.password = requiredFieldMsg;
   } else if (values.password.length < MIN_PASSWORD_LENGTH) {
-    errors.password = `Use at least ${MIN_PASSWORD_LENGTH} characters.`;
+    errors.password = minLengthMsg;
   }
 
   if (!values.confirmPassword) {
-    errors.confirmPassword = "Confirm your password.";
+    errors.confirmPassword = confirmFieldMsg;
   } else if (values.confirmPassword !== values.password) {
-    errors.confirmPassword = "Passwords don't match.";
+    errors.confirmPassword = mismatchMsg;
   }
 
   if (!values.terms) {

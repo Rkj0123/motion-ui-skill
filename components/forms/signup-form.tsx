@@ -80,19 +80,22 @@ function validateSignup(values: SignupFormValues): SignupFormErrors {
   if (name.length < 2) errors.name = "Name must be at least 2 characters.";
   if (!email) errors.email = "Email is required.";
   else if (!EMAIL_RE.test(email)) errors.email = "Enter a valid email address.";
-  if (!values.password) errors.password = "Password is required.";
-  else if (values.password.length < 8)
-    errors.password = "Use at least 8 characters.";
+  const requiredFieldMsg = "Password is required.";
+  const minLengthMsg = "Use at least 8 characters.";
+  const complexityMsg = "Include a number and a symbol.";
+  const confirmFieldMsg = "Confirm your password.";
+  const mismatchMsg = "Passwords do not match.";
+  if (!values.password) errors.password = requiredFieldMsg;
+  else if (values.password.length < 8) errors.password = minLengthMsg;
   else if (
     !/\d/.test(values.password) ||
     !/[^a-zA-Z0-9]/.test(values.password)
   ) {
-    errors.password = "Include a number and a symbol.";
+    errors.password = complexityMsg;
   }
-  if (!values.confirmPassword)
-    errors.confirmPassword = "Confirm your password.";
+  if (!values.confirmPassword) errors.confirmPassword = confirmFieldMsg;
   else if (values.confirmPassword !== values.password) {
-    errors.confirmPassword = "Passwords do not match.";
+    errors.confirmPassword = mismatchMsg;
   }
   if (!values.acceptedTerms)
     errors.acceptedTerms = "You must accept the terms to continue.";

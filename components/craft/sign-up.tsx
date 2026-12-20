@@ -109,17 +109,21 @@ export const SignUp: React.FC<SignUpProps> = ({
       errors.email = 'Please enter a valid email address';
     }
 
+    const requiredFieldMsg = 'Password is required';
+    const minLengthMsg = 'Password must be at least 8 characters';
+    const confirmFieldMsg = 'Please confirm your password';
+    const mismatchMsg = 'Passwords do not match';
     if (!password) {
-      errors.password = 'Password is required';
+      errors.password = requiredFieldMsg;
     } else if (password.length < 8) {
-      errors.password = 'Password must be at least 8 characters';
+      errors.password = minLengthMsg;
     }
 
     if (requireConfirmPassword) {
       if (!confirmPassword) {
-        errors.confirmPassword = 'Please confirm your password';
+        errors.confirmPassword = confirmFieldMsg;
       } else if (confirmPassword !== password) {
-        errors.confirmPassword = 'Passwords do not match';
+        errors.confirmPassword = mismatchMsg;
       }
     }
 
