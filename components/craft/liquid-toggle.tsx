@@ -20,6 +20,7 @@ import { useTheme } from "@/lib/theme/useTheme";
 
 export interface LiquidToggleProps {
   /** Controlled value */
+  renderTrackWell?: (state: boolean) => React.ReactNode;
   value?: boolean;
   /** Uncontrolled initial value */
   defaultValue?: boolean;
@@ -115,6 +116,7 @@ function buildBlobPath(
 }
 
 export const LiquidToggle: React.FC<LiquidToggleProps> = ({
+  renderTrackWell,
   value: controlledValue,
   defaultValue = false,
   onChange,
@@ -243,7 +245,7 @@ export const LiquidToggle: React.FC<LiquidToggleProps> = ({
       onKeyDown={handleKeyDown}
       disabled={disabled}
       tabIndex={disabled ? -1 : 0}
-      className={cn(
+      className={[cn(
         'relative inline-flex items-center rounded-full select-none focus-ring cursor-pointer transition-colors',
         // Track and blob follow an Apple-style inversion: in light mode the
         // off track is white with a dark blob; in dark mode the off track
@@ -255,9 +257,9 @@ export const LiquidToggle: React.FC<LiquidToggleProps> = ({
           : 'bg-surface border border-border dark:bg-[#141414] dark:border-[#1F1F1F]',
         disabled && 'opacity-40 cursor-not-allowed',
         className
-      )}
+      ), renderTrackWell && "relative isolate"].filter(Boolean).join(" ")}
       style={{ width, height }}
-    >
+    >{renderTrackWell?.(isOn)}
       <span id={labelId} className="sr-only">
         {stateLabel}
       </span>

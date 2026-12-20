@@ -15,6 +15,7 @@ import { cn } from "@/lib/cn";
 
 export type CheckboxFieldInputProps = Readonly<
   {
+    renderCheckWell?: (state: boolean, content: React.ReactNode) => React.ReactNode;
     label?: string;
     hint?: string;
     error?: boolean;
@@ -32,6 +33,7 @@ export const CheckboxFieldInput = forwardRef<
   CheckboxFieldInputProps
 >(function CheckboxFieldInput(
   {
+    renderCheckWell = (_state, content) => content,
     className,
     containerClassName,
     id,
@@ -107,16 +109,14 @@ export const CheckboxFieldInput = forwardRef<
               "peer-checked:border-neutral-900 peer-checked:bg-neutral-900",
               "peer-disabled:border-neutral-200 peer-disabled:bg-neutral-100",
             )}
-          >
-            <Check
+          >{renderCheckWell(isChecked, <><Check
               size={12}
               strokeWidth={3}
               className={cn(
                 "text-white transition-opacity duration-150",
                 isChecked ? "opacity-100" : "opacity-0",
               )}
-            />
-          </span>
+            /></>)}</span>
         </span>
 
         <span className="min-w-0">

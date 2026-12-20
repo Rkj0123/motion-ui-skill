@@ -27,10 +27,8 @@
 // Resize the host yourself, frame by frame (a spring on its height), and dispatch a
 // `glass-measure` event on it each time: the glass measures again on its very next frame
 // instead of waiting to be told the size changed.
-// `pulse`: change it and the glass answers once, as if hovered and pressed for a moment
-// (GlassActionButton does it when its action succeeds). While it does, the host carries `--glass-bend` (two numbers): put `scale: var(--glass-bend, 1)` on the
-// content that should stretch with the glass. `pulseHold` (seconds) keeps it swollen longer
-// before it lets go.
+// `pulse`: change it and the glass lights once. Glass with swell enabled also grows briefly
+// and exposes its content scale as `--glass-bend`. `pulseHold` sets the swell duration.
 // Hold the glass and drag away, and it comes after the pointer a little way, stretched along the
 // pull, then swings back like gel when let go (PULL in engine.ts): that is for buttons, which all
 // stand on this layer. `pull={false}` keeps one in its place. The host is stretched with CSS, label
@@ -181,9 +179,8 @@ export type GlassLayerProps = {
   /** Swell on hover and grow when pressed (default). `false` keeps the glass still under the pointer. */
   swell?: boolean
   /**
-   * Change it (a counter) and the glass answers once: it swells as if hovered and pressed for a
-   * moment. Meanwhile the host has `--glass-bend`, for content that
-   * stretches with it (`scale: var(--glass-bend, 1)`). Nothing happens on mount, or under reduced motion.
+   * A changed value lights the glass once. With swell enabled, it also grows briefly and
+   * exposes a content scale through `--glass-bend`. The glass stays still on mount and under reduced motion.
    */
   pulse?: unknown
   /** How long a pulse stays swollen before it lets go, in seconds (default 0.16: a nod). */
@@ -1188,16 +1185,16 @@ export function GlassLayer({
       else playNod()
       dirty()
     }
-    // The pulse (see `pulse`): the glass swells as under a hover and a press at once, and lets
-    // go. Hovered, its hover swell is at rest already: those springs are pushed, so it wobbles.
+    // State feedback is independent of hover and press geometry.
     pulseRef.current = () => {
-      if (!swell || host.matches(':disabled')) return
-      if (hovered) {
-        growX.v += PULSE_KICK.x
-        growY.v += PULSE_KICK.y
+      if (isDisabled()) return
+      if (swell) {
+        if (hovered) {
+          growX.v += PULSE_KICK.x
+          growY.v += PULSE_KICK.y
+        }
+        settle = Math.max(0, pulseHoldRef.current ?? PULSE)
       }
-      settle = Math.max(0, pulseHoldRef.current ?? PULSE)
-      // A button is lit as it swells, as by a press at its centre (the engine's rule, above GLOW).
       engine.light(view)
       dirty()
     }

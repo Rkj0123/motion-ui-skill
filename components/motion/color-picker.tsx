@@ -29,6 +29,7 @@ const DEFAULT_PRESETS = [
 ];
 
 export interface ColorPickerProps extends Omit<HTMLMotionProps<"div">, "onChange"> {
+  renderSwatch?: (state: string) => React.ReactNode;
   value?: string;
   onChange?: (color: string) => void;
   presets?: string[];
@@ -36,6 +37,7 @@ export interface ColorPickerProps extends Omit<HTMLMotionProps<"div">, "onChange
 }
 
 export function ColorPicker({
+  renderSwatch,
   value = "#3b82f6",
   onChange,
   presets = DEFAULT_PRESETS,
@@ -105,7 +107,7 @@ export function ColorPicker({
         <span
           className="size-6 rounded-lg border border-border/80 shadow-[0_1px_2px_0_rgb(0_0_0_/_0.05)]"
           style={{ backgroundColor: color }}
-        />
+        >{renderSwatch?.(color)}</span>
         <span className="font-mono text-xs uppercase">{color}</span>
       </motion.button>
 

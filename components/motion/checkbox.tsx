@@ -9,6 +9,7 @@ const CHECK_PATH = "M5 13l4 4L19 7";
 const INDETERMINATE_PATH = "M6 12h12";
 
 export interface CheckboxProps {
+  renderIndicator?: (state: "mixed" | "checked" | "unchecked", content: React.ReactNode) => React.ReactNode;
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
   disabled?: boolean;
@@ -22,6 +23,7 @@ export interface CheckboxProps {
 }
 
 export function Checkbox({
+  renderIndicator = (_state, content) => content,
   checked,
   onCheckedChange,
   disabled,
@@ -69,8 +71,7 @@ export function Checkbox({
             ? "border-primary bg-primary text-primary-foreground"
             : "border-muted-foreground/50 bg-background hover:border-muted-foreground",
         )}
-      >
-        <AnimatePresence initial={false}>
+      >{renderIndicator(indeterminate ? "mixed" : checked ? "checked" : "unchecked", <><AnimatePresence initial={false}>
           {showMark ? (
             <motion.svg
               key={indeterminate ? "indeterminate" : "checked"}
@@ -111,8 +112,7 @@ export function Checkbox({
               />
             </motion.svg>
           ) : null}
-        </AnimatePresence>
-      </motion.button>
+        </AnimatePresence></>)}</motion.button>
       {label ? (
         <span className={cn("select-none text-sm text-foreground", disabled && "opacity-60")}>
           {label}

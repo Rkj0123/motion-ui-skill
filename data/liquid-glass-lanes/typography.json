@@ -1,0 +1,256 @@
+{
+  "kbd": {
+    "slug": "glass-kbd",
+    "export": "GlassKbd",
+    "verb": "Press",
+    "description": "Pressing the key depresses its amber-edged cap with the existing key motion; the platform-specific shortcut stays native text.",
+    "reference": "glass-button",
+    "response": "Pressing the key depresses its amber-edged cap with the existing key motion; the platform-specific shortcut stays native text."
+  },
+  "text-swap": {
+    "slug": "glass-text-swap",
+    "export": "GlassTextSwap",
+    "verb": "Roll",
+    "description": "A change of text or number rolls the glyph inside a stationary glass typecase; the bezel pulses once on the same revision.",
+    "reference": "glass-badge",
+    "response": "A change of text or number rolls the glyph inside a stationary glass typecase; the bezel pulses once on the same revision."
+  },
+  "text-morph": {
+    "slug": "glass-text-morph",
+    "export": "GlassTextMorph",
+    "verb": "Splice",
+    "description": "The lens covers only the substituted middle of the word.",
+    "reference": "glass-badge",
+    "response": "The lens covers only the substituted middle of the word. The common prefix and suffix stay fixed as the replacement settles."
+  },
+  "split-text": {
+    "slug": "glass-split-text",
+    "export": "GlassSplitText",
+    "verb": "Trace",
+    "description": "The first line gets one optical guide while characters or words rise in sequence; on reduced motion the complete line remains readable.",
+    "reference": "glass-sweep",
+    "response": "The first line gets one optical guide while characters or words rise in sequence; on reduced motion the complete line remains readable."
+  },
+  "spinning-counter": {
+    "slug": "glass-spinning-counter",
+    "export": "GlassSpinningCounter",
+    "verb": "Roll",
+    "description": "One continuous refractive readout remains mounted while numeral columns roll independently; a change of target value lights the gauge.",
+    "reference": "glass-card",
+    "response": "One continuous refractive readout remains mounted while numeral columns roll independently; a change of target value lights the gauge."
+  },
+  "text-reveal": {
+    "slug": "glass-text-reveal",
+    "export": "GlassTextReveal",
+    "verb": "Unmask",
+    "description": "The reveal carries a single glass baseline through the original word or character sequence; the optical accent shares the in-view gate.",
+    "reference": "glass-sweep",
+    "response": "The reveal carries a single glass baseline through the original word or character sequence; the optical accent shares the in-view gate."
+  },
+  "texts-reveal": {
+    "slug": "glass-texts-reveal",
+    "export": "GlassTextsReveal",
+    "verb": "Rise",
+    "description": "The first word emerges above a short glass registration mark.",
+    "reference": "glass-sweep",
+    "response": "The first word emerges above a short glass registration mark. The remaining word masks keep the original stagger without one canvas per word."
+  },
+  "pro-gradient-text": {
+    "slug": "glass-pro-gradient-text",
+    "export": "GlassProGradientText",
+    "verb": "Prism",
+    "description": "The moving palette crosses a fixed glass capillary beneath the heading; its edge changes with the supplied color sequence, not per glyph.",
+    "reference": "glass-sweep",
+    "response": "The moving palette crosses a fixed glass capillary beneath the heading; its edge changes with the supplied color sequence, not per glyph."
+  },
+  "text-shimmer": {
+    "slug": "glass-text-shimmer",
+    "export": "GlassTextShimmer",
+    "verb": "Polish",
+    "description": "The original timed shine plays across the letters above a low, clear polished rail; changing the shimmer duration nudges the rim without copying the text.",
+    "reference": "glass-sweep",
+    "response": "The original timed shine plays across the letters above a low, clear polished rail; changing the shimmer duration nudges the rim without copying the text."
+  },
+  "in-view-title": {
+    "slug": "glass-in-view-title",
+    "export": "GlassInViewTitle",
+    "verb": "Focus",
+    "description": "A glass registration edge becomes clear when the heading actually enters view.",
+    "reference": "glass-sweep",
+    "response": "A glass registration edge becomes clear when the heading actually enters view. The original heading tag, reading order and five reveal modes remain."
+  },
+  "countdown": {
+    "slug": "glass-countdown",
+    "export": "GlassCountdown",
+    "verb": "Count",
+    "description": "The timer face stays intact while digits roll.",
+    "reference": "glass-badge",
+    "response": "The timer face stays intact while digits roll. Reaching zero pulses the face once and shifts its edge as the completion label replaces the units."
+  },
+  "slot-text": {
+    "slug": "glass-slot-text",
+    "export": "GlassSlotText",
+    "verb": "Spin",
+    "description": "One inspection window spans the reels.",
+    "reference": "glass-badge",
+    "response": "One inspection window spans the reels. It brightens on a rising value and stays mounted as digits and punctuation settle inside."
+  },
+  "animated-counter": {
+    "slug": "glass-animated-counter",
+    "export": "GlassAnimatedCounter",
+    "verb": "Count",
+    "description": "The drum window encloses only the moving number, not its currency or units.",
+    "reference": "glass-card",
+    "response": "The drum window encloses only the moving number, not its currency or units. Signed updates roll behind a stable bevel; screen-reader text stays separate."
+  },
+  "expandable-text": {
+    "slug": "glass-expandable-text",
+    "export": "GlassExpandableText",
+    "verb": "Unfold",
+    "description": "The disclosure key changes thickness when its original clamp opens or closes; the text and its measuring probe remain untouched.",
+    "reference": "glass-accordion",
+    "response": "The disclosure key changes thickness when its original clamp opens or closes; the text and its measuring probe remain untouched."
+  },
+  "glitch-text": {
+    "slug": "glass-glitch-text",
+    "export": "GlassGlitchText",
+    "verb": "Distort",
+    "description": "The chromatic registration slit changes when a glitch actually triggers and settles when the trigger clears.",
+    "reference": "glass-sweep",
+    "response": "The chromatic registration slit changes when a glitch actually triggers and settles when the trigger clears. It is not a second copy of the distorted letters."
+  },
+  "scrollvelocitytext": {
+    "slug": "glass-scrollvelocitytext",
+    "export": "GlassScrollVelocityText",
+    "verb": "Stretch",
+    "description": "A stationary-width glass edge belongs to the same element whose letter spacing follows scroll velocity; glyphs are never rasterized into the edge.",
+    "reference": "glass-sweep",
+    "response": "A stationary-width glass edge belongs to the same element whose letter spacing follows scroll velocity; glyphs are never rasterized into the edge."
+  },
+  "text-scramble-decoder": {
+    "slug": "glass-text-scramble-decoder",
+    "export": "GlassTextScrambleDecoder",
+    "verb": "Decode",
+    "description": "A clear scan strip signals an active decode and the manual replay button has its own pressable face.",
+    "reference": "glass-search",
+    "response": "A clear scan strip signals an active decode and the manual replay button has its own pressable face. Actual text remains selectable by assistive technology."
+  },
+  "flip-text": {
+    "slug": "glass-flip-text",
+    "export": "GlassFlipText",
+    "verb": "Fold",
+    "description": "A narrow refractive hinge sits on the first word's flip axis.",
+    "reference": "glass-badge",
+    "response": "A narrow refractive hinge sits on the first word's flip axis. The native per-character flip, separators and optional loop remain independent of the material."
+  },
+  "gravity-letters": {
+    "slug": "glass-gravity-letters",
+    "export": "GlassGravityLetters",
+    "verb": "Catch",
+    "description": "Falling and dragged letters meet a narrow glass floor.",
+    "reference": "glass-card",
+    "response": "Falling and dragged letters meet a narrow glass floor. Birth or removal of a glyph retargets the same landing surface rather than adding one lens per particle."
+  },
+  "drop-cap-editorial": {
+    "slug": "glass-drop-cap-editorial",
+    "export": "GlassDropCapEditorial",
+    "verb": "Press",
+    "description": "The real drop cap sits inside a dark printing-seal lens.",
+    "reference": "glass-badge",
+    "response": "The real drop cap sits inside a dark printing-seal lens. Changing the opening letter changes the pigment response without altering the paragraph flow."
+  },
+  "editorial-quote": {
+    "slug": "glass-editorial-quote",
+    "export": "GlassEditorialQuote",
+    "verb": "Mark",
+    "description": "The accent word receives an inline refractive strip; if it is not present, the issue mark still anchors the quotation on the page.",
+    "reference": "glass-badge",
+    "response": "The accent word receives an inline refractive strip; if it is not present, the issue mark still anchors the quotation on the page."
+  },
+  "magazine-cover": {
+    "slug": "glass-magazine-cover",
+    "export": "GlassMagazineCover",
+    "verb": "Open",
+    "description": "The cover's issue capsule and small arrow are separate lenses.",
+    "reference": "glass-button",
+    "response": "The cover's issue capsule and small arrow are separate lenses. The actual cover button retains its click, native focus and image beneath both marks."
+  },
+  "journal-writing": {
+    "slug": "glass-journal-writing",
+    "export": "GlassJournalWriting",
+    "verb": "Seal",
+    "description": "The glass seal follows the real saving/saved state and the word counter sits on a separate inkwell.",
+    "reference": "glass-badge",
+    "response": "The glass seal follows the real saving/saved state and the word counter sits on a separate inkwell. The native writing area is not captured as a second text layer."
+  },
+  "keyboard-shortcuts": {
+    "slug": "glass-keyboard-shortcuts",
+    "export": "GlassKeyboardShortcuts",
+    "verb": "Group",
+    "description": "Each chord's existing keycaps sit in one continuous glass rail.",
+    "reference": "glass-button-group",
+    "response": "Each chord's existing keycaps sit in one continuous glass rail. Replacing a shortcut retunes its rail while the individual key names stay legible."
+  },
+  "denim-product-editorial": {
+    "slug": "glass-denim-product-editorial",
+    "export": "GlassDenimProductEditorial",
+    "verb": "Inspect",
+    "description": "A narrow loupe runs down the original fabric detail photograph, while a second small registration rule marks its seam annotation.",
+    "reference": "glass-card",
+    "response": "A narrow loupe runs down the original fabric detail photograph, while a second small registration rule marks its seam annotation. The outfit photo stays unobstructed."
+  },
+  "daily-motivation": {
+    "slug": "glass-daily-motivation",
+    "export": "GlassDailyMotivation",
+    "verb": "Stamp",
+    "description": "The original angled sticker becomes a curved glass stamp.",
+    "reference": "glass-badge",
+    "response": "The original angled sticker becomes a curved glass stamp. Its word changes inside the same seal while the note and photograph retain their layout."
+  },
+  "cafe-menu-board": {
+    "slug": "glass-cafe-menu-board",
+    "export": "GlassCafeMenuBoard",
+    "verb": "Menu",
+    "description": "A small amber glass medallion identifies the café; a short refractive rule supports the first price without making every menu row a live canvas.",
+    "reference": "glass-card",
+    "response": "A small amber glass medallion identifies the café; a short refractive rule supports the first price without making every menu row a live canvas."
+  },
+  "annotated-text": {
+    "slug": "glass-annotated-text",
+    "export": "GlassAnnotatedText",
+    "verb": "Underline",
+    "description": "A shallow glass underline follows the original drawing; the highlight is backed by a lower glass strip while characters stay above the authored ink.",
+    "reference": "glass-sweep",
+    "response": "A shallow glass underline follows the original drawing; the highlight is backed by a lower glass strip while characters stay above the authored ink."
+  },
+  "number": {
+    "slug": "glass-number",
+    "export": "GlassNumber",
+    "verb": "Measure",
+    "description": "A tight glass number window pulses for the new target, not each counting frame.",
+    "reference": "glass-card",
+    "response": "A tight glass number window pulses for the new target, not each counting frame. Independent digit-swap and odometer exports retain their own original motion.",
+    "additional_exports": [
+      "GlassNumberTicker",
+      "type GlassNumberTickerProps",
+      "GlassDigitSwap",
+      "type GlassDigitSwapProps"
+    ]
+  },
+  "text-animation": {
+    "slug": "glass-text-animation",
+    "export": "GlassTextAnimation",
+    "verb": "Set",
+    "description": "Five refractive type treatments, each tied to its actual letter, word or line transition.",
+    "reference": "glass-sweep",
+    "response": "Switching effects changes where the glass acts: the reveal baseline, active chromatic word, shimmer rail, cascade stop or decoding strip.",
+    "additional_exports": [
+      "GlassChromaticTextReveal",
+      "type GlassChromaticTextRevealProps",
+      "GlassTextCascade",
+      "type GlassTextCascadeProps",
+      "GlassTextScramble",
+      "type GlassTextScrambleProps"
+    ]
+  }
+}

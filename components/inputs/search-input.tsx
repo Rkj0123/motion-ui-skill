@@ -17,6 +17,7 @@ import { cn } from "@/lib/cn";
 
 export type SearchInputProps = Readonly<
   {
+    renderQueryEdge?: (state: boolean) => React.ReactNode;
     label?: string;
     hint?: string;
     error?: boolean;
@@ -32,6 +33,7 @@ export type SearchInputProps = Readonly<
 export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
   function SearchInput(
     {
+      renderQueryEdge,
       className,
       containerClassName,
       id,
@@ -132,7 +134,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
               className,
             )}
             {...props}
-          />
+          />{renderQueryEdge?.(hasValue)}
 
           {hasValue && !disabled ? (
             <button

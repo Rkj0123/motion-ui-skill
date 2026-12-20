@@ -32,6 +32,7 @@ const DEFAULT_COUNTRIES: CountryCode[] = [
 ];
 
 export interface PhoneInputProps extends Omit<HTMLMotionProps<"div">, "onChange"> {
+  renderDialCode?: (state: string, content: React.ReactNode) => React.ReactNode;
   value?: string;
   onChange?: (val: string, country: CountryCode) => void;
   countries?: CountryCode[];
@@ -42,6 +43,7 @@ export interface PhoneInputProps extends Omit<HTMLMotionProps<"div">, "onChange"
 }
 
 export function PhoneInput({
+  renderDialCode = (_state, content) => content,
   value = "",
   onChange,
   countries = DEFAULT_COUNTRIES,
@@ -106,7 +108,7 @@ export function PhoneInput({
           className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-foreground hover:bg-muted/60 rounded-l-xl transition-colors border-r border-border"
         >
           <span className="text-base">{selectedCountry.flag}</span>
-          <span>{selectedCountry.code}</span>
+          <span>{renderDialCode(selectedCountry.code, selectedCountry.code)}</span>
           <ChevronDown className="size-3 text-muted-foreground" />
         </button>
 

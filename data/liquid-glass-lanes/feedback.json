@@ -1,0 +1,467 @@
+{
+  "animated-toast-stack": {
+    "slug": "glass-animated-toast-stack",
+    "export": "GlassAnimatedToastStack",
+    "verb": "Stack",
+    "description": "Each stacked notice carries its own frosted face and a status bead through layout, dismissal and replacement.",
+    "reference": "glass-toaster",
+    "response": "Each stacked notice carries its own frosted face and a status bead through layout, dismissal and replacement.",
+    "additional_exports": [
+      "type GlassToastStatus",
+      "type GlassToastPosition",
+      "type GlassAnimatedToastAction",
+      "type GlassAnimatedToast",
+      "type GlassToastInput",
+      "type GlassToastClassNames",
+      "type GlassUseAnimatedToastStackOptions"
+    ]
+  },
+  "loader": {
+    "slug": "glass-loader",
+    "export": "GlassLoader",
+    "verb": "Load",
+    "description": "Dots catch light individually, bars carry a narrow highlight and the changing characters remain legible within the lens.",
+    "reference": "glass-badge",
+    "response": "Dots catch light individually, bars carry a narrow highlight and the changing characters remain legible within the lens.",
+    "additional_exports": [
+      "type GlassLoaderVariant"
+    ]
+  },
+  "success-check": {
+    "slug": "glass-success-check",
+    "export": "GlassSuccessCheck",
+    "verb": "Confirm",
+    "description": "A replay presses the confirmation lens, expands its outer halo and draws the check across the center.",
+    "reference": "glass-badge",
+    "response": "A replay presses the confirmation lens, expands its outer halo and draws the check across the center."
+  },
+  "progress-ring": {
+    "slug": "glass-progress-ring",
+    "export": "GlassProgressRing",
+    "verb": "Measure",
+    "description": "The changing sweep runs around the rim of a circular lens while the center shows its current value.",
+    "reference": "glass-range-slider",
+    "response": "The changing sweep runs around the rim of a circular lens while the center shows its current value."
+  },
+  "confetti": {
+    "slug": "glass-confetti",
+    "export": "GlassConfetti",
+    "verb": "Burst",
+    "description": "Each colored fragment carries a small reflected highlight through its own rotation and descent.",
+    "reference": "glass-badge",
+    "response": "Each colored fragment carries a small reflected highlight through its own rotation and descent.",
+    "additional_exports": [
+      "type GlassConfettiParticle"
+    ]
+  },
+  "segmented-progress": {
+    "slug": "glass-segmented-progress",
+    "export": "GlassSegmentedProgress",
+    "verb": "Advance",
+    "description": "Each filling story segment stretches its highlight with progress and pauses on hold.",
+    "reference": "glass-range-slider",
+    "response": "Each filling story segment stretches its highlight with progress and pauses on hold."
+  },
+  "error-shake": {
+    "slug": "glass-error-shake",
+    "export": "GlassErrorShake",
+    "verb": "Validate",
+    "description": "The field and its raised glass edge oscillate together when validation fails.",
+    "reference": "glass-card",
+    "response": "The field and its raised glass edge oscillate together when validation fails."
+  },
+  "apple-notification": {
+    "slug": "glass-apple-notification",
+    "export": "GlassAppleNotificationBanner",
+    "verb": "Notify",
+    "description": "The avatar remains visible inside its polished tile as the frosted alert dismisses and the replay key returns.",
+    "reference": "glass-toaster",
+    "response": "The avatar remains visible inside its polished tile as the frosted alert dismisses and the replay key returns."
+  },
+  "toast-notification": {
+    "slug": "glass-toast-notification",
+    "export": "GlassToastNotificationBanner",
+    "verb": "Undo",
+    "description": "The confirmation bead and undo action travel on the snackbar as it slides away.",
+    "reference": "glass-toaster",
+    "response": "The confirmation bead and undo action travel on the snackbar as it slides away."
+  },
+  "email-notification": {
+    "slug": "glass-email-notification",
+    "export": "GlassEmailNotificationBanner",
+    "verb": "Read",
+    "description": "The mail card frames the sender portrait in a glass tile and keeps the subject readable through dismissal.",
+    "reference": "glass-toaster",
+    "response": "The mail card frames the sender portrait in a glass tile and keeps the subject readable through dismissal."
+  },
+  "system-alert": {
+    "slug": "glass-system-alert",
+    "export": "GlassSystemAlertBanner",
+    "verb": "Warn",
+    "description": "An amber warning tile catches the top edge light while the alert closes into its replay control.",
+    "reference": "glass-toaster",
+    "response": "An amber warning tile catches the top edge light while the alert closes into its replay control."
+  },
+  "chat-bubble-notification": {
+    "slug": "glass-chat-bubble-notification",
+    "export": "GlassChatBubbleNotificationBanner",
+    "verb": "Receive",
+    "description": "The frosted message body keeps its asymmetric tail as the sender row and dismissal control leave together.",
+    "reference": "glass-toaster",
+    "response": "The frosted message body keeps its asymmetric tail as the sender row and dismissal control leave together."
+  },
+  "deploy-notification": {
+    "slug": "glass-deploy-notification",
+    "export": "GlassDeployNotificationBanner",
+    "verb": "Deploy",
+    "description": "The deployment tile and status share a glass notice that dismisses on the close control.",
+    "reference": "glass-toaster",
+    "response": "The deployment tile and status share a glass notice that dismisses on the close control."
+  },
+  "calendar-reminder-notification": {
+    "slug": "glass-calendar-reminder-notification",
+    "export": "GlassCalendarReminderNotificationBanner",
+    "verb": "Remind",
+    "description": "The calendar tile stays red beneath the bevel as the reminder appears and dismisses.",
+    "reference": "glass-toaster",
+    "response": "The calendar tile stays red beneath the bevel as the reminder appears and dismisses."
+  },
+  "payment-notification": {
+    "slug": "glass-payment-notification",
+    "export": "GlassPaymentNotificationBanner",
+    "verb": "Receive",
+    "description": "The emerald payment tile carries a highlight beside the amount throughout the notification transition.",
+    "reference": "glass-toaster",
+    "response": "The emerald payment tile carries a highlight beside the amount throughout the notification transition."
+  },
+  "incoming-call-notification": {
+    "slug": "glass-incoming-call-notification",
+    "export": "GlassIncomingCallNotificationBanner",
+    "verb": "Answer",
+    "description": "Accept and decline have separate colored glass faces while the caller remains visible above them.",
+    "reference": "glass-toaster",
+    "response": "Accept and decline have separate colored glass faces while the caller remains visible above them."
+  },
+  "delivery-notification": {
+    "slug": "glass-delivery-notification",
+    "export": "GlassDeliveryNotificationBanner",
+    "verb": "Track",
+    "description": "The parcel tile and update share a frosted surface that recedes when dismissed.",
+    "reference": "glass-toaster",
+    "response": "The parcel tile and update share a frosted surface that recedes when dismissed."
+  },
+  "notification": {
+    "slug": "glass-notification",
+    "export": "GlassNotificationDropdown",
+    "verb": "Inspect",
+    "description": "The unread bead sits against the bell and individual notification rows gain glass edges inside the opening tray.",
+    "reference": "glass-toaster",
+    "response": "The unread bead sits against the bell and individual notification rows gain glass edges inside the opening tray.",
+    "additional_exports": [
+      "type GlassNotificationItem"
+    ]
+  },
+  "progress-ring-card": {
+    "slug": "glass-progress-ring-card",
+    "export": "GlassProgressRingCard",
+    "verb": "Track",
+    "description": "The active stroke follows the ring while each milestone row holds its own highlight and progress fill.",
+    "reference": "glass-range-slider",
+    "response": "The active stroke follows the ring while each milestone row holds its own highlight and progress fill.",
+    "additional_exports": [
+      "type GlassProgressStage"
+    ]
+  },
+  "apple-hello-loader": {
+    "slug": "glass-apple-hello-loader",
+    "export": "GlassAppleHelloLoader",
+    "verb": "Greet",
+    "description": "Each new greeting comes into focus on a softly beveled dark surface.",
+    "reference": "glass-badge",
+    "response": "Each new greeting comes into focus on a softly beveled dark surface."
+  },
+  "spin-loader": {
+    "slug": "glass-spin-loader",
+    "export": "GlassSpinLoader",
+    "verb": "Rotate",
+    "description": "The chosen glyph rotates inside a small stationary lens with light along its moving stroke.",
+    "reference": "glass-badge",
+    "response": "The chosen glyph rotates inside a small stationary lens with light along its moving stroke.",
+    "additional_exports": [
+      "type GlassSpinLoaderSize"
+    ]
+  },
+  "text-loader": {
+    "slug": "glass-text-loader",
+    "export": "GlassTextLoader",
+    "verb": "Load",
+    "description": "The orbiting pigment catches a pinpoint highlight while the text passes its light from letter to letter.",
+    "reference": "glass-badge",
+    "response": "The orbiting pigment catches a pinpoint highlight while the text passes its light from letter to letter.",
+    "additional_exports": [
+      "type GlassTextLoaderVariant"
+    ]
+  },
+  "page-loader-overlay": {
+    "slug": "glass-page-loader-overlay",
+    "export": "GlassPageLoaderOverlay",
+    "verb": "Wait",
+    "description": "A translucent lens frames the rotating page indicator above a solid loading stage.",
+    "reference": "glass-badge",
+    "response": "A translucent lens frames the rotating page indicator above a solid loading stage."
+  },
+  "banner-stacking": {
+    "slug": "glass-banner-stacking",
+    "export": "GlassBannerStacking",
+    "verb": "Stack",
+    "description": "Each banner keeps its own edge as the stack separates and a single action removes a notice.",
+    "reference": "glass-toaster",
+    "response": "Each banner keeps its own edge as the stack separates and a single action removes a notice.",
+    "additional_exports": [
+      "type GlassBannerItem"
+    ]
+  },
+  "drag-drop-with-physics": {
+    "slug": "glass-drag-drop-with-physics",
+    "export": "GlassDragDropWithPhysics",
+    "verb": "Drag",
+    "description": "A refractive task tile rotates through the drag and settles against the two marked drop zones.",
+    "reference": "glass-card",
+    "response": "A refractive task tile rotates through the drag and settles against the two marked drop zones."
+  },
+  "matrix-dot-loader": {
+    "slug": "glass-matrix-dot-loader",
+    "export": "GlassMatrixDotLoader",
+    "verb": "Pulse",
+    "description": "Each matrix cell swells as a polished bead when its diagonal wave arrives.",
+    "reference": "glass-badge",
+    "response": "Each matrix cell swells as a polished bead when its diagonal wave arrives."
+  },
+  "skeleton-loader-and-reveal": {
+    "slug": "glass-skeleton-loader-and-reveal",
+    "export": "GlassSkeletonLoaderAndReveal",
+    "verb": "Reveal",
+    "description": "The shimmering glass placeholders dissolve into the loaded reading surface.",
+    "reference": "glass-badge",
+    "response": "The shimmering glass placeholders dissolve into the loaded reading surface."
+  },
+  "spinner-to-check-morph": {
+    "slug": "glass-spinner-to-check-morph",
+    "export": "GlassSpinnerToCheckMorph",
+    "verb": "Resolve",
+    "description": "The rotating arc and drawn check share one optical center through loading and success.",
+    "reference": "glass-badge",
+    "response": "The rotating arc and drawn check share one optical center through loading and success."
+  },
+  "notification-bell": {
+    "slug": "glass-notification-bell",
+    "export": "GlassNotificationBell",
+    "verb": "Notify",
+    "description": "The counter itself is a tinted lens whose digit columns travel as the bell swings.",
+    "reference": "glass-toaster",
+    "response": "The counter itself is a tinted lens whose digit columns travel as the bell swings."
+  },
+  "grid-reveal": {
+    "slug": "glass-grid-reveal",
+    "export": "GlassGridReveal",
+    "verb": "Reveal",
+    "description": "The caption rests on a refractive strip while the canvas tiles uncover the image.",
+    "reference": "glass-card",
+    "response": "The caption rests on a refractive strip while the canvas tiles uncover the image."
+  },
+  "alert": {
+    "slug": "glass-alert",
+    "export": "GlassAlert",
+    "verb": "Warn",
+    "description": "The icon bead changes with the alert tone while the frosted body grows to fit the message.",
+    "reference": "glass-toaster",
+    "response": "The icon bead changes with the alert tone while the frosted body grows to fit the message.",
+    "additional_exports": [
+      "type GlassAlertTone"
+    ]
+  },
+  "toast": {
+    "slug": "glass-dismissable-toast",
+    "name": "Glass Dismissable Toast",
+    "export": "GlassDismissableToast",
+    "verb": "Notify",
+    "description": "A raised confirmation bead rides the message as its glass body follows a swipe to dismiss.",
+    "reference": "glass-toaster",
+    "response": "A raised confirmation bead rides the message as its glass body follows a swipe to dismiss."
+  },
+  "progress": {
+    "slug": "glass-progress",
+    "export": "GlassProgress",
+    "verb": "Measure",
+    "description": "The leading edge of the liquid fill travels with the measured value inside a recessed track.",
+    "reference": "glass-range-slider",
+    "response": "The leading edge of the liquid fill travels with the measured value inside a recessed track."
+  },
+  "skeleton": {
+    "slug": "glass-skeleton",
+    "export": "GlassSkeleton",
+    "verb": "Reserve",
+    "description": "The avatar and individual text placeholders each reflect a narrow band of light until content arrives.",
+    "reference": "glass-card",
+    "response": "The avatar and individual text placeholders each reflect a narrow band of light until content arrives."
+  },
+  "empty-state": {
+    "slug": "glass-empty-state",
+    "export": "GlassEmptyState",
+    "verb": "Guide",
+    "description": "A small icon lens rests above the available action inside the empty-state panel.",
+    "reference": "glass-card",
+    "response": "A small icon lens rests above the available action inside the empty-state panel."
+  },
+  "usage-meter": {
+    "slug": "glass-usage-meter",
+    "export": "GlassUsageMeter",
+    "verb": "Measure",
+    "description": "Each usage band refracts along its length while the status lens and segment controls follow the current allowance.",
+    "reference": "glass-range-slider",
+    "response": "Each usage band refracts along its length while the status lens and segment controls follow the current allowance.",
+    "additional_exports": [
+      "type GlassUsageMeterSegment"
+    ]
+  },
+  "batch-gesture-tray": {
+    "slug": "glass-batch-gesture-tray",
+    "export": "GlassBatchGestureTray",
+    "verb": "Select",
+    "description": "Selected rows indent at the checkbox and a frosted toolbar slides into reach for batch actions.",
+    "reference": "glass-card",
+    "response": "Selected rows indent at the checkbox and a frosted toolbar slides into reach for batch actions.",
+    "additional_exports": [
+      "type GlassBatchAction",
+      "type GlassBatchItem"
+    ]
+  },
+  "gravity-particle-burst": {
+    "slug": "glass-gravity-particle-burst",
+    "export": "GlassGravityParticleBurst",
+    "verb": "Burst",
+    "description": "Pressing the glass emitter releases a gravity-driven burst that follows the pointer origin.",
+    "reference": "glass-card",
+    "response": "Pressing the glass emitter releases a gravity-driven burst that follows the pointer origin."
+  },
+  "intro-loader": {
+    "slug": "glass-intro-loader",
+    "export": "GlassIntroLoader",
+    "verb": "Greet",
+    "description": "Greetings rotate through a glass lens as the elapsed loading bar advances toward the skip or replay controls.",
+    "reference": "glass-badge",
+    "response": "Greetings rotate through a glass lens as the elapsed loading bar advances toward the skip or replay controls.",
+    "additional_exports": [
+      "type GlassGreetingItem"
+    ]
+  },
+  "morphing-shape-loader": {
+    "slug": "glass-morphing-shape-loader",
+    "export": "GlassMorphingShapeLoader",
+    "verb": "Morph",
+    "description": "A refracting edge traces the same interpolated path as it transforms between the chosen silhouettes.",
+    "reference": "glass-badge",
+    "response": "A refracting edge traces the same interpolated path as it transforms between the chosen silhouettes.",
+    "additional_exports": [
+      "type GlassShapeKind"
+    ]
+  },
+  "orbital-loading-ring": {
+    "slug": "glass-orbital-loading-ring",
+    "export": "GlassOrbitalLoadingRing",
+    "verb": "Orbit",
+    "description": "Polished satellites orbit a central lens at independent speeds and radii.",
+    "reference": "glass-badge",
+    "response": "Polished satellites orbit a central lens at independent speeds and radii."
+  },
+  "payment-status": {
+    "slug": "glass-payment-status",
+    "export": "GlassPaymentStatus",
+    "verb": "Verify",
+    "description": "Payment transitions replace the tinted emblem inside the receipt panel while its copy, receipt and download controls remain accessible.",
+    "reference": "glass-card",
+    "response": "Payment transitions replace the tinted emblem inside the receipt panel while its copy, receipt and download controls remain accessible.",
+    "additional_exports": [
+      "type GlassPaymentLifecycleStatus",
+      "type GlassPaymentReceiptItem"
+    ]
+  },
+  "rocket-party-popper": {
+    "slug": "glass-rocket-party-popper",
+    "export": "GlassRocketPartyPopper",
+    "verb": "Launch",
+    "description": "The rocket carries its lens through takeoff and the launch key returns after the confetti falls.",
+    "reference": "glass-card",
+    "response": "The rocket carries its lens through takeoff and the launch key returns after the confetti falls."
+  },
+  "selection-basket": {
+    "slug": "glass-selection-basket",
+    "export": "GlassSelectionBasket",
+    "verb": "Select",
+    "description": "The selection count is a glass bead and the compact action tray rises and falls with the selection.",
+    "reference": "glass-card",
+    "response": "The selection count is a glass bead and the compact action tray rises and falls with the selection.",
+    "additional_exports": [
+      "type GlassSelectionActionItem"
+    ]
+  },
+  "undo-toast": {
+    "slug": "glass-undo-toast",
+    "export": "GlassUndoToast",
+    "verb": "Undo",
+    "description": "The countdown ribbon contracts along the glass toast until the undo action reverses it or the timeout expires.",
+    "reference": "glass-toaster",
+    "response": "The countdown ribbon contracts along the glass toast until the undo action reverses it or the timeout expires.",
+    "additional_exports": [
+      "type GlassUndoToastVariant",
+      "type GlassUndoToastPosition"
+    ]
+  },
+  "sonner": {
+    "slug": "glass-sonner",
+    "export": "GlassSonner",
+    "verb": "Notify",
+    "description": "Queued messages carry frosted faces and distinct status glyphs, with inset glass controls for actions and dismissal.",
+    "reference": "glass-toaster",
+    "response": "Queued messages carry frosted faces and distinct status glyphs, with inset glass controls for actions and dismissal."
+  },
+  "empty": {
+    "slug": "glass-empty",
+    "export": "GlassEmpty",
+    "verb": "Guide",
+    "description": "The empty-state body frames the illustration and keeps a polished rim around the icon slot.",
+    "reference": "glass-card",
+    "response": "The empty-state body frames the illustration and keeps a polished rim around the icon slot.",
+    "additional_exports": [
+      "GlassEmptyHeader",
+      "GlassEmptyTitle",
+      "GlassEmptyDescription",
+      "GlassEmptyContent",
+      "GlassEmptyMedia"
+    ]
+  },
+  "loaders-gooey-blobs": {
+    "slug": "glass-loaders-gooey-blobs",
+    "export": "GlassLoaderGooeyBlobs",
+    "verb": "Merge",
+    "description": "Reflections on the moving droplets stretch and merge through the metaball filter.",
+    "reference": "glass-badge",
+    "response": "Reflections on the moving droplets stretch and merge through the metaball filter."
+  },
+  "spinner": {
+    "slug": "glass-spinner",
+    "export": "GlassSpinner",
+    "verb": "Rotate",
+    "description": "A two-tone bevel moves with the spinner arc while the accessible loading label stays fixed.",
+    "reference": "glass-badge",
+    "response": "A two-tone bevel moves with the spinner arc while the accessible loading label stays fixed."
+  },
+  "click-spark": {
+    "slug": "glass-click-spark",
+    "export": "GlassClickSpark",
+    "verb": "Spark",
+    "description": "Each directional spark has a rounded glass body and a smaller specular streak that follows the same trajectory.",
+    "reference": "glass-badge",
+    "response": "Each directional spark has a rounded glass body and a smaller specular streak that follows the same trajectory."
+  }
+}

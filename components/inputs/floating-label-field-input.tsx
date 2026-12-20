@@ -18,6 +18,7 @@ import { cn } from "@/lib/cn";
 
 export type FloatingLabelFieldInputProps = Readonly<
   {
+    renderLabelPin?: (state: boolean) => React.ReactNode;
     label?: string;
     hint?: string;
     error?: boolean;
@@ -41,6 +42,7 @@ export const FloatingLabelFieldInput = forwardRef<
   FloatingLabelFieldInputProps
 >(function FloatingLabelFieldInput(
   {
+    renderLabelPin,
     className,
     containerClassName,
     id,
@@ -187,7 +189,7 @@ export const FloatingLabelFieldInput = forwardRef<
               *
             </span>
           ) : null}
-        </label>
+        {renderLabelPin?.(floated)}</label>
       </div>
 
       {error ? (

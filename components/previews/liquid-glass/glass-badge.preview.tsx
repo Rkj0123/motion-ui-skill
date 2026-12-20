@@ -1,6 +1,6 @@
 "use client";
 
-import { GlassBadge } from "@/components/liquid-glass";
+import { GlassBadge } from "@/components/liquid-glass/glass-badge";
 
 const apps = [
   {

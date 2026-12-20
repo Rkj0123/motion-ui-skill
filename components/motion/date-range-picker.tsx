@@ -19,6 +19,8 @@ export interface DateRange {
 }
 
 export interface DateRangePickerProps extends Omit<HTMLMotionProps<"div">, "onChange"> {
+  renderCalendarKey?: (state: boolean, content: React.ReactNode) => React.ReactNode;
+  renderEndpoint?: (state: boolean, content: React.ReactNode) => React.ReactNode;
   value?: DateRange;
   onChange?: (range: DateRange) => void;
   className?: string;
@@ -32,6 +34,8 @@ const PRESETS = [
 ];
 
 export function DateRangePicker({
+  renderCalendarKey = (_state, content) => content,
+  renderEndpoint = (_state, content) => content,
   value,
   onChange,
   className,
@@ -105,7 +109,7 @@ export function DateRangePicker({
         transition={SPRING_PRESS}
         className="flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground shadow-sm hover:bg-muted/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <CalendarIcon className="size-4 text-muted-foreground" />
+        {renderCalendarKey(isOpen, <CalendarIcon className="size-4 text-muted-foreground" />)}
         <span>
           {range.from ? (
             range.to ? (
@@ -203,9 +207,7 @@ export function DateRangePicker({
                           ? "bg-primary/15 text-primary rounded-none"
                           : "hover:bg-muted text-foreground"
                       )}
-                    >
-                      {day}
-                    </button>
+                    >{renderEndpoint(Boolean(isStart || isEnd), day)}</button>
                   );
                 })}
               </div>

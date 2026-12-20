@@ -16,6 +16,7 @@ export interface BillingToggleOption {
 }
 
 export interface BillingToggleProps {
+  renderPeriodSurface?: (state: string) => React.ReactNode;
   value: string;
   onValueChange: (value: string) => void;
   options?: BillingToggleOption[];
@@ -63,7 +64,7 @@ type Thumb = { x: number; width: number };
  * A billing period switch. One thumb glides between the options on a critically damped spring, and
  * the savings note on the cheaper period tints and rewrites itself in place once it is chosen.
  */
-export function BillingToggle({ value, onValueChange, options = DEFAULT_OPTIONS, label = "Billing period", size = "md", className }: BillingToggleProps) {
+export function BillingToggle({ renderPeriodSurface, value, onValueChange, options = DEFAULT_OPTIONS, label = "Billing period", size = "md", className }: BillingToggleProps) {
   const reduced = !!useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -103,7 +104,7 @@ export function BillingToggle({ value, onValueChange, options = DEFAULT_OPTIONS,
           initial={false}
           animate={{ x: thumb.x, width: thumb.width }}
           transition={reduced ? { duration: 0 } : glide}
-        />
+        >{renderPeriodSurface?.(value)}</motion.span>
       ) : null}
       {options.map((option, index) => {
         const selected = index === selectedIndex;

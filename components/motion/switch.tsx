@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 const THUMB_SPRING = { type: "spring", stiffness: 800, damping: 80, mass: 4 } as const;
 
 export interface SwitchProps {
+  renderThumb?: (state: boolean, content: React.ReactNode) => React.ReactNode;
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
   disabled?: boolean;
@@ -17,6 +18,7 @@ export interface SwitchProps {
 }
 
 export function Switch({
+  renderThumb = (_state, content) => content,
   checked,
   onCheckedChange,
   disabled,
@@ -75,15 +77,13 @@ export function Switch({
             layout
             animate={{ scale: squish ? 0.9 : 1 }}
             className="pointer-events-none block h-5 w-5 rounded-full bg-background shadow-md"
-          >
-            {/* Stretch toward the destination while active. */}
+          >{renderThumb(checked, <>{/* Stretch toward the destination while active. */}
             <div
               className={cn(
                 "size-5",
                 squish && (checked ? "ml-1" : "mr-1"),
               )}
-            />
-          </motion.div>
+            /></>)}</motion.div>
         </motion.button>
         {label ? (
           <label htmlFor={id} className="cursor-pointer text-sm text-foreground">

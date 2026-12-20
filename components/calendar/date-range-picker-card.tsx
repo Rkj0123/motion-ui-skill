@@ -41,6 +41,8 @@ function formatCell(cell: DayCell) {
 
 export type DateRangePickerCardProps = Readonly<
   {
+    renderRangeDay?: (state: "start" | "end" | "inside" | "outside", content: React.ReactNode) => React.ReactNode;
+    renderMonthBand?: (state: number) => React.ReactNode;
     defaultYear?: number;
     defaultMonth?: number;
     onChange?: (start: Date | null, end: Date | null) => void;
@@ -51,7 +53,7 @@ export type DateRangePickerCardProps = Readonly<
 export const DateRangePickerCard = forwardRef<
   HTMLDivElement,
   DateRangePickerCardProps
->(({ className, defaultYear, defaultMonth, onChange, ...props }, ref) => {
+>(({ renderRangeDay = (_state, content) => content, renderMonthBand, className, defaultYear, defaultMonth, onChange, ...props }, ref) => {
   const today = useMemo(() => new Date(), []);
   const [viewYear, setViewYear] = useState(defaultYear ?? today.getFullYear());
   const [viewMonth, setViewMonth] = useState(defaultMonth ?? today.getMonth());
@@ -130,7 +132,7 @@ export const DateRangePickerCard = forwardRef<
       )}
       {...props}
     >
-      <div className="mb-3 flex items-center justify-between">
+      <div className={["mb-3 flex items-center justify-between", renderMonthBand && "relative isolate"].filter(Boolean).join(" ")}>{renderMonthBand?.(viewYear * 12 + viewMonth)}
         <button
           type="button"
           aria-label="Previous month"
@@ -203,9 +205,7 @@ export const DateRangePickerCard = forwardRef<
                   !isEnd &&
                   "rounded-full text-neutral-700 hover:bg-neutral-100",
               )}
-            >
-              {cell.day}
-            </button>
+            >{renderRangeDay(isStart ? "start" : isEnd ? "end" : isBetween ? "inside" : "outside", cell.day)}</button>
           );
         })}
       </div>

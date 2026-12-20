@@ -1,0 +1,565 @@
+{
+  "hydration": {
+    "slug": "glass-hydration",
+    "export": "GlassHydration",
+    "verb": "Fill",
+    "description": "An etched glass bottle raises its curved waterline and refracts the submerged measurement marks each time a glass is logged.",
+    "reference": "glass-range-slider",
+    "response": "Tap or press the original button to advance the native count: the meniscus climbs one step and clears on the tap after the goal."
+  },
+  "stopwatch": {
+    "slug": "glass-stopwatch",
+    "export": "GlassStopwatch",
+    "verb": "Time",
+    "description": "A chronograph keeps its centiseconds crisp while its start crown changes tint and bevel between running and paused.",
+    "reference": "glass-action-button",
+    "response": "Start changes the crown from green to amber and drives the elapsed-minute strip. Pause freezes the readout; Reset and Stop return it to zero."
+  },
+  "compass": {
+    "slug": "glass-compass",
+    "export": "GlassCompass",
+    "verb": "Orient",
+    "description": "A beveled north index moves with the original compass dial rather than floating over a fixed heading.",
+    "reference": "glass-tilt-card",
+    "response": "The actual dial transform, from the fallback heading or a permitted orientation event, carries the crystal north index and leaves the fixed bezel in place."
+  },
+  "badge": {
+    "slug": "glass-badge-variant",
+    "export": "GlassBadgeVariant",
+    "verb": "Temper",
+    "description": "The tone-sensitive bezel follows the badge’s native width spring as its icon or label changes.",
+    "reference": "glass-badge",
+    "response": "A new tone changes the edge pigment; changed label or icon remeasures the same optical host while native icon and word transitions run.",
+    "name": "Glass Tone Badge"
+  },
+  "card": {
+    "slug": "glass-card-variant",
+    "export": "GlassCardVariant",
+    "verb": "Unfold",
+    "description": "A narrow binding lens opens into a wider, frosted spine as the source card grows into its quick-look dialog.",
+    "reference": "glass-dialog",
+    "response": "Opening the native title trigger increases the spine width, frost and optical bend. Escape or the native close button thins it on the return journey.",
+    "name": "Glass Quick-Look Card"
+  },
+  "avatar-group": {
+    "slug": "glass-avatar-group",
+    "export": "GlassAvatarGroup",
+    "verb": "Gather",
+    "description": "Each avatar keeps a polished edge as the group spreads. The raised nameplate follows its own entry and exit.",
+    "reference": "glass-card",
+    "response": "Each avatar keeps a polished edge as the group spreads. The raised nameplate follows its own entry and exit."
+  },
+  "spotlight-card": {
+    "slug": "glass-spotlight-card",
+    "export": "GlassSpotlightCard",
+    "verb": "Track",
+    "description": "The spotlight travels over a cool bevel while the reading surface stays behind the foreground content.",
+    "reference": "glass-card",
+    "response": "The spotlight travels over a cool bevel while the reading surface stays behind the foreground content."
+  },
+  "icon-stack": {
+    "slug": "glass-icon-stack",
+    "export": "GlassIconStack",
+    "verb": "Spread",
+    "description": "Each icon retains its individual lens as the stack separates, with a refractive nameplate on hover.",
+    "reference": "glass-card",
+    "response": "Each icon retains its individual lens as the stack separates, with a refractive nameplate on hover."
+  },
+  "card-resize": {
+    "slug": "glass-card-resize",
+    "export": "GlassCardResize",
+    "verb": "Expand",
+    "description": "The compact pane opens into a deeper glass dialog on its existing layout spring. The close controls have their own inset glass seats.",
+    "reference": "glass-dialog",
+    "response": "The compact pane opens into a deeper glass dialog on its existing layout spring. The close controls have their own inset glass seats."
+  },
+  "analog-clock-roman": {
+    "slug": "glass-analog-clock-roman",
+    "export": "GlassAnalogClockRoman",
+    "verb": "Read",
+    "description": "An amber edge outlines the Roman dial as the hands turn, leaving the face and numerals clear.",
+    "reference": "glass-card",
+    "response": "An amber edge outlines the Roman dial as the hands turn, leaving the face and numerals clear."
+  },
+  "analog-clock-minimal": {
+    "slug": "glass-analog-clock-minimal",
+    "export": "GlassAnalogClockMinimal",
+    "verb": "Read",
+    "description": "A blue edge surrounds the tick-only dial and catches light near the tips of the hands.",
+    "reference": "glass-card",
+    "response": "A blue edge surrounds the tick-only dial and catches light near the tips of the hands."
+  },
+  "analog-clock-numeric": {
+    "slug": "glass-analog-clock-numeric",
+    "export": "GlassAnalogClockNumeric",
+    "verb": "Read",
+    "description": "A teal edge defines the numeric dial without obscuring its hour labels.",
+    "reference": "glass-card",
+    "response": "A teal edge defines the numeric dial without obscuring its hour labels."
+  },
+  "wifi-toggle": {
+    "slug": "glass-wifi-toggle",
+    "export": "GlassWiFiToggleWidget",
+    "verb": "Connect",
+    "description": "The wireless medallion clears as the switch turns off and regains its blue tint as it reconnects.",
+    "reference": "glass-switch",
+    "response": "The wireless medallion clears as the switch turns off and regains its blue tint as it reconnects."
+  },
+  "voice-assistant": {
+    "slug": "glass-voice-assistant",
+    "export": "GlassVoiceAssistantWidget",
+    "verb": "Listen",
+    "description": "The microphone changes tint on activation. The meter bars move above a recessed glass track.",
+    "reference": "glass-switch",
+    "response": "The microphone changes tint on activation. The meter bars move above a recessed glass track."
+  },
+  "ios-earbuds": {
+    "slug": "glass-ios-earbuds",
+    "export": "GlassIosEarbudsWidget",
+    "verb": "Read",
+    "description": "A curved glass edge draws attention to the earbuds' silhouette, while the battery header sits on a separate rail.",
+    "reference": "glass-card",
+    "response": "A curved glass edge draws attention to the earbuds' silhouette, while the battery header sits on a separate rail."
+  },
+  "recorder-face": {
+    "slug": "glass-recorder-face",
+    "export": "GlassRecorderFaceWidget",
+    "verb": "Record",
+    "description": "Recording warms both the corner indicator and the outer edge to rose while the elapsed time advances.",
+    "reference": "glass-switch",
+    "response": "Recording warms both the corner indicator and the outer edge to rose while the elapsed time advances."
+  },
+  "battery-face": {
+    "slug": "glass-battery-face",
+    "export": "GlassBatteryFaceWidget",
+    "verb": "Read",
+    "description": "The battery bezel and status seal shift from green to amber when the charge reaches its low threshold.",
+    "reference": "glass-card",
+    "response": "The battery bezel and status seal shift from green to amber when the charge reaches its low threshold."
+  },
+  "bluetooth-face": {
+    "slug": "glass-bluetooth-face",
+    "export": "GlassBluetoothFaceWidget",
+    "verb": "Pair",
+    "description": "The connection icon and the perimeter pick up a cool tint when toggled on.",
+    "reference": "glass-switch",
+    "response": "The connection icon and the perimeter pick up a cool tint when toggled on."
+  },
+  "torch-face": {
+    "slug": "glass-torch-face",
+    "export": "GlassTorchFaceWidget",
+    "verb": "Light",
+    "description": "A warm glass edge lights around the face when the torch is on, with the state carried into the icon seal.",
+    "reference": "glass-switch",
+    "response": "A warm glass edge lights around the face when the torch is on, with the state carried into the icon seal."
+  },
+  "dnd-face": {
+    "slug": "glass-dnd-face",
+    "export": "GlassDndFaceWidget",
+    "verb": "Quiet",
+    "description": "The moon seal and card rim deepen to iris as Focus mode engages.",
+    "reference": "glass-switch",
+    "response": "The moon seal and card rim deepen to iris as Focus mode engages."
+  },
+  "ios-digital-clock": {
+    "slug": "glass-ios-digital-clock",
+    "export": "GlassIosDigitalClockWidget",
+    "verb": "Read",
+    "description": "A cool window frames the tick marks while the native digital time stays legible in the center.",
+    "reference": "glass-card",
+    "response": "A cool window frames the tick marks while the native digital time stays legible in the center."
+  },
+  "ios-map-location": {
+    "slug": "glass-ios-map-location",
+    "export": "GlassIosMapLocationWidget",
+    "verb": "Locate",
+    "description": "The map has a broad teal perimeter while a small cool edge separates the location pin from the roads.",
+    "reference": "glass-card",
+    "response": "The map has a broad teal perimeter while a small cool edge separates the location pin from the roads."
+  },
+  "focus-breath": {
+    "slug": "glass-focus-breath",
+    "export": "GlassFocusBreathWidget",
+    "verb": "Breathe",
+    "description": "A beveled ring expands and settles with the existing breath cycle around the steady instruction.",
+    "reference": "glass-card",
+    "response": "A beveled ring expands and settles with the existing breath cycle around the steady instruction."
+  },
+  "blob-profile": {
+    "slug": "glass-blob-profile",
+    "export": "GlassBlobProfileCard",
+    "verb": "Frame",
+    "description": "The curved portrait frame catches light at its contour. A separate narrow rail supports the name and verified mark.",
+    "reference": "glass-card",
+    "response": "The curved portrait frame catches light at its contour. A separate narrow rail supports the name and verified mark."
+  },
+  "editorial-staff-profile": {
+    "slug": "glass-editorial-staff-profile",
+    "export": "GlassEditorialStaffProfileCard",
+    "verb": "Identify",
+    "description": "A warm glass index sits next to the byline and a clear rim catches the portrait edge.",
+    "reference": "glass-card",
+    "response": "A warm glass index sits next to the byline and a clear rim catches the portrait edge."
+  },
+  "user-profile": {
+    "slug": "glass-user-profile",
+    "export": "GlassUserProfileCard",
+    "verb": "Identify",
+    "description": "The portrait, profile heading, and existing action controls each receive a glass surface suited to their role.",
+    "reference": "glass-card",
+    "response": "The portrait, profile heading, and existing action controls each receive a glass surface suited to their role."
+  },
+  "contact-profile": {
+    "slug": "glass-contact-profile",
+    "export": "GlassContactProfileCard",
+    "verb": "Find",
+    "description": "Separate translucent contact rows keep labels readable across the larger reading pane.",
+    "reference": "glass-card",
+    "response": "Separate translucent contact rows keep labels readable across the larger reading pane."
+  },
+  "team-member-profile-grid": {
+    "slug": "glass-team-member-profile-grid",
+    "export": "GlassTeamMemberProfileGrid",
+    "verb": "Browse",
+    "description": "Each profile has its own pane with a portrait rim. The action remains distinct when focused or pressed.",
+    "reference": "glass-card",
+    "response": "Each profile has its own pane with a portrait rim. The action remains distinct when focused or pressed."
+  },
+  "step-count": {
+    "slug": "glass-step-count",
+    "export": "GlassStepCountWidget",
+    "verb": "Measure",
+    "description": "The step total sits above a green glass rail, with the goal held on a quieter rail below it.",
+    "reference": "glass-card",
+    "response": "The step total sits above a green glass rail, with the goal held on a quieter rail below it."
+  },
+  "pomodoro": {
+    "slug": "glass-pomodoro",
+    "export": "GlassPomodoroWidget",
+    "verb": "Time",
+    "description": "Starting the timer warms its control and dial rim. Pausing preserves the time and cools the control.",
+    "reference": "glass-card",
+    "response": "Starting the timer warms its control and dial rim. Pausing preserves the time and cools the control."
+  },
+  "sleep-score": {
+    "slug": "glass-sleep-score",
+    "export": "GlassSleepScoreWidget",
+    "verb": "Read",
+    "description": "The moon seal and face edge pick up a lavender tint around the original sleep scale.",
+    "reference": "glass-card",
+    "response": "The moon seal and face edge pick up a lavender tint around the original sleep scale."
+  },
+  "heart-rate": {
+    "slug": "glass-heart-rate",
+    "export": "GlassHeartRateWidget",
+    "verb": "Read",
+    "description": "A warm rim picks up the existing heartbeat phase while the readout stays steady.",
+    "reference": "glass-card",
+    "response": "A warm rim picks up the existing heartbeat phase while the readout stays steady."
+  },
+  "daily-activity-calendar": {
+    "slug": "glass-daily-activity-calendar",
+    "export": "GlassDailyActivityCalendarWidget",
+    "verb": "Review",
+    "description": "The daily marks catch light individually and the month sits on a cool glass chip.",
+    "reference": "glass-card",
+    "response": "The daily marks catch light individually and the month sits on a cool glass chip."
+  },
+  "month-picker-calendar": {
+    "slug": "glass-month-picker-calendar",
+    "export": "GlassMonthPickerCalendar",
+    "verb": "Pick",
+    "description": "The selected date takes the tinted edge into the next grid, with glass seats under both month buttons.",
+    "reference": "glass-tabs",
+    "response": "The selected date takes the tinted edge into the next grid, with glass seats under both month buttons."
+  },
+  "week-strip-calendar": {
+    "slug": "glass-week-strip-calendar",
+    "export": "GlassWeekStripCalendar",
+    "verb": "Browse",
+    "description": "A cool date ring tracks the selection across the week while an independent rail frames the changing range.",
+    "reference": "glass-card",
+    "response": "A cool date ring tracks the selection across the week while an independent rail frames the changing range."
+  },
+  "event-countdown-card": {
+    "slug": "glass-event-countdown-card",
+    "export": "GlassEventCountdownCard",
+    "verb": "Count",
+    "description": "The event heading and each time unit occupy separate glass rails that keep their size as the countdown changes.",
+    "reference": "glass-card",
+    "response": "The event heading and each time unit occupy separate glass rails that keep their size as the countdown changes."
+  },
+  "booking-slot-calendar": {
+    "slug": "glass-booking-slot-calendar",
+    "export": "GlassBookingSlotCalendar",
+    "verb": "Book",
+    "description": "The chosen date and time pick up different tints, so the two selections remain easy to distinguish.",
+    "reference": "glass-tabs",
+    "response": "The chosen date and time pick up different tints, so the two selections remain easy to distinguish."
+  },
+  "flight-arrival": {
+    "slug": "glass-flight-arrival",
+    "export": "GlassFlightArrivalWidget",
+    "verb": "Track",
+    "description": "A clear route rail supports the progress readout, with a tinted lens on the marker at its center.",
+    "reference": "glass-card",
+    "response": "A clear route rail supports the progress readout, with a tinted lens on the marker at its center."
+  },
+  "minimal-agenda": {
+    "slug": "glass-minimal-agenda",
+    "export": "GlassMinimalAgendaWidget",
+    "verb": "Schedule",
+    "description": "A small glass seat travels with each row's original status mark when the item is toggled.",
+    "reference": "glass-card",
+    "response": "A small glass seat travels with each row's original status mark when the item is toggled."
+  },
+  "ride-pickup": {
+    "slug": "glass-ride-pickup",
+    "export": "GlassRidePickupWidget",
+    "verb": "Track",
+    "description": "The status chip, route illustration, and pickup details each use a distinct tint and depth.",
+    "reference": "glass-card",
+    "response": "The status chip, route illustration, and pickup details each use a distinct tint and depth."
+  },
+  "electric-scooter": {
+    "slug": "glass-electric-scooter",
+    "export": "GlassElectricScooterWidget",
+    "verb": "Read",
+    "description": "Separate thin rails give the three live readouts stable edges beside the scooter illustration.",
+    "reference": "glass-card",
+    "response": "Separate thin rails give the three live readouts stable edges beside the scooter illustration."
+  },
+  "notepad": {
+    "slug": "glass-notepad",
+    "export": "GlassNotepadCard",
+    "verb": "Read",
+    "description": "The bookmark edge catches warm light while the quote and individual checklist lines stay sharp.",
+    "reference": "glass-card",
+    "response": "The bookmark edge catches warm light while the quote and individual checklist lines stay sharp."
+  },
+  "thermal-receipt": {
+    "slug": "glass-thermal-receipt",
+    "export": "GlassThermalReceiptCard",
+    "verb": "Inspect",
+    "description": "A broad reading pane frames the receipt, with thinner tinted strips to distinguish the header and item table.",
+    "reference": "glass-card",
+    "response": "A broad reading pane frames the receipt, with thinner tinted strips to distinguish the header and item table."
+  },
+  "weather-snapshot": {
+    "slug": "glass-weather-snapshot",
+    "export": "GlassWeatherSnapshotCard",
+    "verb": "Read",
+    "description": "The condition icon's lens shifts from warm to cool in rain as the stats stay on a quiet reading pane.",
+    "reference": "glass-card",
+    "response": "The condition icon's lens shifts from warm to cool in rain as the stats stay on a quiet reading pane."
+  },
+  "cinema-ticket": {
+    "slug": "glass-cinema-ticket",
+    "export": "GlassCinemaTicketCard",
+    "verb": "Present",
+    "description": "Glass rims delineate the ticket and its detachable stub without covering the printed screening details.",
+    "reference": "glass-card",
+    "response": "Glass rims delineate the ticket and its detachable stub without covering the printed screening details."
+  },
+  "wallet-pass": {
+    "slug": "glass-wallet-pass",
+    "export": "GlassWalletPassCard",
+    "verb": "Flip",
+    "description": "The pass has a blue perimeter and a teal identity strip that travel on the existing flip.",
+    "reference": "glass-card",
+    "response": "The pass has a blue perimeter and a teal identity strip that travel on the existing flip."
+  },
+  "credit-card-glass": {
+    "slug": "glass-credit-card-glass",
+    "export": "GlassCreditCardGlass",
+    "verb": "Read",
+    "description": "An edge catches the light beyond a separate account-details rail that leaves the numbers crisp.",
+    "reference": "glass-card",
+    "response": "An edge catches the light beyond a separate account-details rail that leaves the numbers crisp."
+  },
+  "event-ticket": {
+    "slug": "glass-event-ticket",
+    "export": "GlassEventTicketCard",
+    "verb": "Present",
+    "description": "The cover and event details catch separate edges. A cool rail frames the identifiers and check-in metadata.",
+    "reference": "glass-card",
+    "response": "The cover and event details catch separate edges. A cool rail frames the identifiers and check-in metadata."
+  },
+  "flight-boarding": {
+    "slug": "glass-flight-boarding",
+    "export": "GlassFlightBoardingCard",
+    "verb": "Board",
+    "description": "A refractive edge frames the scan strip and the route. The boarding state sits in its own green seal.",
+    "reference": "glass-card",
+    "response": "A refractive edge frames the scan strip and the route. The boarding state sits in its own green seal."
+  },
+  "stacked-folder-card": {
+    "slug": "glass-stacked-folder-card",
+    "export": "GlassStackedFolderCard",
+    "verb": "Spread",
+    "description": "The exposed edges of the stacked files catch the light as they separate under the existing fan motion.",
+    "reference": "glass-card",
+    "response": "The exposed edges of the stacked files catch the light as they separate under the existing fan motion."
+  },
+  "ink-stamp-document": {
+    "slug": "glass-ink-stamp-document",
+    "export": "GlassInkStampDocumentCard",
+    "verb": "Stamp",
+    "description": "The stamp stays red with an independent glass rim, set apart from the quiet metadata rail.",
+    "reference": "glass-card",
+    "response": "The stamp stays red with an independent glass rim, set apart from the quiet metadata rail."
+  },
+  "folder-tab-card": {
+    "slug": "glass-folder-tab-card",
+    "export": "GlassFolderTabCard",
+    "verb": "Browse",
+    "description": "The cover and front tab retain separate bevels, giving the card layered depth as the portrait and contents remain clear.",
+    "reference": "glass-card",
+    "response": "The cover and front tab retain separate bevels, giving the card layered depth as the portrait and contents remain clear."
+  },
+  "stacked-cards-effect": {
+    "slug": "glass-stacked-cards-effect",
+    "export": "GlassStackedCardsEffect",
+    "verb": "Spread",
+    "description": "The image tile keeps its glass edge as the deck fans out. Each metadata chip rests on its own glass bead.",
+    "reference": "glass-card",
+    "response": "The image tile keeps its glass edge as the deck fans out. Each metadata chip rests on its own glass bead."
+  },
+  "retail-price-tag": {
+    "slug": "glass-retail-price-tag",
+    "export": "GlassRetailPriceTagCard",
+    "verb": "Read",
+    "description": "A warm thin pane holds the price and barcode, with the offer distinguished by its own rose lens.",
+    "reference": "glass-card",
+    "response": "A warm thin pane holds the price and barcode, with the offer distinguished by its own rose lens."
+  },
+  "ios-calendar-widget": {
+    "slug": "glass-ios-calendar-widget",
+    "export": "GlassIosCalendarWidget",
+    "verb": "Read",
+    "description": "The date numeral and month alternate over separate rails as their original content changes.",
+    "reference": "glass-card",
+    "response": "The date numeral and month alternate over separate rails as their original content changes."
+  },
+  "folder-component": {
+    "slug": "glass-folder-component",
+    "export": "GlassFolderComponent",
+    "verb": "Open",
+    "description": "Front and back optics travel with the folder pieces, while the cards keep a lightly frosted reading surface.",
+    "reference": "glass-dialog",
+    "response": "Front and back optics travel with the folder pieces, while the cards keep a lightly frosted reading surface.",
+    "additional_exports": [
+      "GlassFolder"
+    ]
+  },
+  "fluid-orb": {
+    "slug": "glass-fluid-orb",
+    "export": "GlassFluidOrb",
+    "verb": "Flow",
+    "description": "A circular bevel sits in front of the moving fluid canvas. The center remains clear.",
+    "reference": "glass-card",
+    "response": "A circular bevel sits in front of the moving fluid canvas. The center remains clear."
+  },
+  "avatar": {
+    "slug": "glass-avatar-variant",
+    "export": "GlassAvatarVariant",
+    "verb": "Identify",
+    "description": "The portrait fades inside a stable rim with a separate seat under the fallback initials.",
+    "reference": "glass-card",
+    "response": "The portrait fades inside a stable rim with a separate seat under the fallback initials."
+  },
+  "calendar": {
+    "slug": "glass-calendar",
+    "export": "GlassCalendar",
+    "verb": "Select",
+    "description": "The ice rim moves with the existing selected-day disc. Month controls and heading sit on fixed glass surfaces.",
+    "reference": "glass-tabs",
+    "response": "The ice rim moves with the existing selected-day disc. Month controls and heading sit on fixed glass surfaces."
+  },
+  "expandable-card": {
+    "slug": "glass-expandable-card",
+    "export": "GlassExpandableCard",
+    "verb": "Unfold",
+    "description": "The opening arrow has a separate lens as the body grows into the expanded reading pane.",
+    "reference": "glass-dialog",
+    "response": "The opening arrow has a separate lens as the body grows into the expanded reading pane."
+  },
+  "card-stack": {
+    "slug": "glass-card-stack",
+    "export": "GlassCardStack",
+    "verb": "Decide",
+    "description": "The glass edge follows each swiped card. Separate tints make the accept and decline stamps distinct.",
+    "reference": "glass-card",
+    "response": "The glass edge follows each swiped card. Separate tints make the accept and decline stamps distinct."
+  },
+  "airport-matrix-clock": {
+    "slug": "glass-airport-matrix-clock",
+    "export": "GlassAirportMatrixClock",
+    "verb": "Read",
+    "description": "The dot-matrix readout stays exposed inside warm glass and the remove button sits on a smaller cool lens.",
+    "reference": "glass-card",
+    "response": "The dot-matrix readout stays exposed inside warm glass and the remove button sits on a smaller cool lens."
+  },
+  "evil-eye": {
+    "slug": "glass-evil-eye",
+    "export": "GlassEvilEye",
+    "verb": "Sway",
+    "description": "A narrow glass rim travels with the pendulum image on the original spring.",
+    "reference": "glass-card",
+    "response": "A narrow glass rim travels with the pendulum image on the original spring."
+  },
+  "mac-os-folder-cards": {
+    "slug": "glass-mac-os-folder-cards",
+    "export": "GlassMacOSFolderCards",
+    "verb": "Peek",
+    "description": "The glass cuts follow the folder and the two file faces through their peek and close motion.",
+    "reference": "glass-card",
+    "response": "The glass cuts follow the folder and the two file faces through their peek and close motion.",
+    "additional_exports": [
+      "GlassVelocityAwareScrollCards"
+    ]
+  },
+  "money-card": {
+    "slug": "glass-money-card",
+    "export": "GlassMoneyCard",
+    "verb": "Transfer",
+    "description": "The transfer dialog and title rail follow the original overlay motion. A separate close lens keeps the control visible.",
+    "reference": "glass-dialog",
+    "response": "The transfer dialog and title rail follow the original overlay motion. A separate close lens keeps the control visible."
+  },
+  "nimbu-mirchi": {
+    "slug": "glass-nimbu-mirchi",
+    "export": "GlassNimbuMirchi",
+    "verb": "Sway",
+    "description": "A teal rim travels with the original ornament's sway while the artwork stays crisp in its center.",
+    "reference": "glass-card",
+    "response": "A teal rim travels with the original ornament's sway while the artwork stays crisp in its center."
+  },
+  "payment-receipt-printer": {
+    "slug": "glass-payment-receipt-printer",
+    "export": "GlassPaymentReceiptPrinter",
+    "verb": "Print",
+    "description": "The completion seal turns teal as the transparent receipt edge follows the print motion.",
+    "reference": "glass-card",
+    "response": "The completion seal turns teal as the transparent receipt edge follows the print motion."
+  },
+  "item": {
+    "slug": "glass-item",
+    "export": "GlassItem",
+    "verb": "List",
+    "description": "A glass edge separates media, heading, and actions without altering the slotted element or its interactive role.",
+    "reference": "glass-card",
+    "response": "A glass edge separates media, heading, and actions without altering the slotted element or its interactive role.",
+    "additional_exports": [
+      "GlassItemMedia",
+      "GlassItemContent",
+      "GlassItemActions",
+      "GlassItemGroup",
+      "GlassItemSeparator",
+      "GlassItemTitle",
+      "GlassItemDescription",
+      "GlassItemHeader",
+      "GlassItemFooter"
+    ]
+  }
+}

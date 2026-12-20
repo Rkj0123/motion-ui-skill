@@ -1,0 +1,198 @@
+{
+  "message-bubble": {
+    "export": "GlassMessageBubble",
+    "verb": "Deliver",
+    "description": "The speech bubble takes its tint from the speaker. Its glass face follows the original size spring as the message unfolds.",
+    "reference": "glass-badge",
+    "response": "The speech bubble takes its tint from the speaker. Its glass face follows the original size spring as the message unfolds."
+  },
+  "message": {
+    "export": "GlassMessage",
+    "verb": "Speak",
+    "description": "The sender avatar sits in a glass medallion. The typing capsule holds the animated dots beneath the conversation.",
+    "reference": "glass-badge",
+    "response": "The sender avatar sits in a glass medallion. The typing capsule holds the animated dots beneath the conversation."
+  },
+  "todo-list": {
+    "export": "GlassTodoList",
+    "verb": "Complete",
+    "description": "Finishing the final task warms the header seal while the task list collapses or expands independently.",
+    "reference": "glass-badge",
+    "response": "Finishing the final task warms the header seal while the task list collapses or expands independently."
+  },
+  "prompt-input": {
+    "export": "GlassPromptInput",
+    "verb": "Compose",
+    "description": "The composer changes its rim when sending starts. The text field and its selection remain native.",
+    "reference": "glass-badge",
+    "response": "The composer changes its rim when sending starts. The text field and its selection remain native."
+  },
+  "message-scroller": {
+    "export": "GlassMessageScroller",
+    "verb": "Follow",
+    "description": "The glass preview rail tracks the selected message while the scroll viewport keeps its live-edge behavior.",
+    "reference": "glass-tabs",
+    "response": "The glass preview rail tracks the selected message while the scroll viewport keeps its live-edge behavior."
+  },
+  "code-block": {
+    "export": "GlassCodeBlock",
+    "verb": "Copy",
+    "description": "The code header holds a glass status capsule. Completing a stream or copying the code gives the corresponding control a short pulse.",
+    "reference": "glass-badge",
+    "response": "The code header holds a glass status capsule. Completing a stream or copying the code gives the corresponding control a short pulse."
+  },
+  "approval-card": {
+    "export": "GlassApprovalCard",
+    "verb": "Decide",
+    "description": "The approval seal changes tint as a request moves from pending to its decision, beside the original question flow.",
+    "reference": "glass-badge",
+    "response": "The approval seal changes tint as a request moves from pending to its decision, beside the original question flow."
+  },
+  "file-diff": {
+    "export": "GlassFileDiff",
+    "verb": "Apply",
+    "description": "The change summary refracts the disclosure header and gives a short pulse when the patch status changes.",
+    "reference": "glass-badge",
+    "response": "The change summary refracts the disclosure header and gives a short pulse when the patch status changes."
+  },
+  "streaming-response": {
+    "export": "GlassStreamingResponse",
+    "verb": "Stream",
+    "description": "The source disclosure takes a brighter rim when opened. Copy and feedback actions retain their individual press response.",
+    "reference": "glass-badge",
+    "response": "The source disclosure takes a brighter rim when opened. Copy and feedback actions retain their individual press response."
+  },
+  "image-generation": {
+    "export": "GlassImageGeneration",
+    "verb": "Develop",
+    "description": "A frosted status strip follows the image through generation and completion below its dithered canvas.",
+    "reference": "glass-badge",
+    "response": "A frosted status strip follows the image through generation and completion below its dithered canvas."
+  },
+  "agent-activity": {
+    "export": "GlassAgentActivity",
+    "verb": "Trace",
+    "description": "While a tool runs, the status lens carries its working tint. The completed disclosure transfers the highlight to its trigger.",
+    "reference": "glass-badge",
+    "response": "While a tool runs, the status lens carries its working tint. The completed disclosure transfers the highlight to its trigger."
+  },
+  "loading-states": {
+    "export": "GlassLoadingStates",
+    "verb": "Reason",
+    "description": "The progress cells sit on a glass tile and the reasoning indicator responds to phrase changes.",
+    "reference": "glass-badge",
+    "response": "The progress cells sit on a glass tile and the reasoning indicator responds to phrase changes."
+  },
+  "tool-approval": {
+    "export": "GlassToolApproval",
+    "verb": "Authorize",
+    "description": "The permission badge warms while a request is pending and responds to the decision beside the original action buttons.",
+    "reference": "glass-badge",
+    "response": "The permission badge warms while a request is pending and responds to the decision beside the original action buttons."
+  },
+  "citations": {
+    "export": "GlassCitations",
+    "verb": "Cite",
+    "description": "A glass count sits beside the disclosure label and pulses when the source list opens or closes.",
+    "reference": "glass-badge",
+    "response": "A glass count sits beside the disclosure label and pulses when the source list opens or closes."
+  },
+  "tool-result": {
+    "export": "GlassToolResult",
+    "verb": "Inspect",
+    "description": "The command header holds a tinted execution badge that settles when the tool exits.",
+    "reference": "glass-badge",
+    "response": "The command header holds a tinted execution badge that settles when the tool exits."
+  },
+  "ai-sidebar": {
+    "export": "GlassAISidebar",
+    "verb": "Select",
+    "description": "Selecting a resource colors its glass row. Expanding a branch preserves tree navigation and drag targets.",
+    "reference": "glass-tabs",
+    "response": "Selecting a resource colors its glass row. Expanding a branch preserves tree navigation and drag targets."
+  },
+  "chat-app": {
+    "export": "GlassChatApp",
+    "verb": "Converse",
+    "description": "The conversation shell shares its glass sidebar context with the trigger, rail and resource list.",
+    "reference": "glass-tabs",
+    "response": "The conversation shell shares its glass sidebar context with the trigger, rail and resource list."
+  },
+  "thinking-states": {
+    "export": "GlassThinkingStates",
+    "verb": "Think",
+    "description": "A lens behind the activity indicator pulses as reasoning moves to its next stage.",
+    "reference": "glass-badge",
+    "response": "A lens behind the activity indicator pulses as reasoning moves to its next stage."
+  },
+  "matrix-orb": {
+    "export": "GlassMatrixOrb",
+    "verb": "Listen",
+    "description": "A clear glass rim surrounds the original dot matrix. Its pigment responds to the listening or thinking state.",
+    "reference": "glass-badge",
+    "response": "A clear glass rim surrounds the original dot matrix. Its pigment responds to the listening or thinking state."
+  },
+  "web-search": {
+    "export": "GlassWebSearch",
+    "verb": "Search",
+    "description": "The search trigger changes its rim as results arrive and the source list expands.",
+    "reference": "glass-badge",
+    "response": "The search trigger changes its rim as results arrive and the source list expands."
+  },
+  "ai-status": {
+    "export": "GlassAiStatus",
+    "verb": "Signal",
+    "description": "The state icon has a colored glass seat that pulses once per status change beneath the label transition.",
+    "reference": "glass-badge",
+    "response": "The state icon has a colored glass seat that pulses once per status change beneath the label transition."
+  },
+  "json-viewer": {
+    "export": "GlassJsonViewer",
+    "verb": "Inspect",
+    "description": "The search toolbar holds a glass pane whose edge responds to changes in the match count.",
+    "reference": "glass-badge",
+    "response": "The search toolbar holds a glass pane whose edge responds to changes in the match count."
+  },
+  "chat-thread": {
+    "export": "GlassChatThread",
+    "verb": "Send",
+    "description": "The send control fills with aqua as text or an attachment makes a draft ready to send.",
+    "reference": "glass-badge",
+    "response": "The send control fills with aqua as text or an attachment makes a draft ready to send."
+  },
+  "comment-thread": {
+    "export": "GlassCommentThread",
+    "verb": "Reply",
+    "description": "The reply composer picks up pigment as a draft becomes ready, while mention selection and nested replies stay usable.",
+    "reference": "glass-badge",
+    "response": "The reply composer picks up pigment as a draft becomes ready, while mention selection and nested replies stay usable."
+  },
+  "ai-agent-activity": {
+    "export": "GlassAIAgentActivity",
+    "verb": "Trace",
+    "description": "Each activity node holds a tinted status seal that follows the original timeline and disclosure state.",
+    "reference": "glass-badge",
+    "response": "Each activity node holds a tinted status seal that follows the original timeline and disclosure state."
+  },
+  "ai-response": {
+    "export": "GlassAIResponse",
+    "verb": "Respond",
+    "description": "The response header follows the generation state while code, citations and feedback controls keep their own interactions.",
+    "reference": "glass-badge",
+    "response": "The response header follows the generation state while code, citations and feedback controls keep their own interactions."
+  },
+  "thinking-orb": {
+    "export": "GlassThinkingOrb",
+    "verb": "Focus",
+    "description": "The particle field sits inside a slim optical rim that responds to changes in the orb state.",
+    "reference": "glass-badge",
+    "response": "The particle field sits inside a slim optical rim that responds to changes in the orb state."
+  },
+  "text-stream": {
+    "export": "GlassTextStream",
+    "verb": "Flow",
+    "description": "The scrolling words pass under two stationary frosted edges at the mouth of the text viewport.",
+    "reference": "glass-badge",
+    "response": "The scrolling words pass under two stationary frosted edges at the mouth of the text viewport."
+  }
+}

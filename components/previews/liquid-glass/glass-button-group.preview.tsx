@@ -11,10 +11,7 @@ import {
   Tag,
   Trash2,
 } from "lucide-react";
-import {
-  GlassButtonGroup,
-  GlassButtonGroupItem,
-} from "@/components/liquid-glass";
+import { GlassButtonGroup, GlassButtonGroupItem } from "@/components/liquid-glass/glass-button-group";
 import {
   GlassMenu,
   GlassMenuContent,

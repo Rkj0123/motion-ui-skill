@@ -13,6 +13,7 @@ import { cn } from "@/lib/cn";
 
 export type SwitchFieldInputProps = Readonly<
   {
+    renderThumb?: (state: boolean) => React.ReactNode;
     label?: string;
     hint?: string;
     error?: boolean;
@@ -36,6 +37,7 @@ export const SwitchFieldInput = forwardRef<
   SwitchFieldInputProps
 >(function SwitchFieldInput(
   {
+    renderThumb,
     className,
     containerClassName,
     id,
@@ -163,7 +165,7 @@ export const SwitchFieldInput = forwardRef<
               "pointer-events-none absolute top-0.5 left-0.5 size-4 rounded-full bg-white transition-transform duration-200",
               isOn && "translate-x-5",
             )}
-          />
+          >{renderThumb?.(isOn)}</span>
         </button>
       </div>
 

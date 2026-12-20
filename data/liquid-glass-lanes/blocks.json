@@ -1,0 +1,508 @@
+{
+  "otp-input": {
+    "slug": "glass-otp-input",
+    "export": "GlassOTPInput",
+    "verb": "Track",
+    "description": "A single refractive cap tracks the active passcode slot and takes on the validation pigment.",
+    "reference": "glass-tabs",
+    "response": "Editing, pasting or navigating to a slot moves one lens beneath the digits; validation changes the lens tint without replacing the input.",
+    "additional_exports": [
+      "type GlassOTPStatus"
+    ]
+  },
+  "infinite-masonry": {
+    "slug": "glass-infinite-masonry",
+    "export": "GlassInfiniteMasonry",
+    "verb": "Reveal",
+    "description": "The tile’s glass face rides its short entrance as more masonry results come into view.",
+    "reference": "glass-card",
+    "response": "The tile’s glass face rides its short entrance as more masonry results come into view."
+  },
+  "notification-stack": {
+    "slug": "glass-notification-stack",
+    "export": "GlassNotificationStack",
+    "verb": "Fan",
+    "description": "The leading notification and the stacked sheets keep lit bevels as the group fans open.",
+    "reference": "glass-card",
+    "response": "The leading notification and the stacked sheets keep lit bevels as the group fans open."
+  },
+  "project-folder": {
+    "slug": "glass-project-folder",
+    "export": "GlassProjectFolder",
+    "verb": "Open",
+    "description": "A frosted file pane opens with the folder and the individual file keys remain separate surfaces.",
+    "reference": "glass-dialog",
+    "response": "A frosted file pane opens with the folder and the individual file keys remain separate surfaces."
+  },
+  "availability-scheduler": {
+    "slug": "glass-availability-scheduler",
+    "export": "GlassAvailabilityScheduler",
+    "verb": "Schedule",
+    "description": "Each day keeps its own glass time fields and copy controls inside the weekly schedule.",
+    "reference": "glass-range-slider",
+    "response": "Each day keeps its own glass time fields and copy controls inside the weekly schedule."
+  },
+  "card-folder": {
+    "slug": "glass-card-folder",
+    "export": "GlassCardFolder",
+    "verb": "Unfold",
+    "description": "The card’s bevel rises with the original folder spring while the action keys remain reachable.",
+    "reference": "glass-tilt-card",
+    "response": "The card’s bevel rises with the original folder spring while the action keys remain reachable."
+  },
+  "knockout-bracket": {
+    "slug": "glass-knockout-bracket",
+    "export": "GlassKnockoutBracket",
+    "verb": "Advance",
+    "description": "The highlighted bracket positions and match rows carry the etched edge through round changes.",
+    "reference": "glass-tabs",
+    "response": "The highlighted bracket positions and match rows carry the etched edge through round changes."
+  },
+  "swap": {
+    "slug": "glass-swap",
+    "export": "GlassMultiChainSwap",
+    "verb": "Swap",
+    "description": "The swap fields share a recessed glass well as the assets flip and the quote settles.",
+    "reference": "glass-select",
+    "response": "The swap fields share a recessed glass well as the assets flip and the quote settles."
+  },
+  "command-palette": {
+    "slug": "glass-command-palette",
+    "export": "GlassCommandPalette",
+    "verb": "Search",
+    "description": "The search header joins the glass dialog while results filter and the selected row remains keyboard reachable.",
+    "reference": "glass-dialog",
+    "response": "The search header joins the glass dialog while results filter and the selected row remains keyboard reachable."
+  },
+  "dynamic-island": {
+    "slug": "glass-dynamic-island",
+    "export": "GlassDynamicIsland",
+    "verb": "Stretch",
+    "description": "An inset edge follows the island’s morph as an activity expands from the compact pill.",
+    "reference": "glass-animated-badge",
+    "response": "An inset edge follows the island’s morph as an activity expands from the compact pill.",
+    "additional_exports": [
+      "GlassDynamicIslandView"
+    ]
+  },
+  "morphing-search": {
+    "slug": "glass-morphing-search",
+    "export": "GlassMorphingSearch",
+    "verb": "Stretch",
+    "description": "The search key unfolds into a glass result pane with independent focus and Escape handling.",
+    "reference": "glass-search",
+    "response": "The search key unfolds into a glass result pane with independent focus and Escape handling."
+  },
+  "file-upload": {
+    "slug": "glass-file-upload",
+    "export": "GlassFileUpload",
+    "verb": "Transfer",
+    "description": "The file bead and progress channel follow each transfer while remove and retry remain separate.",
+    "reference": "glass-range-slider",
+    "response": "The file bead and progress channel follow each transfer while remove and retry remain separate."
+  },
+  "prediction-market": {
+    "slug": "glass-prediction-market",
+    "export": "GlassPredictionMarket",
+    "verb": "Quote",
+    "description": "The amount well holds a crisp value and the glass increment keys retain the original quote steps.",
+    "reference": "glass-tabs",
+    "response": "The amount well holds a crisp value and the glass increment keys retain the original quote steps."
+  },
+  "wallet-card": {
+    "slug": "glass-wallet-card",
+    "export": "GlassWalletCard",
+    "verb": "Reveal",
+    "description": "The balance well changes its optical response when the amount is masked or revealed.",
+    "reference": "glass-card",
+    "response": "The balance well changes its optical response when the amount is masked or revealed."
+  },
+  "bloom-menu": {
+    "slug": "glass-bloom-menu",
+    "export": "GlassBloomMenu",
+    "verb": "Bloom",
+    "description": "The small glass trigger blooms into its action panel and contracts with the same layout spring.",
+    "reference": "glass-menu",
+    "response": "The small glass trigger blooms into its action panel and contracts with the same layout spring."
+  },
+  "signup-form": {
+    "slug": "glass-signup-form",
+    "export": "GlassSignUpForm",
+    "verb": "Validate",
+    "description": "Name and email wells press into their focused edge while the submit key keeps its own confirmation.",
+    "reference": "glass-button",
+    "response": "Name and email wells press into their focused edge while the submit key keeps its own confirmation."
+  },
+  "feedback-widget": {
+    "slug": "glass-feedback-widget",
+    "export": "GlassFeedbackWidget",
+    "verb": "Send",
+    "description": "The input panel grows from its trigger and keeps the same glass body through confirmation.",
+    "reference": "glass-dialog",
+    "response": "The input panel grows from its trigger and keeps the same glass body through confirmation."
+  },
+  "not-found": {
+    "slug": "glass-not-found",
+    "export": "GlassNotFoundGlitch",
+    "verb": "Recover",
+    "description": "The navigation keys retain their glass rim across all five page recovery layouts.",
+    "reference": "glass-button",
+    "response": "The navigation keys retain their glass rim across all five page recovery layouts.",
+    "additional_exports": [
+      "GlassNotFoundMagnetic",
+      "GlassNotFoundSpotlight",
+      "GlassNotFoundStacked",
+      "GlassNotFoundTerminal"
+    ]
+  },
+  "kanban": {
+    "slug": "glass-kanban",
+    "export": "GlassKanbanBoard",
+    "verb": "Move",
+    "description": "The moving cards retain their beveled sheets through drag, drop and editing.",
+    "reference": "glass-card",
+    "response": "The moving cards retain their beveled sheets through drag, drop and editing."
+  },
+  "filter-builder": {
+    "slug": "glass-filter-builder",
+    "export": "GlassFilterBuilder",
+    "verb": "Narrow",
+    "description": "Every filter rule moves as a glass strip as it is added, edited or removed.",
+    "reference": "glass-select",
+    "response": "Every filter rule moves as a glass strip as it is added, edited or removed."
+  },
+  "action-sheet": {
+    "slug": "glass-action-sheet",
+    "export": "GlassActionSheet",
+    "verb": "Choose",
+    "description": "A glass sheet rises with separate action keys and retains the original dialog focus boundary.",
+    "reference": "glass-dialog",
+    "response": "A glass sheet rises with separate action keys and retains the original dialog focus boundary."
+  },
+  "event-calendar": {
+    "slug": "glass-event-calendar",
+    "export": "GlassEventCalendar",
+    "verb": "Schedule",
+    "description": "Each event carries its glass lens into the next month while date and navigation actions retain focus.",
+    "reference": "glass-tabs",
+    "response": "Each event carries its glass lens into the next month while date and navigation actions retain focus."
+  },
+  "gantt": {
+    "slug": "glass-gantt",
+    "export": "GlassGantt",
+    "verb": "Plan",
+    "description": "The beveled timeline bars travel within their tracks as task dates are adjusted.",
+    "reference": "glass-range-slider",
+    "response": "The beveled timeline bars travel within their tracks as task dates are adjusted."
+  },
+  "resizable-panel": {
+    "slug": "glass-resizable-panel",
+    "export": "GlassResizablePanelGroup",
+    "verb": "Resize",
+    "description": "The separator’s glass edge travels with the resize and retains its slider-sized focus target.",
+    "reference": "glass-range-slider",
+    "response": "The separator’s glass edge travels with the resize and retains its slider-sized focus target."
+  },
+  "reorder-grid": {
+    "slug": "glass-reorder-grid",
+    "export": "GlassReorderGrid",
+    "verb": "Reorder",
+    "description": "Glass tiles and icon wells travel together during pointer and keyboard reordering.",
+    "reference": "glass-card",
+    "response": "Glass tiles and icon wells travel together during pointer and keyboard reordering."
+  },
+  "frame": {
+    "slug": "glass-frame",
+    "export": "GlassFrame",
+    "verb": "Resize",
+    "description": "The glass window controls stay fixed as the framed content settles into a new width.",
+    "reference": "glass-button-group",
+    "response": "The glass window controls stay fixed as the framed content settles into a new width."
+  },
+  "toggle-pricing-cards": {
+    "slug": "glass-toggle-pricing-cards",
+    "export": "GlassTogglePricingCards",
+    "verb": "Compare",
+    "description": "A beveled rate switch and the plan sheets stay legible when monthly values roll to yearly.",
+    "reference": "glass-switch",
+    "response": "A beveled rate switch and the plan sheets stay legible when monthly values roll to yearly."
+  },
+  "step-player": {
+    "slug": "glass-step-player",
+    "export": "GlassStepPlayer",
+    "verb": "Advance",
+    "description": "The current segment lights through the glass track while the play control remains separately actionable.",
+    "reference": "glass-range-slider",
+    "response": "The current segment lights through the glass track while the play control remains separately actionable."
+  },
+  "task-list": {
+    "slug": "glass-task-list",
+    "export": "GlassTaskList",
+    "verb": "Complete",
+    "description": "A beveled task strip follows the layout as its checkbox advances progress.",
+    "reference": "glass-checkbox",
+    "response": "A beveled task strip follows the layout as its checkbox advances progress.",
+    "additional_exports": [
+      "GlassTaskItem"
+    ]
+  },
+  "faq": {
+    "slug": "glass-faq",
+    "export": "GlassFaq",
+    "verb": "Explain",
+    "description": "The glass response travels from each question key into its mounted answer.",
+    "reference": "glass-accordion",
+    "response": "The glass response travels from each question key into its mounted answer."
+  },
+  "onboarding-checklist": {
+    "slug": "glass-onboarding-checklist",
+    "export": "GlassOnboardingChecklist",
+    "verb": "Complete",
+    "description": "The progress seal warms with completion while each setup step opens its action well.",
+    "reference": "glass-checkbox",
+    "response": "The progress seal warms with completion while each setup step opens its action well."
+  },
+  "logo-marquee": {
+    "slug": "glass-logo-marquee",
+    "export": "GlassLogoMarquee",
+    "verb": "Flow",
+    "description": "A falloff along the beveled strip frames the moving logos and its action key.",
+    "reference": "glass-badge",
+    "response": "A falloff along the beveled strip frames the moving logos and its action key."
+  },
+  "plan-comparison": {
+    "slug": "glass-plan-comparison",
+    "export": "GlassPlanComparison",
+    "verb": "Compare",
+    "description": "Glass headers carry the price change while the billing switch and feature filter stay usable.",
+    "reference": "glass-tabs",
+    "response": "Glass headers carry the price change while the billing switch and feature filter stay usable."
+  },
+  "notification-center": {
+    "slug": "glass-notification-center",
+    "export": "GlassNotificationCenter",
+    "verb": "Review",
+    "description": "The glass panel and message rows carry their unread indicators through view changes.",
+    "reference": "glass-popover",
+    "response": "The glass panel and message rows carry their unread indicators through view changes."
+  },
+  "changelog-feed": {
+    "slug": "glass-changelog-feed",
+    "export": "GlassChangelogFeed",
+    "verb": "Read",
+    "description": "Release sheets take a beveled edge as filters change or a release expands.",
+    "reference": "glass-card",
+    "response": "Release sheets take a beveled edge as filters change or a release expands."
+  },
+  "sign-in": {
+    "slug": "glass-sign-in",
+    "export": "GlassSignIn",
+    "verb": "Authenticate",
+    "description": "The form wells retain their glass focus treatment as the verification step replaces the email step.",
+    "reference": "glass-dialog",
+    "response": "The form wells retain their glass focus treatment as the verification step replaces the email step."
+  },
+  "page-header": {
+    "slug": "glass-page-header",
+    "export": "GlassPageHeader",
+    "verb": "Navigate",
+    "description": "The navigation rail and header keys keep their material through tab and view changes.",
+    "reference": "glass-tabs",
+    "response": "The navigation rail and header keys keep their material through tab and view changes."
+  },
+  "empty-states": {
+    "slug": "glass-empty-states",
+    "export": "GlassEmptyStates",
+    "verb": "Recover",
+    "description": "The recovery action remains visible as the empty-state panel enters.",
+    "reference": "glass-card",
+    "response": "The recovery action remains visible as the empty-state panel enters."
+  },
+  "login-centered": {
+    "slug": "glass-login-centered",
+    "export": "GlassLoginCentered",
+    "verb": "Authenticate",
+    "description": "The form card stays glass as sign-in swaps between input and confirmation.",
+    "reference": "glass-dialog",
+    "response": "The form card stays glass as sign-in swaps between input and confirmation."
+  },
+  "site-header": {
+    "slug": "glass-site-header",
+    "export": "GlassSiteHeader",
+    "verb": "Navigate",
+    "description": "The expanded menu arrives as a glass face below its steady navigation keys.",
+    "reference": "glass-menu",
+    "response": "The expanded menu arrives as a glass face below its steady navigation keys.",
+    "additional_exports": [
+      "GlassSiteHeaderBlock"
+    ]
+  },
+  "hero-section": {
+    "slug": "glass-hero-section",
+    "export": "GlassHeroSection",
+    "verb": "Launch",
+    "description": "A bevel joins the hero’s action group and the selected layout keeps its original entrance.",
+    "reference": "glass-button",
+    "response": "A bevel joins the hero’s action group and the selected layout keeps its original entrance.",
+    "additional_exports": [
+      "GlassHeroSectionBlock"
+    ]
+  },
+  "blog-grid": {
+    "slug": "glass-blog-grid",
+    "export": "GlassBlogGrid",
+    "verb": "Read",
+    "description": "A story’s beveled preview lifts into its reading pane while the grid remains in view.",
+    "reference": "glass-card",
+    "response": "A story’s beveled preview lifts into its reading pane while the grid remains in view."
+  },
+  "stats-band": {
+    "slug": "glass-stats-band",
+    "export": "GlassStatsBand",
+    "verb": "Measure",
+    "description": "The stats header’s glass strip frames the source metrics as the numbers settle.",
+    "reference": "glass-badge",
+    "response": "The stats header’s glass strip frames the source metrics as the numbers settle."
+  },
+  "cta-section": {
+    "slug": "glass-cta-section",
+    "export": "GlassCtaSection",
+    "verb": "Confirm",
+    "description": "The call to action receives a glass key and its companion panels keep the bevel through entrance.",
+    "reference": "glass-action-button",
+    "response": "The call to action receives a glass key and its companion panels keep the bevel through entrance."
+  },
+  "newsletter-signup": {
+    "slug": "glass-newsletter-signup",
+    "export": "GlassNewsletterSignup",
+    "verb": "Subscribe",
+    "description": "The issue cards and address well carry their own optical edges as the signup state changes.",
+    "reference": "glass-search",
+    "response": "The issue cards and address well carry their own optical edges as the signup state changes."
+  },
+  "activity-feed": {
+    "slug": "glass-activity-feed",
+    "export": "GlassActivityFeed",
+    "verb": "Follow",
+    "description": "Activity tiles keep a visible edge as the feed filters and expands its groups.",
+    "reference": "glass-card",
+    "response": "Activity tiles keep a visible edge as the feed filters and expands its groups."
+  },
+  "chat": {
+    "slug": "glass-chat",
+    "export": "GlassChat",
+    "verb": "Send",
+    "description": "The conversation rail, code block and composer actions hold glass through messages and attachments.",
+    "reference": "glass-card",
+    "response": "The conversation rail, code block and composer actions hold glass through messages and attachments.",
+    "additional_exports": [
+      "GlassChatComposer",
+      "GlassChatMessage",
+      "GlassChatSidebar",
+      "GlassChatHeader"
+    ]
+  },
+  "form": {
+    "slug": "glass-form",
+    "export": "GlassForm",
+    "verb": "Edit",
+    "description": "Separate glass wells frame typing, choice controls and the password reveal action.",
+    "reference": "glass-select",
+    "response": "Separate glass wells frame typing, choice controls and the password reveal action.",
+    "additional_exports": [
+      "GlassFormItem",
+      "GlassFormLabel",
+      "GlassFormControl",
+      "GlassFormDescription",
+      "GlassFormMessage"
+    ]
+  },
+  "login": {
+    "slug": "glass-login",
+    "export": "GlassLogin",
+    "verb": "Authenticate",
+    "description": "The sign-in pane keeps a continuous glass face while login state and field focus update.",
+    "reference": "glass-dialog",
+    "response": "The sign-in pane keeps a continuous glass face while login state and field focus update."
+  },
+  "pricing": {
+    "slug": "glass-pricing",
+    "export": "GlassPricing",
+    "verb": "Price",
+    "description": "The glass pricing sheets accompany the tier’s entrance and keep their individual action keys.",
+    "reference": "glass-card",
+    "response": "The glass pricing sheets accompany the tier’s entrance and keep their individual action keys."
+  },
+  "product-tour": {
+    "slug": "glass-product-tour",
+    "export": "GlassProductTour",
+    "verb": "Guide",
+    "description": "A glass callout moves between original tour targets while previous, next and skip stay independent.",
+    "reference": "glass-dialog",
+    "response": "A glass callout moves between original tour targets while previous, next and skip stay independent.",
+    "additional_exports": [
+      "GlassProductTourDemo"
+    ]
+  },
+  "sign-up": {
+    "slug": "glass-sign-up",
+    "export": "GlassSignUp",
+    "verb": "Register",
+    "description": "The glass form face and its strength track respond as verification progresses.",
+    "reference": "glass-dialog",
+    "response": "The glass form face and its strength track respond as verification progresses."
+  },
+  "analytics-dashboard": {
+    "slug": "glass-analytics-dashboard",
+    "export": "GlassAnalyticsDashboard",
+    "verb": "Explore",
+    "description": "The toolbar and navigation rail use glass while charts retain unfiltered labels and marks.",
+    "reference": "glass-card",
+    "response": "The toolbar and navigation rail use glass while charts retain unfiltered labels and marks."
+  },
+  "golden-gate-404": {
+    "slug": "glass-golden-gate-404",
+    "export": "GlassGoldenGate404",
+    "verb": "Recover",
+    "description": "A clear-looking face holds the recovery actions as the numbered page treatment enters.",
+    "reference": "glass-card",
+    "response": "A clear-looking face holds the recovery actions as the numbered page treatment enters."
+  },
+  "footer": {
+    "slug": "glass-footer",
+    "export": "GlassFooter",
+    "verb": "Navigate",
+    "description": "The product seal and link rail catch the rim light as the footer enters the viewport.",
+    "reference": "glass-button",
+    "response": "The product seal and link rail catch the rim light as the footer enters the viewport."
+  },
+  "art-gallery": {
+    "slug": "glass-art-gallery",
+    "export": "GlassArtGallery",
+    "verb": "Browse",
+    "description": "The caption sits under a fixed glass rim while the artwork remains directly draggable.",
+    "reference": "glass-card",
+    "response": "The caption sits under a fixed glass rim while the artwork remains directly draggable."
+  },
+  "active-sessions": {
+    "slug": "glass-active-sessions",
+    "export": "GlassActiveSessions",
+    "verb": "Revoke",
+    "description": "The focused session and confirmation pane keep a visible rim as a session is selected or revoked.",
+    "reference": "glass-dialog",
+    "response": "The focused session and confirmation pane keep a visible rim as a session is selected or revoked."
+  },
+  "dashboard-shell": {
+    "slug": "glass-dashboard-shell",
+    "export": "GlassDashboardShell",
+    "verb": "Navigate",
+    "description": "The toolbar, rail and active pane keep separate optical surfaces as views and menus change.",
+    "reference": "glass-tabs",
+    "response": "The toolbar, rail and active pane keep separate optical surfaces as views and menus change.",
+    "additional_exports": [
+      "GlassDashboardButton",
+      "GlassDashboardFilterMenu",
+      "GlassDashboardConfirmDialog"
+    ]
+  }
+}

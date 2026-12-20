@@ -1,0 +1,82 @@
+{
+  "shader-background": {
+    "slug": "glass-shader-background",
+    "export": "GlassShaderBackground",
+    "verb": "Flute",
+    "description": "A bank of glass flutes bends the selected shader without drawing a second copy of its canvas.",
+    "reference": "glass-card",
+    "response": "Changing the field changes the flute spacing; each native shader frame is displaced in opposite directions at the two edges of each flute."
+  },
+  "organic-shimmer": {
+    "slug": "glass-organic-shimmer",
+    "export": "GlassOrganicShimmer",
+    "verb": "Sweep",
+    "description": "A narrow clear caustic sweeps over a card, bending the print beneath it before resting between passes.",
+    "reference": "glass-sweep",
+    "response": "The original shimmer period drives one refracting stripe across the content; the added 1.2-second dwell separates successive passes."
+  },
+  "depth-corridor": {
+    "slug": "glass-depth-corridor",
+    "export": "GlassDepthCorridor",
+    "verb": "Focus",
+    "description": "A layered perspective carousel brings the selected plate into clear focus while neighboring plates recede into frost.",
+    "reference": "glass-tilt-card",
+    "response": "Next, previous, a layer control or an arrow key moves the focal plane: the arriving plate resolves an optical bezel and its neighbors recede and frost."
+  },
+  "glyph-matrix": {
+    "slug": "glass-glyph-matrix",
+    "export": "GlassGlyphMatrix",
+    "verb": "Read",
+    "description": "A narrow glass reader snaps onto a column of native phosphor rain and enlarges live glyphs at that position.",
+    "reference": "glass-search",
+    "response": "The same pointer that excites the native rain snaps the reader to the nearest column; reset centers the reader, and pause stops the live sample."
+  },
+  "meteors": {
+    "slug": "glass-meteors",
+    "export": "GlassMeteors",
+    "verb": "Shear",
+    "description": "A passing meteor breaks at the edge of a diagonal glass slab and continues as a displaced, doubled streak inside it.",
+    "reference": "glass-sweep",
+    "response": "The head and tail cross the slab boundary on one shared timeline; only the portion inside is shifted, magnified and faintly doubled."
+  },
+  "morphing-blob": {
+    "slug": "glass-morphing-blob",
+    "export": "GlassMorphingBlob",
+    "verb": "Bead",
+    "description": "The original spring-morphed silhouette forms a colored glass bead whose curved edge catches a moving highlight.",
+    "reference": "glass-tilt-card",
+    "response": "The source spring changes the SVG contour; lighting uses its changing alpha surface, and pointer movement shifts the highlight and bead center."
+  },
+  "shooting-stars": {
+    "slug": "glass-shooting-stars",
+    "export": "GlassShootingStars",
+    "verb": "Track",
+    "description": "A telescope objective follows a summoned shooting star’s launch point and briefly swells around that part of the night sky.",
+    "reference": "glass-action-button",
+    "response": "Click or tap launches the source meteor and places the glass objective over its origin; Enter or Space on the focused sky launches at center."
+  },
+  "speed-warp": {
+    "slug": "glass-speed-warp",
+    "export": "GlassSpeedWarp",
+    "verb": "Magnify",
+    "description": "Stars bend around the center of a convex observation window, with a separated blue edge at higher warp speeds.",
+    "reference": "glass-card",
+    "response": "The source depth projection feeds a radial lens; velocity increases its center magnification and a faint spectral offset follows streaks inside the aperture."
+  },
+  "v-prism": {
+    "slug": "glass-v-prism",
+    "export": "GlassVPrism",
+    "verb": "Disperse",
+    "description": "A triangular glass prism splits an aimed ray into seven wavelengths, including internal reflection at steep exit angles.",
+    "reference": "glass-tilt-card",
+    "response": "Drag or rotate the beam by keyboard: each wavelength finds its own entry and exit using Snell’s law and reflects inside the prism when transmission fails."
+  },
+  "liquid-metal": {
+    "slug": "glass-liquid-metal",
+    "export": "GlassLiquidMetal",
+    "verb": "Shear",
+    "description": "Cursor velocity changes the chrome shader’s ridge distortion and separates the red and blue channels in its clear coat.",
+    "reference": "glass-badge",
+    "response": "A fast stroke increases ridge distortion, tilts the field and pulls the color channels apart; stopping, cancellation or leaving restores the resting metal."
+  }
+}

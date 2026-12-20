@@ -1,0 +1,638 @@
+{
+  "tabs": {
+    "slug": "glass-tabs-variant",
+    "export": "GlassTabsVariant",
+    "verb": "Slide",
+    "description": "The selected pill glides between tabs; underline tabs move a slim beveled seam rather than a large pane.",
+    "reference": "glass-tabs",
+    "response": "The selected pill glides between tabs; underline tabs move a slim beveled seam rather than a large pane.",
+    "name": "Glass Sliding Tabs"
+  },
+  "pull-to-refresh": {
+    "slug": "glass-pull-to-refresh",
+    "export": "GlassPullToRefresh",
+    "verb": "Stretch",
+    "description": "Pulling stretches the refresh character’s glass bead. Crossing the release threshold or entering refresh changes its bevel without moving the gesture surface.",
+    "reference": "glass-slide-to-confirm",
+    "response": "Pulling stretches the refresh character’s glass bead. Crossing the release threshold or entering refresh changes its bevel without moving the gesture surface."
+  },
+  "file-menu": {
+    "slug": "glass-file-menu",
+    "export": "GlassFileMenu",
+    "verb": "Open",
+    "description": "The folder’s tinted lens answers secondary-click or tap; its frosted action menu sits on a separate, stationary plane so aiming at a command never displaces it.",
+    "reference": "glass-dropdown-menu",
+    "response": "The folder’s tinted lens answers secondary-click or tap; its frosted action menu sits on a separate, stationary plane so aiming at a command never displaces it."
+  },
+  "bottom-sheet": {
+    "slug": "glass-bottom-sheet",
+    "export": "GlassBottomSheet",
+    "verb": "Lift",
+    "description": "The draggable sheet carries a broad refracting rim; its smaller grab handle catches light separately as the sheet follows a pull.",
+    "reference": "glass-dialog",
+    "response": "The draggable sheet carries a broad refracting rim; its smaller grab handle catches light separately as the sheet follows a pull."
+  },
+  "bounce-sidebar": {
+    "slug": "glass-bounce-sidebar",
+    "export": "GlassBounceSidebar",
+    "verb": "Trace",
+    "description": "The measured bead bounces to the selected row on its original spring, carrying a magnifying edge without shifting the links.",
+    "reference": "glass-tabs",
+    "response": "The measured bead bounces to the selected row on its original spring, carrying a magnifying edge without shifting the links."
+  },
+  "shared-layout-bg": {
+    "slug": "glass-shared-layout-bg",
+    "export": "GlassSharedLayoutBg",
+    "verb": "Glide",
+    "description": "Moving focus or hover between siblings transports the same layout highlight, now a shallow glass lens clipped to the active row.",
+    "reference": "glass-tabs",
+    "response": "Moving focus or hover between siblings transports the same layout highlight, now a shallow glass lens clipped to the active row."
+  },
+  "animated-sidebar": {
+    "slug": "glass-animated-sidebar",
+    "export": "GlassAnimatedSidebar",
+    "verb": "Retract",
+    "description": "The mobile dialog and retracting desktop rail have different rim depths; the active menu button carries a separate sliding capsule.",
+    "reference": "glass-menu",
+    "response": "The mobile dialog and retracting desktop rail have different rim depths; the active menu button carries a separate sliding capsule."
+  },
+  "preview-rail": {
+    "slug": "glass-preview-rail",
+    "export": "GlassPreviewRail",
+    "verb": "Scan",
+    "description": "Hovering, tapping or focusing a rail tick stretches its ridge and transfers the frosted preview to that item.",
+    "reference": "glass-popover",
+    "response": "Hovering, tapping or focusing a rail tick stretches its ridge and transfers the frosted preview to that item."
+  },
+  "tooltip": {
+    "slug": "glass-tooltip",
+    "export": "GlassTooltip",
+    "verb": "Surface",
+    "description": "The focused or hovered trigger and its portalled tooltip use independent optics, keeping delayed dismissal and measured placement intact.",
+    "reference": "glass-popover",
+    "response": "The focused or hovered trigger and its portalled tooltip use independent optics, keeping delayed dismissal and measured placement intact."
+  },
+  "dock": {
+    "slug": "glass-dock",
+    "export": "GlassDock",
+    "verb": "Dock",
+    "description": "The dock has a shallow rail while a denser refracting selection pill moves behind only the active item.",
+    "reference": "glass-tabs",
+    "response": "The dock has a shallow rail while a denser refracting selection pill moves behind only the active item."
+  },
+  "context-menu": {
+    "slug": "glass-context-menu",
+    "export": "GlassContextMenu",
+    "verb": "Aim",
+    "description": "A frosted menu opens at the pointer or keyboard target; the separate action highlight glides among the actual focusable rows.",
+    "reference": "glass-dropdown-menu",
+    "response": "A frosted menu opens at the pointer or keyboard target; the separate action highlight glides among the actual focusable rows."
+  },
+  "morphing-modal": {
+    "slug": "glass-morphing-modal",
+    "export": "GlassMorphingModal",
+    "verb": "Morph",
+    "description": "The modal’s glass perimeter follows the original layout spring as a new view changes the measured content height.",
+    "reference": "glass-dialog",
+    "response": "The modal’s glass perimeter follows the original layout spring as a new view changes the measured content height."
+  },
+  "popover": {
+    "slug": "glass-popover-variant",
+    "export": "GlassPopoverVariant",
+    "verb": "Unfold",
+    "description": "A lens anchors the trigger while the content surface appears through the original goo-shaped clip; both follow the current open state.",
+    "reference": "glass-popover",
+    "response": "A lens anchors the trigger while the content surface appears through the original goo-shaped clip; both follow the current open state.",
+    "name": "Glass Anchored Popover"
+  },
+  "center-morph-modal": {
+    "slug": "glass-center-morph-modal",
+    "export": "GlassCenterMorphModal",
+    "verb": "Bloom",
+    "description": "The trigger brightens independently as a frosted dialog unfolds from its exact center; closing restores the trigger without moving it.",
+    "reference": "glass-dialog",
+    "response": "The trigger brightens independently as a frosted dialog unfolds from its exact center; closing restores the trigger without moving it."
+  },
+  "bouncy-accordion": {
+    "slug": "glass-bouncy-accordion",
+    "export": "GlassBouncyAccordion",
+    "verb": "Expand",
+    "description": "Each row is its own glass body: opening changes its edge treatment as the original spring separates corners and reveals the answer.",
+    "reference": "glass-accordion",
+    "response": "Each row is its own glass body: opening changes its edge treatment as the original spring separates corners and reveals the answer."
+  },
+  "drawer": {
+    "slug": "glass-drawer",
+    "export": "GlassDrawer",
+    "verb": "Slide",
+    "description": "The opening and reversing side drawer carries a beveled, frosted face; the outside-press area remains a separate unmodified target.",
+    "reference": "glass-dialog",
+    "response": "The opening and reversing side drawer carries a beveled, frosted face; the outside-press area remains a separate unmodified target."
+  },
+  "scroll-animation": {
+    "slug": "glass-scroll-animation",
+    "export": "GlassScrollAnimation",
+    "verb": "Read",
+    "description": "A small lens tracks the shared scroll progress for native or smoothed scrolling, in the page or a contained scroller.",
+    "reference": "glass-tabs",
+    "response": "A small lens tracks the shared scroll progress for native or smoothed scrolling, in the page or a contained scroller."
+  },
+  "expandable-tabs": {
+    "slug": "glass-expandable-tabs",
+    "export": "GlassExpandableTabs",
+    "verb": "Expand",
+    "description": "Selecting a tab stretches the measured navigation body into a frosted panel, with a second pill at the active label.",
+    "reference": "glass-tabs",
+    "response": "Selecting a tab stretches the measured navigation body into a frosted panel, with a second pill at the active label."
+  },
+  "swipeable-list": {
+    "slug": "glass-swipeable-list",
+    "export": "GlassSwipeableList",
+    "verb": "Reveal",
+    "description": "Dragging moves the glass row itself to expose the original action rail; the row’s edge changes when a side is committed.",
+    "reference": "glass-slide-to-confirm",
+    "response": "Dragging moves the glass row itself to expose the original action rail; the row’s edge changes when a side is committed."
+  },
+  "morphing-tabs": {
+    "slug": "glass-morphing-tabs",
+    "export": "GlassMorphingTabs",
+    "verb": "Reorder",
+    "description": "Dragging or selecting a tab changes its glass face while the matching panel owns a much softer bevel below the reorder rail.",
+    "reference": "glass-tabs",
+    "response": "Dragging or selecting a tab changes its glass face while the matching panel owns a much softer bevel below the reorder rail."
+  },
+  "hover-card": {
+    "slug": "glass-hover-card",
+    "export": "GlassHoverCard",
+    "verb": "Preview",
+    "description": "Focus, hover or touch lights the anchor and unveils a separate frosted detail surface; the original hover grace delay still bridges the gap.",
+    "reference": "glass-popover",
+    "response": "Focus, hover or touch lights the anchor and unveils a separate frosted detail surface; the original hover grace delay still bridges the gap."
+  },
+  "stepper": {
+    "slug": "glass-stepper",
+    "export": "GlassStepper",
+    "verb": "Advance",
+    "description": "The current step beads up while completed connectors fill into thin glass rods; disabled steps stay inert.",
+    "reference": "glass-tabs",
+    "response": "The current step beads up while completed connectors fill into thin glass rods; disabled steps stay inert."
+  },
+  "segmented-control": {
+    "slug": "glass-segmented-control",
+    "export": "GlassSegmentedControl",
+    "verb": "Slide",
+    "description": "The selected segment is a shared-layout lens; keyboard navigation skips disabled values and retargets the original pill.",
+    "reference": "glass-tabs",
+    "response": "The selected segment is a shared-layout lens; keyboard navigation skips disabled values and retargets the original pill."
+  },
+  "breadcrumb": {
+    "slug": "glass-breadcrumb",
+    "export": "GlassBreadcrumb",
+    "verb": "Unfold",
+    "description": "The collapsed path is a pressable glass ellipsis. Expanding reveals the original ancestors and leaves a lens on the terminal page label.",
+    "reference": "glass-button",
+    "response": "The collapsed path is a pressable glass ellipsis. Expanding reveals the original ancestors and leaves a lens on the terminal page label."
+  },
+  "pagination": {
+    "slug": "glass-pagination",
+    "export": "GlassPagination",
+    "verb": "Page",
+    "description": "A tinted numbered lens glides to the current page, flanked by glass previous/next keys that retain their disabled limits.",
+    "reference": "glass-tabs",
+    "response": "A tinted numbered lens glides to the current page, flanked by glass previous/next keys that retain their disabled limits."
+  },
+  "collapsible": {
+    "slug": "glass-collapsible",
+    "export": "GlassCollapsible",
+    "verb": "Disclose",
+    "description": "Opening the disclosure thickens the trigger bevel and extends a quieter glass region around the revealed content.",
+    "reference": "glass-accordion",
+    "response": "Opening the disclosure thickens the trigger bevel and extends a quieter glass region around the revealed content."
+  },
+  "speed-dial": {
+    "slug": "glass-speed-dial",
+    "export": "GlassSpeedDial",
+    "verb": "Fan",
+    "description": "The central lens rotates its original plus while the glass action discs fan out to their radial coordinates and retract on selection.",
+    "reference": "glass-action-button",
+    "response": "The central lens rotates its original plus while the glass action discs fan out to their radial coordinates and retract on selection."
+  },
+  "magnet-dock": {
+    "slug": "glass-magnet-dock",
+    "export": "GlassMagnetDock",
+    "verb": "Magnify",
+    "description": "Each icon has its own lens; the native distance-based width spring enlarges that lens and recedes when the pointer leaves.",
+    "reference": "glass-tabs",
+    "response": "Each icon has its own lens; the native distance-based width spring enlarges that lens and recedes when the pointer leaves."
+  },
+  "page-transition": {
+    "slug": "glass-page-transition",
+    "export": "GlassPageTransition",
+    "verb": "Travel",
+    "description": "The refracting page edge enters and leaves with the keyed route, preserving fade, slide, push and scale timing.",
+    "reference": "glass-card",
+    "response": "The refracting page edge enters and leaves with the keyed route, preserving fade, slide, push and scale timing."
+  },
+  "linen-tab-button": {
+    "slug": "glass-linen-tab-button",
+    "export": "GlassLinenTabButton",
+    "verb": "Glaze",
+    "description": "A lens over the woven fold keeps the linen threads visible; pressing the actual tab raises the rim without moving its stitched edge.",
+    "reference": "glass-button",
+    "response": "A lens over the woven fold keeps the linen threads visible; pressing the actual tab raises the rim without moving its stitched edge."
+  },
+  "segmented-toggle-button": {
+    "slug": "glass-segmented-toggle-button",
+    "export": "GlassSegmentedToggleButton",
+    "verb": "Transfer",
+    "description": "The original translating thumb becomes a lens that moves its bevel to the keyboard-selected segment.",
+    "reference": "glass-tabs",
+    "response": "The original translating thumb becomes a lens that moves its bevel to the keyboard-selected segment."
+  },
+  "mac-dock": {
+    "slug": "glass-mac-dock",
+    "export": "GlassMacDock",
+    "verb": "Dock",
+    "description": "Hovering or keyboard-focusing a dock item lifts its individual glass tile. The underlying shelf is a separate, shallower pane.",
+    "reference": "glass-button",
+    "response": "Hovering or keyboard-focusing a dock item lifts its individual glass tile. The underlying shelf is a separate, shallower pane."
+  },
+  "app-dock": {
+    "slug": "glass-app-dock",
+    "export": "GlassAppDock",
+    "verb": "Select",
+    "description": "Choosing an app changes the pressed tile’s glass depth while preserving the item-specific colors, tooltip and selection callback.",
+    "reference": "glass-tabs",
+    "response": "Choosing an app changes the pressed tile’s glass depth while preserving the item-specific colors, tooltip and selection callback."
+  },
+  "editor-tool-dock": {
+    "slug": "glass-editor-tool-dock",
+    "export": "GlassEditorToolDock",
+    "verb": "Equip",
+    "description": "Selecting an editor tool thickens its key’s rim; All Tools remains a distinct action rather than a selectable tool.",
+    "reference": "glass-button-group",
+    "response": "Selecting an editor tool thickens its key’s rim; All Tools remains a distinct action rather than a selectable tool."
+  },
+  "presence-dock": {
+    "slug": "glass-presence-dock",
+    "export": "GlassPresenceDock",
+    "verb": "Expand",
+    "description": "The overlapping avatar trigger changes rim as the people list unfolds in its own frosted panel.",
+    "reference": "glass-popover",
+    "response": "The overlapping avatar trigger changes rim as the people list unfolds in its own frosted panel."
+  },
+  "spotlight-bar": {
+    "slug": "glass-spotlight-bar",
+    "export": "GlassSpotlightBar",
+    "verb": "Search",
+    "description": "The search field gains a soft refracting edge on open and a separate glass suggestion surface follows the keyboard-highlighted result.",
+    "reference": "glass-search",
+    "response": "The search field gains a soft refracting edge on open and a separate glass suggestion surface follows the keyboard-highlighted result."
+  },
+  "user-menu": {
+    "slug": "glass-user-menu",
+    "export": "GlassUserMenu",
+    "verb": "Open",
+    "description": "The profile trigger thickens when opened; account actions live on a separate frosted menu with keyboard traversal and focus return.",
+    "reference": "glass-dropdown-menu",
+    "response": "The profile trigger thickens when opened; account actions live on a separate frosted menu with keyboard traversal and focus return."
+  },
+  "kebab-actions": {
+    "slug": "glass-kebab-actions",
+    "export": "GlassKebabActions",
+    "verb": "Unfurl",
+    "description": "The ellipsis key changes rim as the action list opens inside the existing card, without shifting the action targets.",
+    "reference": "glass-dropdown-menu",
+    "response": "The ellipsis key changes rim as the action list opens inside the existing card, without shifting the action targets."
+  },
+  "share-menu": {
+    "slug": "glass-share-menu",
+    "export": "GlassShareMenu",
+    "verb": "Share",
+    "description": "The share trigger opens a frosted channel sheet; copying the link changes the copy row’s optical state without inventing a new action.",
+    "reference": "glass-dropdown-menu",
+    "response": "The share trigger opens a frosted channel sheet; copying the link changes the copy row’s optical state without inventing a new action."
+  },
+  "filter-sort": {
+    "slug": "glass-filter-sort",
+    "export": "GlassFilterSort",
+    "verb": "Choose",
+    "description": "Opening the filter creates a distinct trigger and list plane; the selected radio row gains an optical mark matching its checked state.",
+    "reference": "glass-select",
+    "response": "Opening the filter creates a distinct trigger and list plane; the selected radio row gains an optical mark matching its checked state."
+  },
+  "workspace-switcher": {
+    "slug": "glass-workspace-switcher",
+    "export": "GlassWorkspaceSwitcher",
+    "verb": "Switch",
+    "description": "The workspace switch moves the active row’s material state while the workspace trigger and expanded list remain separate planes.",
+    "reference": "glass-dropdown-menu",
+    "response": "The workspace switch moves the active row’s material state while the workspace trigger and expanded list remain separate planes."
+  },
+  "dropdown-menu-morph": {
+    "slug": "glass-dropdown-menu-morph",
+    "export": "GlassDropdownMenuMorph",
+    "verb": "Morph",
+    "description": "The active navigation pill glides under the focused or tapped section; a second frosted pane resizes between section bodies.",
+    "reference": "glass-popover",
+    "response": "The active navigation pill glides under the focused or tapped section; a second frosted pane resizes between section bodies."
+  },
+  "hook-sidebar": {
+    "slug": "glass-hook-sidebar",
+    "export": "GlassHookSidebar",
+    "verb": "Trace",
+    "description": "The hooked guide extends its glass stem to the active row; dashed and solid rails keep their original measured paths.",
+    "reference": "glass-tabs",
+    "response": "The hooked guide extends its glass stem to the active row; dashed and solid rails keep their original measured paths."
+  },
+  "family-drawer": {
+    "slug": "glass-family-drawer",
+    "export": "GlassFamilyDrawer",
+    "verb": "Unfold",
+    "description": "Opening the family drawer switches the trigger’s rim; one frosted drawer body resizes around each recovery, key or confirmation view.",
+    "reference": "glass-dialog",
+    "response": "Opening the family drawer switches the trigger’s rim; one frosted drawer body resizes around each recovery, key or confirmation view."
+  },
+  "proximity-sidebar": {
+    "slug": "glass-proximity-sidebar",
+    "export": "GlassProximitySidebar",
+    "verb": "Reach",
+    "description": "The horizontal glass dashes stretch toward the pointer and keep the active section’s brighter edge when it leaves.",
+    "reference": "glass-tabs",
+    "response": "The horizontal glass dashes stretch toward the pointer and keep the active section’s brighter edge when it leaves."
+  },
+  "scroll-progress": {
+    "slug": "glass-scroll-progress",
+    "export": "GlassScrollProgress",
+    "verb": "Expand",
+    "description": "The measured progress chip opens into the section list as one glass body, with a separate lens gliding to the active section.",
+    "reference": "glass-popover",
+    "response": "The measured progress chip opens into the section list as one glass body, with a separate lens gliding to the active section."
+  },
+  "rail-toc": {
+    "slug": "glass-rail-toc",
+    "export": "GlassRailToc",
+    "verb": "Trace",
+    "description": "The table of contents’ small refracting cursor moves along the measured path and turns at the next section rather than glazing the list.",
+    "reference": "glass-tabs",
+    "response": "The table of contents’ small refracting cursor moves along the measured path and turns at the next section rather than glazing the list."
+  },
+  "gooey-nav": {
+    "slug": "glass-gooey-nav",
+    "export": "GlassGooeyNav",
+    "verb": "Fuse",
+    "description": "The neighboring navigation segments keep the source gooey seam; their beveled faces move with the spacing spring as the active link changes.",
+    "reference": "glass-tabs",
+    "response": "The neighboring navigation segments keep the source gooey seam; their beveled faces move with the spacing spring as the active link changes."
+  },
+  "dropdown-menu": {
+    "slug": "glass-dropdown-menu-variant",
+    "export": "GlassDropdownMenuVariant",
+    "verb": "Open",
+    "description": "The native Radix trigger and portalled menu have independent glass. The focus highlight moves as a third, thin lens and keeps its destructive tone.",
+    "reference": "glass-dropdown-menu",
+    "response": "The native Radix trigger and portalled menu have independent glass. The focus highlight moves as a third, thin lens and keeps its destructive tone."
+  },
+  "accordion": {
+    "slug": "glass-accordion-variant",
+    "export": "GlassAccordionVariant",
+    "verb": "Disclose",
+    "description": "Opening a Radix row changes the trigger’s bevel and grows a frosted answer panel. Reversing mid-flight keeps the original spring height.",
+    "reference": "glass-accordion",
+    "response": "Opening a Radix row changes the trigger’s bevel and grows a frosted answer panel. Reversing mid-flight keeps the original spring height.",
+    "name": "Glass Disclosure Accordion"
+  },
+  "dialog": {
+    "slug": "glass-dialog-variant",
+    "export": "GlassDialogVariant",
+    "verb": "Open",
+    "description": "The dialog’s frosted content follows the Radix presence boundary and retargetable spring; its close key is a separate small glass control.",
+    "reference": "glass-dialog",
+    "response": "The dialog’s frosted content follows the Radix presence boundary and retargetable spring; its close key is a separate small glass control.",
+    "name": "Glass Modal Dialog"
+  },
+  "swipe-actions": {
+    "slug": "glass-swipe-actions",
+    "export": "GlassSwipeActions",
+    "verb": "Peel",
+    "description": "A glass row peels aside to uncover the original actions. The revealed action glyph retains its own lens during a full-width commit.",
+    "reference": "glass-slide-to-confirm",
+    "response": "A glass row peels aside to uncover the original actions. The revealed action glyph retains its own lens during a full-width commit."
+  },
+  "resizable-panels": {
+    "slug": "glass-resizable-panels",
+    "export": "GlassResizablePanels",
+    "verb": "Resize",
+    "description": "The separator grip hardens under drag and becomes a distinct restore tab when a neighboring panel collapses; keyboard resize uses the same geometry.",
+    "reference": "glass-slide-to-confirm",
+    "response": "The separator grip hardens under drag and becomes a distinct restore tab when a neighboring panel collapses; keyboard resize uses the same geometry."
+  },
+  "cookie-consent": {
+    "slug": "glass-cookie-consent",
+    "export": "GlassCookieConsent",
+    "verb": "Settle",
+    "description": "The consent strip, preference pane and reopen chip retain one resizing glass silhouette; the decision controls stay native and unobscured.",
+    "reference": "glass-dialog",
+    "response": "The consent strip, preference pane and reopen chip retain one resizing glass silhouette; the decision controls stay native and unobscured."
+  },
+  "scroll-area": {
+    "slug": "glass-scroll-area",
+    "export": "GlassScrollArea",
+    "verb": "Track",
+    "description": "The actual scrollbar thumb is a small beveled lens; it travels and scales with the measured scroll position without taking over the viewport.",
+    "reference": "glass-slide-to-confirm",
+    "response": "The actual scrollbar thumb is a small beveled lens; it travels and scales with the measured scroll position without taking over the viewport."
+  },
+  "branching-submenu": {
+    "slug": "glass-branching-submenu",
+    "export": "GlassBranchingSubmenu",
+    "verb": "Branch",
+    "description": "The selected branch gets a tinted lens while the adjacent frosted pane follows the selected section through keyboard and pointer changes.",
+    "reference": "glass-dropdown-menu",
+    "response": "The selected branch gets a tinted lens while the adjacent frosted pane follows the selected section through keyboard and pointer changes."
+  },
+  "car-smoke-page-transition": {
+    "slug": "glass-car-smoke-page-transition",
+    "export": "GlassCarSmokePageTransition",
+    "verb": "Drift",
+    "description": "Launching the drift ignites the trigger rim; the travelling car carries a separate optical lens while the original smoke and timing remain intact.",
+    "reference": "glass-sweep",
+    "response": "Launching the drift ignites the trigger rim; the travelling car carries a separate optical lens while the original smoke and timing remain intact."
+  },
+  "command-menu": {
+    "slug": "glass-command-menu",
+    "export": "GlassCommandMenu",
+    "verb": "Filter",
+    "description": "Filtering the command palette changes its frosted search surface and places a separate lens under the currently highlighted result.",
+    "reference": "glass-search",
+    "response": "Filtering the command palette changes its frosted search surface and places a separate lens under the currently highlighted result."
+  },
+  "cursor-follower": {
+    "slug": "glass-cursor-follower",
+    "export": "GlassCursorFollower",
+    "verb": "Follow",
+    "description": "A small refracting lens tracks the pointer spring and disappears with the original cursor follower, never intercepting page events.",
+    "reference": "glass-card",
+    "response": "A small refracting lens tracks the pointer spring and disappears with the original cursor follower, never intercepting page events."
+  },
+  "focus-mode": {
+    "slug": "glass-focus-mode",
+    "export": "GlassFocusMode",
+    "verb": "Focus",
+    "description": "Entering focus changes only the chosen card’s glass depth while its neighbors dim; Escape restores the original grid.",
+    "reference": "glass-card",
+    "response": "Entering focus changes only the chosen card’s glass depth while its neighbors dim; Escape restores the original grid."
+  },
+  "hamburger-menu": {
+    "slug": "glass-hamburger-menu",
+    "export": "GlassHamburgerMenu",
+    "verb": "Cross",
+    "description": "Three tiny tinted rods follow the native line-to-cross transforms. The button retains its expanded state, accessible label and disabled behavior.",
+    "reference": "glass-action-button",
+    "response": "Three tiny tinted rods follow the native line-to-cross transforms. The button retains its expanded state, accessible label and disabled behavior."
+  },
+  "morphing-dialog": {
+    "slug": "glass-morphing-dialog",
+    "export": "GlassMorphingDialog",
+    "verb": "Morph",
+    "description": "The anchored trigger switches material depth as its shared-layout dialog emerges; the dialog carries a separate frosted bezel through dismissal.",
+    "reference": "glass-dialog",
+    "response": "The anchored trigger switches material depth as its shared-layout dialog emerges; the dialog carries a separate frosted bezel through dismissal."
+  },
+  "morphing-mega-menu": {
+    "slug": "glass-morphing-mega-menu",
+    "export": "GlassMorphingMegaMenu",
+    "verb": "Morph",
+    "description": "The active trigger catches a stronger rim while the menu’s measured viewport and its travelling arrow resize independently.",
+    "reference": "glass-menu",
+    "response": "The active trigger catches a stronger rim while the menu’s measured viewport and its travelling arrow resize independently."
+  },
+  "origin-dropdown": {
+    "slug": "glass-origin-dropdown",
+    "export": "GlassOriginDropdown",
+    "verb": "Open",
+    "description": "The disclosure key changes depth when the independently positioned menu opens from its requested side.",
+    "reference": "glass-dropdown-menu",
+    "response": "The disclosure key changes depth when the independently positioned menu opens from its requested side."
+  },
+  "peek-card": {
+    "slug": "glass-peek-card",
+    "export": "GlassPeekCard",
+    "verb": "Peek",
+    "description": "Hovering or tapping raises a trigger lens and the independently positioned card; loading and resolved content change the card’s optical state.",
+    "reference": "glass-popover",
+    "response": "Hovering or tapping raises a trigger lens and the independently positioned card; loading and resolved content change the card’s optical state."
+  },
+  "scroll-progress-nav": {
+    "slug": "glass-scroll-progress-nav",
+    "export": "GlassScrollProgressNav",
+    "verb": "Track",
+    "description": "Scrolling lengthens a refractive progress seam while the active section is marked by an independent moving pill.",
+    "reference": "glass-tabs",
+    "response": "Scrolling lengthens a refractive progress seam while the active section is marked by an independent moving pill."
+  },
+  "sheet": {
+    "slug": "glass-sheet",
+    "export": "GlassSheet",
+    "verb": "Slide",
+    "description": "The sheet’s activation button, sliding surface and drag grip are separate optical planes; sheet gestures stay on the original handle.",
+    "reference": "glass-dialog",
+    "response": "The sheet’s activation button, sliding surface and drag grip are separate optical planes; sheet gestures stay on the original handle."
+  },
+  "sidebar": {
+    "slug": "glass-sidebar",
+    "export": "GlassSidebar",
+    "verb": "Retract",
+    "description": "The retractable desktop rail and mobile drawer carry distinct materials, with an independent lens on the active navigation item.",
+    "reference": "glass-menu",
+    "response": "The retractable desktop rail and mobile drawer carry distinct materials, with an independent lens on the active navigation item."
+  },
+  "slide-pagination": {
+    "slug": "glass-slide-pagination",
+    "export": "GlassSlidePagination",
+    "verb": "Page",
+    "description": "The active page’s tinted lens follows the numbered layout spring; the previous and next keys retain their boundary states.",
+    "reference": "glass-tabs",
+    "response": "The active page’s tinted lens follows the numbered layout spring; the previous and next keys retain their boundary states."
+  },
+  "spotlight-search": {
+    "slug": "glass-spotlight-search",
+    "export": "GlassSpotlightSearch",
+    "verb": "Find",
+    "description": "Entering a query changes the search panel’s frost and keyboard navigation moves a separate lens beneath the current result.",
+    "reference": "glass-search",
+    "response": "Entering a query changes the search panel’s frost and keyboard navigation moves a separate lens beneath the current result."
+  },
+  "stack-unfold-panel": {
+    "slug": "glass-stack-unfold-panel",
+    "export": "GlassStackUnfoldPanel",
+    "verb": "Unfold",
+    "description": "Each card owns its own glass body; toggling it deepens the edge while the original measured section unfolds.",
+    "reference": "glass-accordion",
+    "response": "Each card owns its own glass body; toggling it deepens the edge while the original measured section unfolds."
+  },
+  "sticky-pages": {
+    "slug": "glass-sticky-pages",
+    "export": "GlassStickyPages",
+    "verb": "Stack",
+    "description": "The pinned pages each carry a slightly beveled edge as the next page scrolls across. The source’s stacking order and native scrolling are unchanged.",
+    "reference": "glass-card",
+    "response": "The pinned pages each carry a slightly beveled edge as the next page scrolls across. The source’s stacking order and native scrolling are unchanged."
+  },
+  "resizable": {
+    "slug": "glass-resizable",
+    "export": "GlassResizable",
+    "verb": "Resize",
+    "description": "The Radix-style resize handle receives a thin refracting seam, with a second small grip only when requested; keyboard sizing remains on the primitive.",
+    "reference": "glass-slide-to-confirm",
+    "response": "The Radix-style resize handle receives a thin refracting seam, with a second small grip only when requested; keyboard sizing remains on the primitive."
+  },
+  "navigation-menu": {
+    "slug": "glass-navigation-menu",
+    "export": "GlassNavigationMenu",
+    "verb": "Open",
+    "description": "The Radix triggers carry individual lenses and each content body has its own frosted rim, while the viewport and focus handling remain Radix-owned.",
+    "reference": "glass-popover",
+    "response": "The Radix triggers carry individual lenses and each content body has its own frosted rim, while the viewport and focus handling remain Radix-owned."
+  },
+  "command": {
+    "slug": "glass-command",
+    "export": "GlassCommand",
+    "verb": "Filter",
+    "description": "The query field and filtered command list use different material depths; typing, selection and cmdk’s own focus model still belong to the command primitive.",
+    "reference": "glass-search",
+    "response": "The query field and filtered command list use different material depths; typing, selection and cmdk’s own focus model still belong to the command primitive."
+  },
+  "menubar": {
+    "slug": "glass-menubar",
+    "export": "GlassMenubar",
+    "verb": "Branch",
+    "description": "Opening each menubar or submenu reveals a distinct frosted panel beneath its glass trigger, retaining Radix keyboard traversal and focus handoff.",
+    "reference": "glass-menu",
+    "response": "Opening each menubar or submenu reveals a distinct frosted panel beneath its glass trigger, retaining Radix keyboard traversal and focus handoff."
+  },
+  "separator": {
+    "slug": "glass-separator",
+    "export": "GlassSeparator",
+    "verb": "Divide",
+    "description": "A thin beveled seam follows the chosen separator orientation and the available length without becoming a focusable control.",
+    "reference": "glass-card",
+    "response": "A thin beveled seam follows the chosen separator orientation and the available length without becoming a focusable control."
+  },
+  "smooth-scroll": {
+    "slug": "glass-smooth-scroll",
+    "export": "GlassSmoothScroll",
+    "verb": "Read",
+    "description": "A small lens reports page progress without intercepting native wheel or touch input; reduced motion leaves the source’s native scrolling path in place.",
+    "reference": "glass-tabs",
+    "response": "A small lens reports page progress without intercepting native wheel or touch input; reduced motion leaves the source’s native scrolling path in place."
+  },
+  "sidebar-stackbits": {
+    "slug": "glass-sidebar-stackbits",
+    "export": "GlassSidebarStackbits",
+    "verb": "Reveal",
+    "description": "Hovering or pinning a section changes the rail key and reveals its own glass pane; clearing the key retracts the same pane.",
+    "reference": "glass-menu",
+    "response": "Hovering or pinning a section changes the rail key and reveals its own glass pane; clearing the key retracts the same pane."
+  }
+}

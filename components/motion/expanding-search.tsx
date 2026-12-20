@@ -28,6 +28,7 @@ export interface ExpandingSearchItem {
  */
 export interface ExpandingSearchProps {
   /** Names the button, the field, and the results, such as "Search projects and docs". */
+  renderSearchShell?: (state: boolean) => React.ReactNode;
   label: string;
   items: ExpandingSearchItem[];
   /** Shown before anything is typed, such as recent searches. */
@@ -183,7 +184,7 @@ function Listbox({ id, label, groups, query, activeIndex, optionId, reduced, key
   </div>;
 }
 
-export function ExpandingSearch({ label, items, suggestions = [], suggestionsLabel = "Recent", placeholder, onSelect, onExpandedChange, expandedWidth = 360, maxResults = 6, anchor = "end", emptyHint = "Try a shorter word or check the spelling.", className }: ExpandingSearchProps) {
+export function ExpandingSearch({ renderSearchShell, label, items, suggestions = [], suggestionsLabel = "Recent", placeholder, onSelect, onExpandedChange, expandedWidth = 360, maxResults = 6, anchor = "end", emptyHint = "Try a shorter word or check the spelling.", className }: ExpandingSearchProps) {
   const id = useId();
   const reduced = useReducedMotion() ?? false;
   const rootRef = useRef<HTMLDivElement>(null);
@@ -284,7 +285,7 @@ export function ExpandingSearch({ label, items, suggestions = [], suggestionsLab
   const clearHidden = reduced ? { opacity: 0 } : { opacity: 0, scale: .6, filter: `blur(${motionTokens.blur.subtle}px)` };
 
   return <div ref={rootRef} className={[styles.root, className].filter(Boolean).join(" ")} data-anchor={anchor}>
-    <motion.div ref={shellRef} className={styles.shell} data-expanded={expanded || undefined} style={{ width }}>
+    <motion.div ref={shellRef} className={[styles.shell, renderSearchShell && "relative isolate"].filter(Boolean).join(" ")} data-expanded={expanded || undefined} style={{ width }}>{renderSearchShell?.(expanded)}
       <button ref={buttonRef} type="button" className={styles.trigger} aria-label={label} hidden={expanded} onClick={expand} />
       <Search className={styles.icon} width={18} height={18} strokeWidth={1.75} aria-hidden="true" />
       {/* The placeholder waits for the shape to start moving, then fades in; on close it leaves first. */}
