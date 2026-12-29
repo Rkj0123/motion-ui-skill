@@ -140,6 +140,11 @@ try {
   const lens = first.querySelector("[data-status-lens]");
   assert.ok(lens, "one traveling lens marks the selected cell");
   assert.equal(lens.getAttribute("aria-hidden"), "true");
+  assert.match(first.parentElement.className, /\bbg-card\b.*\btext-foreground\b/);
+  assert.match(first.className, /\bborder-border\b.*\bbg-muted\b/);
+  assert.match(lens.querySelector("[data-glass-host]").className, /\bbg-foreground\b/);
+  assert.equal(lens.querySelector("[data-glass-host]").style.backgroundColor, "");
+  assert.match(first.querySelector("button").className, /\btext-muted-foreground\b.*\boutline-ring\b.*\baria-pressed:text-background\b/);
   function position() {
     const translate = axis => Number(new RegExp("translate" + axis + "\\(([-.\\d]+)").exec(lens.style.transform)?.[1] ?? 0);
     return [translate("X"), translate("Y")];

@@ -1,12 +1,12 @@
 "use client";
 
 import { motion, useMotionTemplate, useSpring, useTransform } from "motion/react";
-import { useEffect, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { SPRING_MOUSE } from "../../lib/ease";
 import { useHoverCapable } from "../../lib/hooks/use-hover-capable";
 import { useMotionPreference } from "../../lib/hooks/use-motion-preference";
 import { cn } from "../../lib/utils";
-import { GlassLayer, type GlassOptics } from "./glass-layer";
+import { followGlass, GlassLayer, type GlassOptics } from "./glass-layer";
 
 export interface GlassTiltCardProps {
   children: ReactNode;
@@ -29,6 +29,7 @@ const edgeMask: CSSProperties = {
 };
 
 export function GlassTiltCard({ children, max = 12, glare = true, className }: GlassTiltCardProps) {
+  const host = useRef<HTMLDivElement>(null);
   const canHover = useHoverCapable();
   const reduced = useMotionPreference();
   const enabled = canHover && !reduced;
@@ -42,7 +43,11 @@ export function GlassTiltCard({ children, max = 12, glare = true, className }: G
   const reflection = useMotionTemplate`linear-gradient(112deg, transparent 0%, rgb(221 245 255 / 11%) 46%, rgb(255 255 255 / 19%) 49%, transparent 58%) ${sweep}% 50% / 320% 100%`;
 
   useEffect(() => {
-    if (!enabled) { x.jump(0); y.jump(0); }
+    if (!enabled) {
+      const moved = x.get() !== 0 || y.get() !== 0;
+      x.jump(0); y.jump(0);
+      if (moved && host.current) followGlass(host.current);
+    }
   }, [enabled, x, y]);
 
   function move(event: PointerEvent<HTMLDivElement>) {
@@ -51,15 +56,20 @@ export function GlassTiltCard({ children, max = 12, glare = true, className }: G
     if (!box.width || !box.height) return;
     x.set(Math.max(-1, Math.min(1, 2 * (event.clientX - box.left) / box.width - 1)));
     y.set(Math.max(-1, Math.min(1, 2 * (event.clientY - box.top) / box.height - 1)));
+    if (host.current) followGlass(host.current);
   }
 
-  function settle() { x.set(0); y.set(0); }
+  function settle() {
+    if (!enabled) return;
+    x.set(0); y.set(0);
+    if (host.current) followGlass(host.current);
+  }
 
   return (
     <div className="inline-grid min-w-0 max-w-full [perspective:850px]"
       onPointerMove={move} onPointerLeave={settle} onPointerCancel={settle}>
       <motion.div className="grid min-w-0" style={enabled ? { rotateX, rotateY } : undefined}>
-        <div data-glass-host="" className={cn("relative isolate rounded-[24px] border border-white/35 bg-[#101c33]/70 text-white shadow-[0_14px_24px_-12px_#050c24aa] backdrop-blur-[2px]", className)}>
+        <div ref={host} data-glass-host="" className={cn("relative isolate rounded-[24px] border border-white/35 bg-[#101c33]/70 text-white shadow-[0_14px_24px_-12px_#050c24aa] backdrop-blur-[2px]", className)}>
           <GlassLayer material="clear" blur={1.5} tint={0.66} swell={false} optics={optics} />
           <motion.span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] p-[1.5px]"
             style={{ ...edgeMask, background: glare && enabled ? rim : "linear-gradient(145deg,#ecfaffb3,transparent 44%,#d7e6ff66)" }} />

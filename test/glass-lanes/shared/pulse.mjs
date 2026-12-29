@@ -5,23 +5,27 @@ import { createServer } from "vite";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const window = new JSDOM('<div id="root"></div>').window;
-for (const name of ["window", "document", "HTMLElement", "HTMLCanvasElement", "Element", "Node", "Event", "MutationObserver"]) {
+for (const name of ["window", "document", "HTMLElement", "HTMLCanvasElement", "Element", "Node", "Event", "MouseEvent", "MutationObserver"]) {
   globalThis[name] = window[name];
 }
+window.matchMedia = query => ({ matches: query.includes("hover: hover"), addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 window.HTMLCanvasElement.prototype.getContext = () => ({ clearRect() {} });
 globalThis.IntersectionObserver = globalThis.ResizeObserver = class {
   observe() {}
   disconnect() {}
 };
+globalThis.addEventListener = window.addEventListener.bind(window);
 globalThis.removeEventListener = window.removeEventListener.bind(window);
 
 const views = new Set();
 const lights = [];
+const drives = [];
 const engine = {
   add: view => views.add(view),
   remove: view => views.delete(view),
   light: view => lights.push(view),
+  drive: fn => drives.push(fn),
   wake() {},
 };
 const server = await createServer({
@@ -72,7 +76,35 @@ try {
   await render("saved", true);
   assert.ok(lights.at(-1) === active);
   assert.equal(lights.filter(view => view === passive).length, 2, "disabled glass has no cue");
-  console.log("PASS: passive optical cue, active swell, rapid updates, disabled and reduced motion");
+  const { GlassTiltCard } = await server.ssrLoadModule("/components/liquid-glass/glass-tilt-card.tsx");
+  await act(() => app.render(h(GlassTiltCard, null, "Pass")));
+  const card = mount.firstElementChild;
+  const tiltHost = card.querySelector("[data-glass-host]");
+  card.getBoundingClientRect = () => ({ left: 0, top: 0, width: 200, height: 100 });
+  let rectX = 0;
+  tiltHost.getBoundingClientRect = () => ({ left: rectX, top: 0, width: 200, height: 100 });
+  let measures = 0;
+  tiltHost.addEventListener("glass-measure", () => measures++);
+  const send = name => {
+    const event = new window.MouseEvent(name, { bubbles: true, clientX: 190, clientY: 80 });
+    Object.defineProperty(event, "pointerType", { value: "mouse" });
+    card.dispatchEvent(event);
+  };
+  send("pointermove");
+  assert.equal(drives.length, 1, "pointermove starts followGlass");
+  rectX = 4;
+  assert.equal(drives[0](1 / 60), true);
+  assert.equal(measures, 1, "tilt motion dispatches glass-measure");
+  while (drives[0](0.05)) {}
+  send("pointercancel");
+  assert.equal(drives.length, 2, "pointercancel restarts followGlass while springing back");
+  rectX = 0;
+  assert.equal(drives[1](1 / 60), true);
+  assert.equal(measures, 2, "settle motion dispatches glass-measure");
+  while (drives[1](0.05)) {}
+  send("pointerout");
+  assert.equal(drives.length, 3, "pointerleave restarts followGlass while springing back");
+  console.log("PASS: passive optical cue, active swell, rapid updates, disabled, reduced motion and tilt followGlass");
 } finally {
   await act(() => app.unmount());
   delete globalThis.__testGlassEngine;
