@@ -1,0 +1,41 @@
+[data-feedback-optic="pane"], [data-feedback-optic="lens"] {
+  box-shadow: inset 0 1px 1px #fff7, inset 0 -1px 2px #3146582b, 0 3px 9px -5px #0f243a60;
+  backdrop-filter: blur(5px) saturate(1.12);
+}
+[data-feedback-optic="key"] {
+  box-shadow: inset 0 1px 1px #fff8, inset 0 -1px 2px #27405251, 0 1px 2px #142c4325;
+  background-image: linear-gradient(156deg, #fff3, transparent 47%, #749fbc16);
+}
+[data-feedback-optic="key"]:active,
+[data-feedback-optic="key"][aria-pressed="true"],
+[data-feedback-optic="key"][aria-checked="true"] {
+  box-shadow: inset 0 1px 3px #132c403b, inset 0 -1px 2px #d8f8ffaa;
+}
+[data-feedback-optic="bead"], [data-feedback-optic="ribbon"] {
+  background-image: linear-gradient(155deg, #ffffffb3 0%, #ffffff16 36%, transparent 59%, #b5efff7a 95%);
+  box-shadow: inset 0 1px 1px #fffa, inset 0 -1px 1px #0a28364d;
+}
+[data-feedback-optic="bead"] { border-radius: 50%; }
+[data-feedback-optic="ink"] { filter: drop-shadow(0 1px .55px #d2edfaaf) drop-shadow(0 -1px .45px #44647b64); }
+@media (prefers-reduced-motion: reduce) {
+  [data-feedback-optic], [data-feedback-optic] * {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+  }
+}
+@layer components {
+  :where([data-feedback-optic="pane"], [data-feedback-optic="lens"]) {
+    border-radius: .875rem;
+    background-color: color-mix(in srgb, var(--surface, #dce8ee) 72%, transparent);
+  }
+  :where([data-feedback-optic="lens"]) { border-radius: 999px; }
+}
+[data-sonner-toast].glass-feedback-sonner {
+  backdrop-filter: blur(10px) saturate(1.12);
+  background: color-mix(in srgb, var(--normal-bg, white) 85%, transparent);
+  box-shadow: inset 0 1px 1px #fffa, inset 0 -1px 2px #3146582b, 0 4px 12px -5px #0f243a60;
+}
+[data-sonner-toast] .glass-feedback-sonner-action {
+  box-shadow: inset 0 1px 1px #fff7, inset 0 -1px 2px #142c4360;
+}

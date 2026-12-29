@@ -7,6 +7,7 @@ import { Minus, Plus } from "lucide-react";
 
 export type QuantityStepperButtonProps = Readonly<
   {
+    renderValue?: (state: number, content: React.ReactNode) => React.ReactNode;
     value?: number;
     min?: number;
     max?: number;
@@ -21,6 +22,7 @@ export const QuantityStepperButton = forwardRef<
 >(
   (
     {
+      renderValue = (_state, content) => content,
       className,
       value: defaultValue = 1,
       min = 0,
@@ -83,9 +85,7 @@ export const QuantityStepperButton = forwardRef<
         <span
           className="flex min-w-10 items-center justify-center px-2 text-neutral-900 tabular-nums [text-shadow:0_1px_0_rgba(255,255,255,0.8)]"
           aria-live="polite"
-        >
-          {value}
-        </span>
+        >{renderValue(value, value)}</span>
 
         <button
           type="button"

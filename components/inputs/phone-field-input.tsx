@@ -13,6 +13,7 @@ import { cn } from "@/lib/cn";
 
 export type PhoneFieldInputProps = Readonly<
   {
+    renderPrefix?: (state: string, content: React.ReactNode) => React.ReactNode;
     label?: string;
     hint?: string;
     error?: boolean;
@@ -43,6 +44,7 @@ export const PhoneFieldInput = forwardRef<
   PhoneFieldInputProps
 >(function PhoneFieldInput(
   {
+    renderPrefix = (_state, content) => content,
     className,
     containerClassName,
     id,
@@ -116,9 +118,7 @@ export const PhoneFieldInput = forwardRef<
             "flex shrink-0 items-center border-r border-neutral-200 bg-neutral-50 px-3 font-mono text-sm text-neutral-600",
             disabled && "text-neutral-400",
           )}
-        >
-          {dialCode}
-        </span>
+        >{renderPrefix(dialCode, dialCode)}</span>
 
         <input
           ref={ref}

@@ -1,0 +1,667 @@
+{
+  "copy-button": {
+    "slug": "glass-copy-button",
+    "export": "GlassCopyButton",
+    "verb": "Copy",
+    "description": "Copies text and confirms the completed write with a check inside a teal glass key.",
+    "reference": "glass-action-button",
+    "response": "Only a successful clipboard write changes the check and glass pigment; the timeout returns to ink."
+  },
+  "like-button": {
+    "slug": "glass-like-button",
+    "export": "GlassLikeButton",
+    "verb": "Like",
+    "description": "A heart scatters rose beads across a glass pill as its count changes.",
+    "reference": "glass-button",
+    "response": "Toggling on pulses the rose glass and bursts beads around the heart; toggling off restores the unfilled heart."
+  },
+  "follow-button": {
+    "slug": "glass-follow-button",
+    "export": "GlassFollowButton",
+    "verb": "Follow",
+    "description": "A dark follow key turns into a pale glass confirmation without moving its neighbors.",
+    "reference": "glass-button",
+    "response": "Follow changes the dark pigment to a pale raised cap while the user-plus mark swaps for a check."
+  },
+  "bookmark-save-button": {
+    "slug": "glass-bookmark-save-button",
+    "export": "GlassBookmarkSaveButton",
+    "verb": "Mark",
+    "description": "An amber-tinted lens marks the saved article and clears on a second press.",
+    "reference": "glass-button",
+    "response": "Saving warms the refractive bevel to amber and fills the bookmark; unsaving clears both without changing width."
+  },
+  "3d-button": {
+    "slug": "glass-3d-button",
+    "export": "GlassThreeDButton",
+    "verb": "Depress",
+    "description": "A rectangular key keeps its three native sizes, icon size and three material variants.",
+    "reference": "glass-button",
+    "response": "Pressing shortens the lower bevel and brings its shadow up against the key; release restores its height."
+  },
+  "3d-icon-button": {
+    "slug": "glass-3d-icon-button",
+    "export": "GlassThreeDIconButton",
+    "verb": "Cap",
+    "description": "A square glass key keeps its icon centered and its accessible label separate.",
+    "reference": "glass-button",
+    "response": "Pressing concentrates the light into a tighter square rim without shifting the icon."
+  },
+  "soft-ui-button": {
+    "slug": "glass-soft-ui-button",
+    "export": "GlassSoftUiButton",
+    "verb": "Indent",
+    "description": "A softly molded key changes from a raised lobe to a shallow impression.",
+    "reference": "glass-button",
+    "response": "A press replaces the broad, diffuse top reflection with a deeper inner bevel."
+  },
+  "inset-button": {
+    "slug": "glass-inset-button",
+    "export": "GlassInsetButton",
+    "verb": "Recess",
+    "description": "A recessed pane sits low inside its light or dark native surround.",
+    "reference": "glass-button",
+    "response": "Pressing darkens the inner wall rather than lifting the whole key toward the pointer."
+  },
+  "soft-pill-button": {
+    "slug": "glass-soft-pill-button",
+    "export": "GlassSoftPillButton",
+    "verb": "Settle",
+    "description": "An oval lens floats over a soft shadow and keeps its native one-pixel press.",
+    "reference": "glass-button",
+    "response": "The source owns the downward nudge; the optical shadow independently contracts against the oval."
+  },
+  "depth-outline-button": {
+    "slug": "glass-depth-outline-button",
+    "export": "GlassDepthOutlineButton",
+    "verb": "Trace",
+    "description": "A transparent outline key holds its lifted top lip and secondary-action silhouette.",
+    "reference": "glass-button",
+    "response": "A press brings the outline closer and sharpens the once-wide refractive lip."
+  },
+  "sheen-pill-button": {
+    "slug": "glass-sheen-pill-button",
+    "export": "GlassSheenPillButton",
+    "verb": "Glint",
+    "description": "A long frosted pill keeps its original shade veil, light band and wire rim.",
+    "reference": "glass-button",
+    "response": "Its native band brightens on hover; pressing narrows the true bevel beneath the highlight."
+  },
+  "prism-depth-button": {
+    "slug": "glass-prism-depth-button",
+    "export": "GlassPrismDepthButton",
+    "verb": "Prism",
+    "description": "A cyan edge lights the dark prism key from one side.",
+    "reference": "glass-button",
+    "response": "Pressure moves through the outer control into the inner lens: the bevel tightens while the cyan rim flares."
+  },
+  "cinder-latch-button": {
+    "slug": "glass-cinder-latch-button",
+    "export": "GlassCinderLatchButton",
+    "verb": "Latch",
+    "description": "A charcoal key holds an ember-lit groove across its face.",
+    "reference": "glass-button",
+    "response": "Pressing brightens the copper edge and thins the dark bevel, leaving the groove and label aligned."
+  },
+  "add-to-cart-button": {
+    "slug": "glass-add-to-cart-button",
+    "export": "GlassAddToCartButton",
+    "verb": "Bag",
+    "description": "The raised shopping key sinks while adding and returns with a check.",
+    "reference": "glass-action-button",
+    "response": "Loading pulls the glass shadow inward; the added state releases it as the success check replaces the spinner."
+  },
+  "craft-copy-button": {
+    "slug": "glass-craft-copy-button",
+    "export": "GlassCraftCopyButton",
+    "verb": "Stamp",
+    "description": "The square copy key accepts a value and swaps both icons and labels on success.",
+    "reference": "glass-action-button",
+    "response": "The source clipboard result switches on a narrow bright rim around its check; the reset clears the mark."
+  },
+  "download-button": {
+    "slug": "glass-download-button",
+    "export": "GlassDownloadButton",
+    "verb": "Transfer",
+    "description": "A download arrow becomes a spinner and then a check in its raised key.",
+    "reference": "glass-action-button",
+    "response": "The face draws inward during the download and releases a single optical pulse when the file is ready."
+  },
+  "hold-to-delete-button": {
+    "slug": "glass-hold-to-delete-button",
+    "export": "GlassHoldToDeleteButton",
+    "verb": "Wipe",
+    "description": "The original timed rose wipe still governs deletion and early release.",
+    "reference": "glass-slide-to-confirm",
+    "response": "Holding firms the rim above the wipe; cancellation softens it, and reaching the hold duration lights the terminal cap."
+  },
+  "copy-email": {
+    "slug": "glass-copy-email",
+    "export": "GlassCopyEmail",
+    "verb": "Ink",
+    "description": "The address keeps its envelope, hover hint and clipboard confirmation.",
+    "reference": "glass-action-button",
+    "response": "A successful copy warms the bevel while the source swaps its envelope for a check and updates its hint."
+  },
+  "aqua-button": {
+    "slug": "glass-aqua-button",
+    "export": "GlassAquaButton",
+    "verb": "Dome",
+    "description": "A classic Aqua key keeps its blue or silver meniscus and its two native highlight bands.",
+    "reference": "glass-button",
+    "response": "Pressure draws the upper reflection down its blue dome while the lower refraction flattens."
+  },
+  "click-powerup": {
+    "slug": "glass-click-powerup",
+    "export": "GlassClickPowerUp",
+    "verb": "Charge",
+    "description": "Four corner brackets arm around a panel and recoil on activation.",
+    "reference": "glass-button",
+    "response": "The powered phase pushes the chosen accent into the rim; the native brackets settle outside the same physical panel."
+  },
+  "command-button": {
+    "slug": "glass-command-button",
+    "export": "GlassCommandButton",
+    "verb": "Strike",
+    "description": "The mechanical shortcut and its modifier badges remain functional from the keyboard.",
+    "reference": "glass-button",
+    "response": "Held modifiers gather a highlight; firing the shortcut snaps a bright reflection across the dark key."
+  },
+  "confetti-button": {
+    "slug": "glass-confetti-button",
+    "export": "GlassConfettiButton",
+    "verb": "Celebrate",
+    "description": "The native burst fires from the activated control and keeps its configurable particle colors.",
+    "reference": "glass-button",
+    "response": "The same firing flag that launches the confetti flashes a gold rim, then releases the ink-colored key."
+  },
+  "cooldown-button": {
+    "slug": "glass-cooldown-button",
+    "export": "GlassCooldownButton",
+    "verb": "Drain",
+    "description": "The radial lockout and optional remaining-time label stay attached to their original timer.",
+    "reference": "glass-button",
+    "response": "The glass frosts on lockout and clears as the radial timer drains; ignored repeat activations do not restart the visual."
+  },
+  "doubt-button": {
+    "slug": "glass-doubt-button",
+    "export": "GlassDoubtButton",
+    "verb": "Escalate",
+    "description": "The original escalating prompts still gate the final callback.",
+    "reference": "glass-button",
+    "response": "Each confirmation advances the inner rim with the visible progress mark; the final successful step turns the glass green."
+  },
+  "glitch-button": {
+    "slug": "glass-glitch-button",
+    "export": "GlassGlitchButton",
+    "verb": "Split",
+    "description": "The text retains its RGB copies, scanline option and selectable glitch trigger.",
+    "reference": "glass-button",
+    "response": "When the source starts a glitch burst, dispersion widens along the glass edge and snaps back after the burst."
+  },
+  "highlight-button": {
+    "slug": "glass-highlight-button",
+    "export": "GlassHighlightButton",
+    "verb": "Trace",
+    "description": "A thin highlight travels the original button perimeter and the click emits its native ripple.",
+    "reference": "glass-button",
+    "response": "A new ripple raises the rim reflection; the lit perimeter remains visible above it."
+  },
+  "hold-button": {
+    "slug": "glass-hold-button",
+    "export": "GlassHoldButton",
+    "verb": "Hold",
+    "description": "A cancellable hold grows a fill under the label and preserves the shake on abort.",
+    "reference": "glass-slide-to-confirm",
+    "response": "While held, the glass narrows its bevel; completion turns it green, whereas abort relaxes it to its neutral face."
+  },
+  "minimal-button": {
+    "slug": "glass-minimal-button",
+    "export": "GlassMinimalButton",
+    "verb": "Lift",
+    "description": "The dark key stays quiet until its chevron moves.",
+    "reference": "glass-button",
+    "response": "Pressure reduces the soft shadow and tightens a hairline highlight without adding a second transform."
+  },
+  "morph-status-button": {
+    "slug": "glass-morph-status-button",
+    "export": "GlassMorphStatusButton",
+    "verb": "Resolve",
+    "description": "A single key still follows an async result through idle, loading, success or error.",
+    "reference": "glass-action-button",
+    "response": "Pending sinks the bevel; the actual resolution colors the existing glass green or red without remounting its face."
+  },
+  "movie-pass-button": {
+    "slug": "glass-movie-pass-button",
+    "export": "GlassMoviePassButton",
+    "verb": "Tear",
+    "description": "The ticket body and its detachable stub are two separate, masked glass pieces.",
+    "reference": "glass-button",
+    "response": "Tearing springs the original stub around its hinge while its own rim flares; the larger piece keeps its darker edge."
+  },
+  "reveal-button": {
+    "slug": "glass-reveal-button",
+    "export": "GlassRevealButton",
+    "verb": "Unveil",
+    "description": "The eye chip uncovers the sample only on the configured hold or toggle.",
+    "reference": "glass-button",
+    "response": "The eye’s recessed glass clears and picks up green when the secret is revealed; the value itself remains crisp DOM text."
+  },
+  "shiny-button": {
+    "slug": "glass-shiny-button",
+    "export": "GlassShinyButton",
+    "verb": "Sweep",
+    "description": "A glint still crosses the original glossy control on hover.",
+    "reference": "glass-button",
+    "response": "Depressing the face narrows its specular bevel beneath the traveling glint; the text stays fixed."
+  },
+  "sticky-button": {
+    "slug": "glass-sticky-button",
+    "export": "GlassStickyButton",
+    "verb": "Pull",
+    "description": "The native capture field attracts the control and keeps its tilt and parallax.",
+    "reference": "glass-button",
+    "response": "Its original cursor-following spring moves the material; pressing shortens its bevel without introducing a second pull."
+  },
+  "troll-button": {
+    "slug": "glass-troll-button",
+    "export": "GlassTrollButton",
+    "verb": "Yield",
+    "description": "The playful button still dodges until its stamina runs out.",
+    "reference": "glass-button",
+    "response": "While it dodges the lens stays taut; its surrender state rounds the bevel and softens the charcoal pigment."
+  },
+  "get-pro-button": {
+    "slug": "glass-get-pro-button",
+    "export": "GlassGetProButton",
+    "verb": "Halo",
+    "description": "The CTA keeps its original chromatic halo and rotating conic border.",
+    "reference": "glass-button",
+    "response": "The inner glass cap compresses and brightens under the existing halo when the CTA is pressed."
+  },
+  "learn-more-hover": {
+    "slug": "glass-learn-more-hover",
+    "export": "GlassLearnMoreHover",
+    "verb": "Point",
+    "description": "The editorial link keeps its underline and looping directional arrow.",
+    "reference": "glass-button",
+    "response": "Hovering draws a thin lens along the same link as the underline arrives; leaving removes the accent."
+  },
+  "liquid-ripple-button": {
+    "slug": "glass-liquid-ripple-button",
+    "export": "GlassLiquidRippleButton",
+    "verb": "Ripple",
+    "description": "A press makes a ripple at the actual pointer position above the original wave reservoir.",
+    "reference": "glass-button",
+    "response": "A fresh ripple raises the glass edge around the touch; the background waves stay separate from the DOM label."
+  },
+  "magnetic-button": {
+    "slug": "glass-magnetic-button",
+    "export": "GlassMagneticButton",
+    "verb": "Attract",
+    "description": "Proximity still drives the original motion values instead of moving a second hit target.",
+    "reference": "glass-button",
+    "response": "Pointer entry strengthens the bezel and its light; the native magnetic spring alone owns position and release."
+  },
+  "morphing-button": {
+    "slug": "glass-morphing-button",
+    "export": "GlassMorphingButton",
+    "verb": "Signal",
+    "description": "The controlled action label, icons and spinner still follow the supplied status.",
+    "reference": "glass-action-button",
+    "response": "The active status switches the lens from indigo to green or rose with a narrower pending bevel."
+  },
+  "neon-edge-button": {
+    "slug": "glass-neon-edge-button",
+    "export": "GlassNeonEdgeButton",
+    "verb": "Orbit",
+    "description": "One light still runs around the source control instead of behind its label.",
+    "reference": "glass-button",
+    "response": "Pressing temporarily sharpens the stationary glass rim under the orbiting neon edge."
+  },
+  "discover-button": {
+    "slug": "glass-discover-button",
+    "export": "GlassDiscoverButton",
+    "verb": "Scan",
+    "description": "The radar capsule keeps the same sweep in its link and button forms.",
+    "reference": "glass-button",
+    "response": "A press focuses the bezel around the radar scan while the original gradient border continues above the glass."
+  },
+  "expandable-control": {
+    "slug": "glass-expandable-control",
+    "export": "GlassExpandableControl",
+    "verb": "Unfold",
+    "description": "A compact glyph unfolds into its label; the companion chip still reveals a separate action.",
+    "reference": "glass-button",
+    "response": "Opening either native control stretches its own glass body; its shorter endcaps rebuild around the expanded label."
+  },
+  "expanding-arrow-button": {
+    "slug": "glass-expanding-arrow-button",
+    "export": "GlassExpandingArrowButton",
+    "verb": "Extend",
+    "description": "Keyboard focus and hover extend the arrow with the original wide CTA.",
+    "reference": "glass-button",
+    "response": "As the arrow extends, the dark key tightens its endcaps and catches a brighter reflection."
+  },
+  "action-swap": {
+    "slug": "glass-action-swap",
+    "export": "GlassActionSwap",
+    "verb": "Swap",
+    "description": "Blur, roll and cascade slots stay in the original action button while its label and glyph change.",
+    "reference": "glass-button",
+    "response": "Selecting a new slot changes the pigment of the same glass cap without replaying its layout."
+  },
+  "expandable-action-bar": {
+    "slug": "glass-expandable-action-bar",
+    "export": "GlassExpandableActionBar",
+    "verb": "Expand",
+    "description": "The original toolbar opens its icon labels on focus, mouse or tap.",
+    "reference": "glass-button-group",
+    "response": "The rail’s bevel shortens as it expands; the actually highlighted action catches the brighter rim."
+  },
+  "overflow-actions": {
+    "slug": "glass-overflow-actions",
+    "export": "GlassOverflowActions",
+    "verb": "Overflow",
+    "description": "Primary actions keep their own caps when the rail makes room for overflow options.",
+    "reference": "glass-button-group",
+    "response": "Opening the disclosure firms its endcap and gives the newly reachable controls a light green cast."
+  },
+  "glow-button": {
+    "slug": "glass-glow-button",
+    "export": "GlassGlowButton",
+    "verb": "Illuminate",
+    "description": "The source retains its magnetic movement, haptic click and iridescent perimeter.",
+    "reference": "glass-button",
+    "response": "The inner glass face tightens its rainbow dispersion when pressed; the magnetic parent remains the only position spring."
+  },
+  "haptic-pressable": {
+    "slug": "glass-haptic-pressable",
+    "export": "GlassHapticPressable",
+    "verb": "Impress",
+    "description": "A focusable, touch-first pressable keeps its semantic haptic selection and pointer-origin ripples.",
+    "reference": "glass-button",
+    "response": "Contact starts the original vibration and ripple; the new contact brightens the edge around that same target."
+  },
+  "slide-to-confirm-button": {
+    "slug": "glass-slide-to-confirm-button",
+    "export": "GlassSlideToConfirmButton",
+    "verb": "Commit",
+    "description": "The movable thumb still resets on early release and commits at the far end of the track.",
+    "reference": "glass-slide-to-confirm",
+    "response": "The thumb itself clears and bends more deeply as the drag advances, then takes on a mint pigment at lock."
+  },
+  "ash-burst-button": {
+    "slug": "glass-ash-burst-button",
+    "export": "GlassAshBurstButton",
+    "verb": "Ember",
+    "description": "A dark glass key still launches free-falling ash from the source physics simulation.",
+    "reference": "glass-button",
+    "response": "The native firing flag heats the glass pigment to ember, then restores its cool edge without interrupting airborne particles."
+  },
+  "brutal-button": {
+    "slug": "glass-brutal-button",
+    "export": "GlassBrutalButton",
+    "verb": "Strike",
+    "description": "The hard-cornered CTA keeps its color, border and moving offset shadow.",
+    "reference": "glass-button",
+    "response": "Pressing moves the original rectangular key while its crisp optical outline contracts."
+  },
+  "chrome-button": {
+    "slug": "glass-chrome-button",
+    "export": "GlassChromeButton",
+    "verb": "Polish",
+    "description": "The live chrome ring and its CSS fallback keep running independently of the inner face.",
+    "reference": "glass-button",
+    "response": "Pressing tightens the central glass bevel against the flowing metal ring without replacing its shader."
+  },
+  "demonic-button": {
+    "slug": "glass-demonic-button",
+    "export": "GlassDemonicButton",
+    "verb": "Summon",
+    "description": "A deliberate hold raises the horns and builds fire behind the native button.",
+    "reference": "glass-button",
+    "response": "The completed summon heats the black glass to deep red; releasing early leaves its cold charcoal finish."
+  },
+  "dither-button": {
+    "slug": "glass-dither-button",
+    "export": "GlassDitherButton",
+    "verb": "Dither",
+    "description": "The original pixel grid continues its ordered wave above a hard-edged glass body.",
+    "reference": "glass-button",
+    "response": "Pressing tightens that rectangular rim while the source dither remains pixel-crisp rather than becoming a blurred texture."
+  },
+  "evil-eye-button": {
+    "slug": "glass-evil-eye-button",
+    "export": "GlassEvilEyeButton",
+    "verb": "Watch",
+    "description": "The eyelid, pupil and original pointer-tracking canvas remain visible behind a label.",
+    "reference": "glass-button",
+    "response": "Pressing flashes the outer obsidian rim without refracting away the eye or moving its tracking plane."
+  },
+  "frame-button": {
+    "slug": "glass-frame-button",
+    "export": "GlassFrameButton",
+    "verb": "Frame",
+    "description": "The crosshair corners and the button/link variants keep their original reticle motion.",
+    "reference": "glass-button",
+    "response": "Pressing the framed surface thins the center bevel; the source corners continue to move around its fixed center."
+  },
+  "minecraft-button": {
+    "slug": "glass-minecraft-button",
+    "export": "GlassMinecraftButton",
+    "verb": "Mine",
+    "description": "Repeated hits still crack the pixel block and release its collectible.",
+    "reference": "glass-button",
+    "response": "Each mining hit scores the glass rim on the block; the dropped item has a separate, square optical face."
+  },
+  "slide-to-detonate": {
+    "slug": "glass-slide-to-detonate",
+    "export": "GlassSlideToDetonate",
+    "verb": "Arm",
+    "description": "The native lock handle and burning-fuse animation keep the safety threshold and cancellation.",
+    "reference": "glass-slide-to-confirm",
+    "response": "Arming the handle shifts its bevel to amber; the completed slider returns a green glass end state."
+  },
+  "thruster-button": {
+    "slug": "glass-thruster-button",
+    "export": "GlassThrusterButton",
+    "verb": "Thrust",
+    "description": "The source nozzle and vapor simulation still move the physical button toward the pointer.",
+    "reference": "glass-button",
+    "response": "Pressure compresses the flight control’s bezel while the existing craft spring owns every pixel of travel."
+  },
+  "delete-with-smoky-dissolve": {
+    "slug": "glass-delete-with-smoky-dissolve",
+    "export": "GlassDeleteWithSmokyDissolve",
+    "verb": "Dissolve",
+    "description": "The source still dissolves its target into smoke rather than merely fading its trigger.",
+    "reference": "glass-action-button",
+    "response": "Starting deletion heats the trigger rim as the original particle sequence consumes the target."
+  },
+  "action-button": {
+    "slug": "glass-action-button-variant",
+    "export": "GlassActionButtonVariant",
+    "verb": "Settle",
+    "description": "A toolbar action retains its pending state, status label and repeat-press guard.",
+    "reference": "glass-action-button",
+    "response": "The existing key tightens while pending and turns green only when the action succeeds."
+  },
+  "split-button": {
+    "slug": "glass-split-button",
+    "export": "GlassSplitButton",
+    "verb": "Divide",
+    "description": "The primary action and its adjacent dropdown keep distinct controls and the original focus model.",
+    "reference": "glass-dropdown-menu",
+    "response": "Pressing the smaller cap sharpens the divider; opening the native portal materializes a separately frosted list."
+  },
+  "button-group": {
+    "slug": "glass-button-group-variant",
+    "export": "GlassButtonGroupVariant",
+    "verb": "Join",
+    "description": "The source group keeps its connected actions, orientation, shared highlight and optional overflow menu.",
+    "reference": "glass-button-group",
+    "response": "Any pressed segment narrows the single surrounding bevel, while focus and hover move the original indicator."
+  },
+  "floating-button-group": {
+    "slug": "glass-floating-button-group",
+    "export": "GlassFloatingButtonGroup",
+    "verb": "Hover",
+    "description": "The original floating actions, separators and tooltip triggers remain distinct in their tray.",
+    "reference": "glass-button-group",
+    "response": "Focus or hover transfers the bright cap between actions as the native shared highlight moves."
+  },
+  "expanding-button-group": {
+    "slug": "glass-expanding-button-group",
+    "export": "GlassExpandingButtonGroup",
+    "verb": "Widen",
+    "description": "Each original icon key can widen to show its label and settle into an action confirmation.",
+    "reference": "glass-button-group",
+    "response": "Its width spring stretches one cap; completion turns that cap green without moving neighbors independently."
+  },
+  "theme-switch": {
+    "slug": "glass-theme-switch",
+    "export": "GlassThemeSwitch",
+    "verb": "Turn",
+    "description": "The controlled appearance switch keeps its theme callback and clockwise icon change.",
+    "reference": "glass-button",
+    "response": "Changing appearance shifts amber glass toward moon-blue as the native sun and moon make their turn."
+  },
+  "hold-to-confirm": {
+    "slug": "glass-hold-to-confirm",
+    "export": "GlassHoldToConfirm",
+    "verb": "Confirm",
+    "description": "Short holds abort; the native fill and key handling still determine confirmation.",
+    "reference": "glass-slide-to-confirm",
+    "response": "An ongoing hold firms the edge and confirmation tints the glass green without changing the target geometry."
+  },
+  "reactions": {
+    "slug": "glass-reactions",
+    "export": "GlassReactions",
+    "verb": "React",
+    "description": "Reaction chips keep their rolling counts and original keyboard-accessible picker.",
+    "reference": "glass-button-group",
+    "response": "Pressing a reaction colors that chip’s glass as its count rolls; opening the picker gives the add control its own violet cap."
+  },
+  "confirm-morph": {
+    "slug": "glass-confirm-morph",
+    "export": "GlassConfirmMorph",
+    "verb": "Morph",
+    "description": "Inline confirmation, pending, countdown, undo and error stay on the source state machine.",
+    "reference": "glass-action-button",
+    "response": "The continuously sized glass shell follows the active face and changes pigment on confirmation, undo or failure."
+  },
+  "drag-to-confirm": {
+    "slug": "glass-drag-to-confirm",
+    "export": "GlassDragToConfirm",
+    "verb": "Drag",
+    "description": "The thumb, threshold and keyboard alternative continue using the native confirmation flow.",
+    "reference": "glass-slide-to-confirm",
+    "response": "The thumb’s lens deepens while under pressure; the actual confirmed state gives the resting cap a green tint."
+  },
+  "morphing-icon": {
+    "slug": "glass-morphing-icon",
+    "export": "GlassMorphingIcon",
+    "verb": "Crossfade",
+    "description": "Two source icon slots still rotate and crossfade around the same center.",
+    "reference": "glass-button",
+    "response": "The same active flag that switches icons changes the small cap from cool grey to green."
+  },
+  "particle-delete": {
+    "slug": "glass-particle-delete",
+    "export": "GlassParticleDelete",
+    "verb": "Scatter",
+    "description": "Deleting a resource rasterizes its own content; restoring the list retains its original behavior.",
+    "reference": "glass-action-button",
+    "response": "Only the chosen row heats its delete key as the row breaks into particles. Restore has its own cool glass control."
+  },
+  "emoji-reaction": {
+    "slug": "glass-emoji-reaction",
+    "export": "GlassEmojiReaction",
+    "verb": "Choose",
+    "description": "The tapback picker keeps its original menu, focus behavior and floating chosen emoji.",
+    "reference": "glass-popover",
+    "response": "Opening the picker reveals a separate refractive tray. The actual highlighted emoji gets the brightest cap."
+  },
+  "delete-button": {
+    "slug": "glass-delete-button",
+    "export": "GlassDeleteButton",
+    "verb": "Ask",
+    "description": "The native delete trigger asks for confirmation inline instead of opening a separate dialog.",
+    "reference": "glass-action-button",
+    "response": "Opening the confirmation warms its glass; the confirming action has a separate pressure-responsive cap."
+  },
+  "book-call-button": {
+    "slug": "glass-book-call-button",
+    "export": "GlassBookCallButton",
+    "verb": "Grow",
+    "description": "The original green booking capsule expands across its dark CTA on hover and keyboard focus.",
+    "reference": "glass-button",
+    "response": "The expanding capsule itself is glass: its rounded rest rim broadens into a shallow full-width bevel."
+  },
+  "button": {
+    "slug": "glass-button-variant",
+    "export": "GlassButtonVariant",
+    "verb": "Key",
+    "description": "The original motion button and link keep their variants, sizes, optional ripple and caller handlers.",
+    "reference": "glass-button",
+    "response": "Pointer pressure flattens the key’s light while the original spring presses its shape; enabled ripples lift a second local reflection.",
+    "name": "Glass Spring Button"
+  },
+  "theme-toggle": {
+    "slug": "glass-theme-toggle",
+    "export": "GlassThemeToggle",
+    "verb": "Sweep",
+    "description": "Four source View Transition styles still switch the app appearance from the chosen origin.",
+    "reference": "glass-sweep",
+    "response": "The same light/dark toggle changes the lens pigment and turns the original moon/sun mark."
+  },
+  "rainbow-button": {
+    "slug": "glass-rainbow-button",
+    "export": "GlassRainbowButton",
+    "verb": "Iridesce",
+    "description": "The native chromatic border keeps its speed, glow, variants and slotted element.",
+    "reference": "glass-button",
+    "response": "Pressing compresses an inner glass lens without clearing the original animated rainbow perimeter."
+  },
+  "raised-button": {
+    "slug": "glass-raised-button",
+    "export": "GlassRaisedButton",
+    "verb": "Raise",
+    "description": "The light lip, brand-color calculation and native raised-key sizes still apply.",
+    "reference": "glass-button",
+    "response": "The inner bevel flattens under pressure while the original raised perimeter keeps its color-matched depth."
+  },
+  "theme-switch-eclipse": {
+    "slug": "glass-theme-switch-eclipse",
+    "verb": "Eclipse",
+    "description": "The next appearance crosses the page like an eclipse.",
+    "reference": "glass-sweep",
+    "response": "Switching to dark nudges the moon left behind its brightened blue cap; the callback receives eclipse.",
+    "export": "GlassThemeSwitchEclipse"
+  },
+  "theme-switch-split": {
+    "slug": "glass-theme-switch-split",
+    "verb": "Part",
+    "description": "The next appearance opens from a slim center seam.",
+    "reference": "glass-sweep",
+    "response": "Switching to dark nudges the glyph right along the original center seam; the callback receives split.",
+    "export": "GlassThemeSwitchSplit"
+  },
+  "theme-switch-rise": {
+    "slug": "glass-theme-switch-rise",
+    "verb": "Rise",
+    "description": "The next appearance rises into place.",
+    "reference": "glass-sweep",
+    "response": "Switching to dark lifts the moon in its cool glass cap; the callback receives rise.",
+    "export": "GlassThemeSwitchRise"
+  },
+  "icon-morph": {
+    "slug": "glass-icon-morph",
+    "verb": "Morph",
+    "description": "Eight controlled icon morphs with a state-tinted optical cap behind their original paths.",
+    "reference": "glass-button",
+    "response": "Changing the controlled icon state deepens the lens and shifts its pigment while the native SVG paths morph in place.",
+    "export": "GlassIconMorph"
+  }
+}

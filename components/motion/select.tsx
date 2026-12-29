@@ -196,11 +196,12 @@ export function Select({
 }
 
 export interface SelectTriggerProps {
+  renderDisclosure?: (state: boolean, content: React.ReactNode) => React.ReactNode;
   className?: string;
   children: ReactNode;
 }
 
-export function SelectTrigger({ className, children }: SelectTriggerProps) {
+export function SelectTrigger({ renderDisclosure = (_state, content) => content, className, children }: SelectTriggerProps) {
   const ctx = useSelectContext("SelectTrigger");
   const isTop = ctx.placement === "top";
   // edge facing the panel flattens then rounds; the far edge stays rounded.
@@ -248,9 +249,7 @@ export function SelectTrigger({ className, children }: SelectTriggerProps) {
         animate={{ rotate: ctx.open ? 180 : 0 }}
         transition={ctx.reduce ? { duration: 0 } : CHEVRON_TRANSITION}
         className="text-muted-foreground"
-      >
-        <ChevronDown className="h-4 w-4" />
-      </motion.span>
+      >{renderDisclosure(ctx.open, <><ChevronDown className="h-4 w-4" /></>)}</motion.span>
     </motion.button>
   );
 }

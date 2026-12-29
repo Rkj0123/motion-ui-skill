@@ -14,6 +14,7 @@ type RealisticSwitchSize = "sm" | "default" | "lg"
 type RealisticSwitchTone = "auto" | "light" | "dark"
 
 type RealisticSwitchProps = {
+  renderCap?: (state: boolean) => React.ReactNode;
   checked?: boolean
   defaultChecked?: boolean
   onCheckedChange?: (checked: boolean) => void
@@ -103,6 +104,7 @@ function playClick(on: boolean) {
 }
 
 function RealisticSwitch({
+  renderCap,
   checked: checkedProp,
   defaultChecked = false,
   onCheckedChange,
@@ -254,7 +256,7 @@ function RealisticSwitch({
             background: `linear-gradient(to bottom, ${mix(80, "white")}, var(--cap) 45%, ${mix(86, "black")})`,
             boxShadow: `inset 0 0.06em 0 ${mix(45, "white")}, inset 0 -0.08em 0.05em ${mix(60, "black")}`,
           }}
-        >
+        >{renderCap?.(checked)}
           {/* A shallow dish in the middle of the cap, lit from above. */}
           <span
             className="absolute inset-[0.34em] rounded-[0.5em]"

@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 
 export type InputGroupFieldProps = Readonly<
   {
+    renderAffix?: (state: boolean, content: React.ReactNode) => React.ReactNode;
     label?: string;
     hint?: string;
     error?: boolean;
@@ -26,6 +27,7 @@ export const InputGroupField = forwardRef<
   InputGroupFieldProps
 >(function InputGroupField(
   {
+    renderAffix = (_state, content) => content,
     className,
     containerClassName,
     id,
@@ -82,9 +84,7 @@ export const InputGroupField = forwardRef<
               "flex shrink-0 items-center border-r border-neutral-200 bg-neutral-50 px-3 font-mono text-sm text-neutral-500",
               disabled && "text-neutral-400",
             )}
-          >
-            {prefix}
-          </span>
+          >{renderAffix(error, prefix)}</span>
         ) : null}
 
         <input
@@ -110,9 +110,7 @@ export const InputGroupField = forwardRef<
               "flex shrink-0 items-center border-l border-neutral-200 bg-neutral-50 px-3 text-sm text-neutral-500",
               disabled && "text-neutral-400",
             )}
-          >
-            {suffix}
-          </span>
+          >{renderAffix(error, suffix)}</span>
         ) : null}
       </div>
 

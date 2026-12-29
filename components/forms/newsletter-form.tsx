@@ -17,6 +17,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export type NewsletterFormProps = Readonly<
   {
+    renderFormSurface?: (state: "invalid" | "busy" | "idle") => React.ReactNode;
+    renderSubmitCap?: (state: boolean, content: React.ReactNode) => React.ReactNode;
     title?: string;
     subtitle?: string;
     placeholder?: string;
@@ -32,6 +34,8 @@ export type NewsletterFormProps = Readonly<
 export const NewsletterForm = forwardRef<HTMLFormElement, NewsletterFormProps>(
   function NewsletterForm(
     {
+      renderFormSurface,
+      renderSubmitCap = (_state, content) => content,
       className,
       title = "Stay in the loop",
       subtitle = "Weekly updates on new components and releases. No spam.",
@@ -107,12 +111,12 @@ export const NewsletterForm = forwardRef<HTMLFormElement, NewsletterFormProps>(
         noValidate
         onSubmit={handleSubmit}
         onReset={handleReset}
-        className={cn(
+        className={[cn(
           "w-full max-w-md rounded-3xl bg-white p-6 font-sans md:p-8",
           className,
-        )}
+        ), renderFormSurface && "relative isolate"].filter(Boolean).join(" ")}
         {...props}
-      >
+      >{renderFormSurface?.(submitError || Boolean(error) ? "invalid" : busy ? "busy" : "idle")}
         <div className="mb-6">
           <h2 className="font-sans text-2xl font-semibold tracking-tight text-neutral-950">
             {title}
@@ -164,13 +168,11 @@ export const NewsletterForm = forwardRef<HTMLFormElement, NewsletterFormProps>(
                 type="submit"
                 disabled={busy}
                 className="flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md bg-neutral-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 disabled:cursor-not-allowed disabled:opacity-60 md:px-6"
-              >
-                {busy ? (
+              >{renderSubmitCap(busy, <>{busy ? (
                   <Loader2 size={16} className="animate-spin" aria-hidden />
                 ) : null}
                 {busy ? "Joining…" : submitLabel}
-                {!busy ? <ChevronRight size={15} aria-hidden /> : null}
-              </button>
+                {!busy ? <ChevronRight size={15} aria-hidden /> : null}</>)}</button>
             </div>
 
             {error ? (

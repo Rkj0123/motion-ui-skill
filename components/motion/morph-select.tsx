@@ -36,6 +36,7 @@ export type MorphSelectItem = MorphSelectOption | MorphSelectGroup;
  */
 export interface MorphSelectProps {
   /** Visible label, also the accessible name of the trigger and the list. */
+  renderMorphPane?: (state: boolean) => React.ReactNode;
   label: string;
   /** Keeps the label for assistive technology only. */
   hideLabel?: boolean;
@@ -118,7 +119,7 @@ const triggerWidth = (node: HTMLElement) => {
   return Math.abs(exact - rounded) <= .5 ? Math.ceil(exact - .01) : rounded + 1;
 };
 
-export function MorphSelect({ label, hideLabel = false, items, value, defaultValue = null, onValueChange, placeholder = "Select", searchable = "auto", searchPlaceholder,
+export function MorphSelect({ renderMorphPane, label, hideLabel = false, items, value, defaultValue = null, onValueChange, placeholder = "Select", searchable = "auto", searchPlaceholder,
   panelWidth = 272, maxListHeight = 296, align = "start", name, disabled = false, className }: MorphSelectProps) {
   const reduced = useReducedFlag();
   const uid = useId();
@@ -379,7 +380,7 @@ export function MorphSelect({ label, hideLabel = false, items, value, defaultVal
       {/* Sizes the closed trigger. It holds the chosen label with the trigger's own padding, so the width spring has a target before anything moves. */}
       <span ref={measureRef} className={`${styles.trigger} ${styles.measure}`} aria-hidden="true">{renderValue(selectedOption)}</span>
 
-      <motion.div className={styles.shape} style={{ width: shapeW, height: shapeH, borderRadius: radius }}>
+      <motion.div className={[styles.shape, renderMorphPane && "relative isolate"].filter(Boolean).join(" ")} style={{ width: shapeW, height: shapeH, borderRadius: radius }}>{renderMorphPane?.(open)}
         <div className={styles.lid}>
           <button ref={triggerRef} type="button" className={styles.trigger} role="combobox" aria-labelledby={labelId} aria-haspopup="listbox" aria-expanded={open} aria-controls={listId}
             aria-activedescendant={open && !canSearch && current !== null ? optionId(indexOf.get(current) ?? 0) : undefined}

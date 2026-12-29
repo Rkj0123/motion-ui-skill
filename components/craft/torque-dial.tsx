@@ -7,6 +7,7 @@ import { motionTransitions } from "@/lib/motion-tokens";
 
 export interface TorqueDialProps {
   /** Current numerical value. */
+  renderDialIndex?: (state: boolean) => React.ReactNode;
   value: number;
   /** Minimum selectable value. Default is 0. */
   min?: number;
@@ -35,6 +36,7 @@ export interface TorqueDialProps {
 }
 
 export const TorqueDial: React.FC<TorqueDialProps> = ({
+  renderDialIndex,
   value,
   min = 0,
   max = 100,
@@ -272,7 +274,7 @@ export const TorqueDial: React.FC<TorqueDialProps> = ({
           )}
         >
           {/* Top Indicator Pip / Notch */}
-          <span className="absolute top-2 w-1.5 h-3 rounded-full bg-[#3B82F6] shadow-xs" />
+          <span className="absolute top-2 w-1.5 h-3 rounded-full bg-[#3B82F6] shadow-xs" >{renderDialIndex?.(isDragging)}</span>
           {/* Center tactile metallic ring */}
           <div className="w-4 h-4 rounded-full bg-[#0E0E0E] border border-[#1F1F1F]" />
         </motion.div>

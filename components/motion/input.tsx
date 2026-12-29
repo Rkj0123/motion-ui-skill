@@ -32,6 +32,7 @@ export interface InputProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
   "value" | "defaultValue" | "onChange"
 > {
+  renderFieldSurface?: (state: "invalid" | "good" | "active" | "neutral") => React.ReactNode;
   label?: string;
   value?: string;
   defaultValue?: string;
@@ -49,6 +50,7 @@ export interface InputProps extends Omit<
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   {
+    renderFieldSurface,
     label,
     value: valueProp,
     defaultValue,
@@ -137,7 +139,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           disabled && "opacity-60",
           classNames?.field,
         )}
-      >
+      >{renderFieldSurface?.(hasError ? "invalid" : success ? "good" : focused && !disabled ? "active" : "neutral")}
         {leftIcon ? (
           <span
             className={cn(

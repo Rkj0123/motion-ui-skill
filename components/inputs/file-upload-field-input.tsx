@@ -16,6 +16,7 @@ import { FileText, ImagePlus, Plus, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 export type FileUploadFieldInputProps = Readonly<{
+  renderDropBadge?: (state: boolean, content: React.ReactNode) => React.ReactNode;
   label?: string;
   hint?: string;
   error?: boolean;
@@ -97,6 +98,7 @@ export const FileUploadFieldInput = forwardRef<
   FileUploadFieldInputProps
 >(function FileUploadFieldInput(
   {
+    renderDropBadge = (_state, content) => content,
     label = "Upload document",
     hint = "PDF, PNG, or JPG up to 5 MB.",
     error = false,
@@ -398,9 +400,7 @@ export const FileUploadFieldInput = forwardRef<
                     !dragging &&
                       "group-hover:border-neutral-400 group-hover:text-neutral-900",
                   )}
-                >
-                  <ImagePlus size={22} strokeWidth={1.75} aria-hidden />
-                </span>
+                >{renderDropBadge(dragging, <><ImagePlus size={22} strokeWidth={1.75} aria-hidden /></>)}</span>
 
                 <span className="font-serif text-lg text-neutral-900">
                   {dragging ? "Release to upload" : dropLabel}

@@ -8,6 +8,7 @@ import { SPRING_PRESS, SPRING_SWAP } from "@/lib/ease";
 
 export interface InputClearWithDissolveProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange"> {
+  renderClearIcon?: (state: boolean, content: React.ReactNode) => React.ReactNode;
   value?: string;
   defaultValue?: string;
   onValueChange?: (val: string) => void;
@@ -15,6 +16,7 @@ export interface InputClearWithDissolveProps
 }
 
 export function InputClearWithDissolve({
+  renderClearIcon = (_state, content) => content,
   value: controlledValue,
   defaultValue = "search query",
   onValueChange,
@@ -94,7 +96,7 @@ export function InputClearWithDissolve({
             className="absolute right-3 p-1 rounded-full text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
             aria-label="Clear input"
           >
-            <svg
+            {renderClearIcon(Boolean(dissolvingText), <svg
               className="size-3.5"
               fill="none"
               viewBox="0 0 24 24"
@@ -102,7 +104,7 @@ export function InputClearWithDissolve({
               strokeWidth={2.5}
             >
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            </svg>)}
           </motion.button>
         )}
       </AnimatePresence>

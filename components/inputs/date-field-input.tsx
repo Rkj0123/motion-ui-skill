@@ -21,6 +21,8 @@ import { cn } from "@/lib/cn";
 
 export type DateFieldInputProps = Readonly<
   {
+    renderDateKey?: (state: boolean, content: React.ReactNode) => React.ReactNode;
+    renderCalendarPane?: (state: boolean) => React.ReactNode;
     label?: string;
     hint?: string;
     error?: boolean;
@@ -136,6 +138,8 @@ export const DateFieldInput = forwardRef<
   DateFieldInputProps
 >(function DateFieldInput(
   {
+    renderDateKey = (_state, content) => content,
+    renderCalendarPane,
     className,
     containerClassName,
     id,
@@ -332,12 +336,12 @@ export const DateFieldInput = forwardRef<
         <span className="truncate">
           {hasValue ? formatDisplayDate(current) : placeholder}
         </span>
-        <Calendar
+        {renderDateKey(open, <Calendar
           size={16}
           strokeWidth={2}
           aria-hidden
           className="shrink-0 text-neutral-400"
-        />
+        />)}
       </button>
 
       {open ? (
@@ -346,7 +350,7 @@ export const DateFieldInput = forwardRef<
           role="dialog"
           aria-label={`${label} calendar`}
           className="absolute z-20 mt-1.5 w-full rounded-xl border border-neutral-200 bg-white p-3 shadow-sm"
-        >
+        >{renderCalendarPane?.(open)}
           <div className="mb-3 flex items-center justify-between">
             <p className="text-sm font-semibold text-neutral-900">
               {monthLabel}

@@ -3100,10 +3100,19 @@ function createEngine(): GlassEngine | null {
   })
   new MutationObserver(invalidateAll).observe(document.body, { attributes: true, attributeFilter: ['data-theme'], subtree: true })
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', invalidateAll)
+  // The preference can change while a hovered surface is settled and the engine is asleep.
+  const motionChanged = () => {
+    if (reduced.matches) {
+      for (const [view, pull] of pulls) if (pull.by) letGo(view, pull)
+    }
+    invalidateAll()
+  }
+  reduced.addEventListener('change', motionChanged)
   // A radial bend scales with the viewport.
   window.addEventListener('resize', invalidateAll, { passive: true })
   glCanvas.addEventListener('webglcontextlost', () => {
     dead = true
+    reduced.removeEventListener('change', motionChanged)
     for (const v of views) {
       v.lost()
       v.ctx.clearRect(0, 0, v.canvas.width, v.canvas.height)

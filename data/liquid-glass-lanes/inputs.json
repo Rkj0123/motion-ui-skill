@@ -1,0 +1,670 @@
+{
+  "input": {
+    "slug": "glass-input",
+    "verb": "Signal",
+    "description": "A tinted optical well sits under the whole native input; its leading icon stays sharp.",
+    "reference": "glass-search",
+    "response": "Focusing the field brightens the well. An error or successful validation changes its finish and pulses the same mounted material.",
+    "export": "GlassInput"
+  },
+  "number-field": {
+    "slug": "glass-number-field",
+    "verb": "Step",
+    "description": "Separate glass controls flank a rolling numeric readout.",
+    "reference": "glass-button-group",
+    "response": "A tap or hold steps the value within the supplied bounds. The directional numeral settles inside its own tinted display.",
+    "export": "GlassNumberField"
+  },
+  "password-input": {
+    "slug": "glass-password-input",
+    "verb": "Gauge",
+    "description": "A glass password well and reveal key frame a segmented strength gauge.",
+    "reference": "glass-action-button",
+    "response": "Typing advances the polished gauge and pulses the persistent reveal key only when the score changes. The key toggles the original input type.",
+    "export": "GlassPasswordInput"
+  },
+  "checkbox": {
+    "slug": "glass-checkbox-variant",
+    "export": "GlassCheckboxVariant",
+    "verb": "Tick",
+    "description": "A recessed prism carries the original check or indeterminate dash.",
+    "reference": "glass-checkbox",
+    "response": "Changing the controlled check state retints the same well while its original mark draws.",
+    "name": "Glass Check Control"
+  },
+  "switch": {
+    "slug": "glass-switch-variant",
+    "export": "GlassSwitchVariant",
+    "verb": "Latch",
+    "description": "A domed lens rides the source switch’s spring-loaded thumb.",
+    "reference": "glass-switch",
+    "response": "On toggling, the knob crosses the unchanged track and its glass changes from silver to blue.",
+    "name": "Glass Toggle Switch"
+  },
+  "radio": {
+    "slug": "glass-radio",
+    "export": "GlassRadio",
+    "verb": "Seat",
+    "description": "A small glass bead seats in the selected radio ring.",
+    "reference": "glass-checkbox",
+    "response": "Selecting an item moves the optical indicator without replacing any labelled radio."
+  },
+  "range-slider": {
+    "slug": "glass-range-slider-variant",
+    "export": "GlassRangeSliderVariant",
+    "verb": "Scrub",
+    "description": "A narrow glass index travels with the source’s spring-smoothed slider.",
+    "reference": "glass-range-slider",
+    "response": "Dragging compresses the highlighted edge; keyboard changes use the same slider, ticks and constrained travel.",
+    "name": "Glass Interval Slider"
+  },
+  "rating": {
+    "slug": "glass-rating",
+    "export": "GlassRating",
+    "verb": "Measure",
+    "description": "One glass meniscus measures the active half or whole star.",
+    "reference": "glass-range-slider",
+    "response": "Pointer preview and half-step arrow keys move the one lens between the original radio stars."
+  },
+  "toggle-group": {
+    "slug": "glass-toggle-group",
+    "export": "GlassToggleGroup",
+    "verb": "Mark",
+    "description": "Selected segments carry a beveled glass rail below their label.",
+    "reference": "glass-button-group",
+    "response": "Toggling single or multiple values places a rail only on the pressed buttons."
+  },
+  "search-field": {
+    "slug": "glass-search-field",
+    "export": "GlassSearchField",
+    "verb": "Find",
+    "description": "A search loupe polishes as the search field fills; a separate clear target stays native.",
+    "reference": "glass-search",
+    "response": "Typing and clearing change the leading lens while clear still returns focus to the input."
+  },
+  "textarea": {
+    "slug": "glass-textarea",
+    "export": "GlassTextarea",
+    "verb": "Flag",
+    "description": "A small glass inlay in the textarea label marks validation without covering prose.",
+    "reference": "glass-card",
+    "response": "Setting or clearing the native error changes the length and tint of the label inlay."
+  },
+  "input-clear-with-dissolve": {
+    "slug": "glass-input-clear-with-dissolve",
+    "export": "GlassInputClearWithDissolve",
+    "verb": "Erase",
+    "description": "A fitted glass key clears the input and leaves the source’s dissolving lettering in place.",
+    "reference": "glass-action-button",
+    "response": "Activating the original clear button removes its key as the entered text dissolves."
+  },
+  "dimple-switch": {
+    "slug": "glass-dimple-switch",
+    "export": "GlassDimpleSwitch",
+    "verb": "Flip",
+    "description": "A beveled insert travels under the knob’s nine recessed dimples.",
+    "reference": "glass-switch",
+    "response": "Checking the real checkbox changes the crown’s finish as the metal grip moves down the track."
+  },
+  "slate-chip-switch": {
+    "slug": "glass-slate-chip-switch",
+    "export": "GlassSlateChipSwitch",
+    "verb": "Slide",
+    "description": "The sliding slate chip gets a polished, square-edged cap.",
+    "reference": "glass-switch",
+    "response": "Checking the native input slides and recolors the cap inside the original track."
+  },
+  "quantity-stepper-button": {
+    "slug": "glass-quantity-stepper-button",
+    "export": "GlassQuantityStepperButton",
+    "verb": "Count",
+    "description": "A glass register sits between the two original raised quantity keys.",
+    "reference": "glass-button-group",
+    "response": "Pressing plus or minus pulses the live numeral; the original buttons still enforce the limits."
+  },
+  "chip": {
+    "slug": "glass-chip",
+    "export": "GlassChip",
+    "verb": "Pin",
+    "description": "A small glass pin carries the chip icon and indicates selection.",
+    "reference": "glass-animated-badge",
+    "response": "Selecting the chip changes the optical pin; dismissing still uses the original nested button and does not trigger selection."
+  },
+  "adaptive-stepper": {
+    "slug": "glass-adaptive-stepper",
+    "export": "GlassAdaptiveStepper",
+    "verb": "Reflow",
+    "description": "The changing width of the adaptive stepper is followed by a glass register beneath the rolling value.",
+    "reference": "glass-button-group",
+    "response": "Stepping or pressing against a limit moves the original adaptive cells and pulses the readout."
+  },
+  "select": {
+    "slug": "glass-select-variant",
+    "export": "GlassSelectVariant",
+    "verb": "Open",
+    "description": "The source select pairs a glass disclosure key with a refracting list panel.",
+    "reference": "glass-select",
+    "response": "Opening the list lights its disclosure and reveals a beveled surface under the options; selection and keyboard focus remain with the source.",
+    "name": "Glass Option Select"
+  },
+  "combobox": {
+    "slug": "glass-combobox",
+    "export": "GlassCombobox",
+    "verb": "Open",
+    "description": "The source combobox pairs a glass disclosure key with a refracting list panel.",
+    "reference": "glass-select",
+    "response": "Opening the list lights its disclosure and reveals a beveled surface under the options; selection and keyboard focus remain with the source."
+  },
+  "multi-select": {
+    "slug": "glass-multi-select",
+    "export": "GlassMultiSelect",
+    "verb": "Open",
+    "description": "The source multi-select pairs a glass disclosure key with a refracting list panel.",
+    "reference": "glass-select",
+    "response": "Opening the list lights its disclosure and reveals a beveled surface under the options; selection and keyboard focus remain with the source."
+  },
+  "wheel-picker": {
+    "slug": "glass-wheel-picker",
+    "export": "GlassWheelPicker",
+    "verb": "Roll",
+    "description": "A beveled index runs across the selected band of the rotating wheel.",
+    "reference": "glass-range-slider",
+    "response": "Each new selected row pulses the index; both the 3-D drum and reduced-motion snap list use the same slot."
+  },
+  "cascader": {
+    "slug": "glass-cascader",
+    "export": "GlassCascader",
+    "verb": "Descend",
+    "description": "The selected branch of the cascader is sealed in a glass capsule.",
+    "reference": "glass-menu",
+    "response": "Following a branch highlights its own label and leaves the original breadcrumb/back and leaf selection active."
+  },
+  "date-range-picker": {
+    "slug": "glass-date-range-picker",
+    "export": "GlassDateRangePicker",
+    "verb": "Span",
+    "description": "The range picker opens from a glass calendar key and caps its selected days.",
+    "reference": "glass-select",
+    "response": "Choosing a start or end highlights its own calendar cell; the original presets, navigation and dismissal remain active."
+  },
+  "phone-input": {
+    "slug": "glass-phone-input",
+    "export": "GlassPhoneInput",
+    "verb": "Dial",
+    "description": "A beveled country-code chip sits alongside the country flag and the native telephone field.",
+    "reference": "glass-select",
+    "response": "Choosing a country changes the code and pulses that chip without sampling the phone number."
+  },
+  "color-picker": {
+    "slug": "glass-color-picker",
+    "export": "GlassColorPicker",
+    "verb": "Sample",
+    "description": "The trigger holds the selected pigment in a polished glass sample.",
+    "reference": "glass-card",
+    "response": "Choosing a preset or entering a hex color recolors the sample itself; the swatch and text controls remain independent."
+  },
+  "autocomplete": {
+    "slug": "glass-autocomplete",
+    "export": "GlassAutocomplete",
+    "verb": "Suggest",
+    "description": "A glass rail below the query marks the autocomplete result state.",
+    "reference": "glass-search",
+    "response": "Opening suggestions brightens the rail under the original editing and keyboard selection surface."
+  },
+  "date-range-picker-card": {
+    "slug": "glass-date-range-picker-card",
+    "export": "GlassDateRangePickerCard",
+    "verb": "Bracket",
+    "description": "The selected calendar range is bracketed by two glass day caps.",
+    "reference": "glass-button-group",
+    "response": "The first date seats the start cap and the second seats the end cap; the intervening dates keep the native range fill."
+  },
+  "otp-boxed-input": {
+    "slug": "glass-otp-boxed-input",
+    "export": "GlassOtpBoxedInput",
+    "verb": "Enter",
+    "description": "Glass rails mark the focused and completed verification cells.",
+    "reference": "glass-button-group",
+    "response": "Typing or pasting advances the focus rail and settles completed cells; the material receives only occupancy, never entered characters."
+  },
+  "otp-underline-input": {
+    "slug": "glass-otp-underline-input",
+    "export": "GlassOtpUnderlineInput",
+    "verb": "Fill",
+    "description": "Each verification digit sits above a glass underline that records occupancy.",
+    "reference": "glass-range-slider",
+    "response": "Typing or pasting lights filled underlines; validation changes the finish without recording the code in the optical layer."
+  },
+  "text-field-input": {
+    "slug": "glass-text-field-input",
+    "export": "GlassTextFieldInput",
+    "verb": "Focus",
+    "description": "The native text input sits in a cut glass well, with its original label and validation messages outside.",
+    "reference": "glass-search",
+    "response": "Focus illuminates the entire well; an invalid value changes its finish without remounting the input."
+  },
+  "search-input": {
+    "slug": "glass-search-input",
+    "export": "GlassSearchInput",
+    "verb": "Find",
+    "description": "An optical edge lines the search field while preserving the native search and clear affordances.",
+    "reference": "glass-search",
+    "response": "Entering a query lights the rail; clearing it restores the frosted finish and the source focus behavior."
+  },
+  "password-field-input": {
+    "slug": "glass-password-field-input",
+    "export": "GlassPasswordFieldInput",
+    "verb": "Reveal",
+    "description": "A compact glass reveal key changes finish with the password’s visibility.",
+    "reference": "glass-action-button",
+    "response": "Tapping the original reveal button swaps its eye and the native input type; the glass receives no password text."
+  },
+  "textarea-field-input": {
+    "slug": "glass-textarea-field-input",
+    "export": "GlassTextareaFieldInput",
+    "verb": "Write",
+    "description": "The multiline field sits on a glass writing surface next to its optional live character gauge.",
+    "reference": "glass-card",
+    "response": "Focus brings out the rim. When a maximum is provided, the count glows at the limit."
+  },
+  "input-group-field": {
+    "slug": "glass-input-group-field",
+    "export": "GlassInputGroupField",
+    "verb": "Join",
+    "description": "Glass end pieces distinguish the fixed affixes from the editable URL field.",
+    "reference": "glass-button-group",
+    "response": "The common error state recolors prefix and suffix while leaving the URL and native selection intact."
+  },
+  "floating-label-field-input": {
+    "slug": "glass-floating-label-field-input",
+    "export": "GlassFloatingLabelFieldInput",
+    "verb": "Float",
+    "description": "A short liquid pin floats up with the field’s original label.",
+    "reference": "glass-search",
+    "response": "Focus, typing and autofill lift the label and open its inlay. Emptying and blurring retract it."
+  },
+  "select-field-input": {
+    "slug": "glass-select-field-input",
+    "export": "GlassSelectFieldInput",
+    "verb": "Choose",
+    "description": "The native select field opens from a glass key into a beveled option pane.",
+    "reference": "glass-select",
+    "response": "Opening lights the original chevron; the focused option and selection still use the source listbox."
+  },
+  "phone-field-input": {
+    "slug": "glass-phone-field-input",
+    "export": "GlassPhoneFieldInput",
+    "verb": "Prefix",
+    "description": "A glass prefix separates the international dialing code from the editable number.",
+    "reference": "glass-button-group",
+    "response": "Changing the dial code pulses the stamp. Country formatting and the original change event are not intercepted."
+  },
+  "checkbox-field-input": {
+    "slug": "glass-checkbox-field-input",
+    "export": "GlassCheckboxFieldInput",
+    "verb": "Tick",
+    "description": "A compact glass well surrounds the native checkbox indicator.",
+    "reference": "glass-checkbox",
+    "response": "The actual labelled checkbox changes the bevel and reveals the existing checkmark."
+  },
+  "switch-field-input": {
+    "slug": "glass-switch-field-input",
+    "export": "GlassSwitchFieldInput",
+    "verb": "Latch",
+    "description": "The form switch carries a rounded optical thumb while preserving the submitted hidden value.",
+    "reference": "glass-switch",
+    "response": "Tapping the real switch moves and polishes the thumb; reset and form participation remain native."
+  },
+  "combobox-field-input": {
+    "slug": "glass-combobox-field-input",
+    "export": "GlassComboboxFieldInput",
+    "verb": "Filter",
+    "description": "A glass results pane and a lit query edge distinguish editing from choosing a suggestion.",
+    "reference": "glass-select",
+    "response": "Opening or filtering the list reveals the material beneath options without moving the input or changing its active descendant."
+  },
+  "radio-group-field-input": {
+    "slug": "glass-radio-group-field-input",
+    "export": "GlassRadioGroupFieldInput",
+    "verb": "Choose",
+    "description": "The chosen radio field contains a glass core within its original selection mark.",
+    "reference": "glass-checkbox",
+    "response": "Selecting another option seats the core in that option; the native radio group and submitted value remain intact."
+  },
+  "file-upload-field-input": {
+    "slug": "glass-file-upload-field-input",
+    "export": "GlassFileUploadFieldInput",
+    "verb": "Drop",
+    "description": "The upload target’s image badge is set in glass, separate from the file input.",
+    "reference": "glass-card",
+    "response": "Dragging over the target brightens the badge; type validation, keyboard file selection and removal remain in the original field."
+  },
+  "date-field-input": {
+    "slug": "glass-date-field-input",
+    "export": "GlassDateFieldInput",
+    "verb": "Pick",
+    "description": "The calendar trigger and its open date panel share a beveled finish.",
+    "reference": "glass-select",
+    "response": "Opening the calendar lights the key and exposes a glass-backed calendar, without changing day navigation or the hidden form value."
+  },
+  "login-form": {
+    "slug": "glass-login-form",
+    "export": "GlassLoginForm",
+    "verb": "Sign in",
+    "description": "The login form and its submit key use separate glass surfaces.",
+    "reference": "glass-card",
+    "response": "A validation failure changes the panel finish; submitting lights the key without replacing the form, fields or live response."
+  },
+  "craft-signup-form": {
+    "slug": "glass-craft-signup-form",
+    "export": "GlassCraftSignupForm",
+    "verb": "Register",
+    "description": "The signup form and its submit key use separate glass surfaces.",
+    "reference": "glass-card",
+    "response": "A validation failure changes the panel finish; submitting lights the key without replacing the form, fields or live response."
+  },
+  "contact-form": {
+    "slug": "glass-contact-form",
+    "export": "GlassContactForm",
+    "verb": "Send",
+    "description": "The contact form and its submit key use separate glass surfaces.",
+    "reference": "glass-card",
+    "response": "A validation failure changes the panel finish; submitting lights the key without replacing the form, fields or live response."
+  },
+  "newsletter-form": {
+    "slug": "glass-newsletter-form",
+    "export": "GlassNewsletterForm",
+    "verb": "Subscribe",
+    "description": "The newsletter form and its submit key use separate glass surfaces.",
+    "reference": "glass-card",
+    "response": "A validation failure changes the panel finish; submitting lights the key without replacing the form, fields or live response."
+  },
+  "forgot-password-form": {
+    "slug": "glass-forgot-password-form",
+    "export": "GlassForgotPasswordForm",
+    "verb": "Reset",
+    "description": "The forgot password form and its submit key use separate glass surfaces.",
+    "reference": "glass-card",
+    "response": "A validation failure changes the panel finish; submitting lights the key without replacing the form, fields or live response."
+  },
+  "realistic-switch": {
+    "slug": "glass-realistic-switch",
+    "export": "GlassRealisticSwitch",
+    "verb": "Latch",
+    "description": "The raised power rocker carries a clear beveled cap inside its existing recessed socket.",
+    "reference": "glass-switch",
+    "response": "Pressing, releasing and latching move the physical key and its glass together; the original power glyph stays above the cap."
+  },
+  "duration-picker": {
+    "slug": "glass-duration-picker",
+    "export": "GlassDurationPicker",
+    "verb": "Set",
+    "description": "The segmented duration editor has a glass edit/commit key set beside its native number segments.",
+    "reference": "glass-button-group",
+    "response": "Entering edit mode brightens the key; confirming uses the original hour/minute fields and commit handler."
+  },
+  "password-field": {
+    "slug": "glass-password-field",
+    "export": "GlassPasswordField",
+    "verb": "Unveil",
+    "description": "A glass privacy key distinguishes the revealed and concealed states of the password field.",
+    "reference": "glass-action-button",
+    "response": "Toggling changes the finish and the actual input type; the key receives only a boolean, not the password."
+  },
+  "tag-input": {
+    "slug": "glass-tag-input",
+    "export": "GlassTagInput",
+    "verb": "Pick",
+    "description": "An active tag gets a glass face while its remove button and editable text remain separate.",
+    "reference": "glass-animated-badge",
+    "response": "Keyboard selection or pointing at a token highlights that tag; adding and removing follow the source’s own chip logic."
+  },
+  "file-dropzone": {
+    "slug": "glass-file-dropzone",
+    "export": "GlassFileDropzone",
+    "verb": "Receive",
+    "description": "A glass inset backs the original file drop area without covering its picker or file list.",
+    "reference": "glass-card",
+    "response": "Drag entry brightens the native drop surface; leaving or dropping releases it while validation/upload handlers stay in place."
+  },
+  "radio-group": {
+    "slug": "glass-radio-group",
+    "export": "GlassRadioGroup",
+    "verb": "Track",
+    "description": "A clear runner takes the place of a plain highlight behind the current radio option.",
+    "reference": "glass-tabs",
+    "response": "Choosing an option carries the same lens to the new row as the original measured highlight moves."
+  },
+  "date-picker": {
+    "slug": "glass-date-picker",
+    "export": "GlassDatePicker",
+    "verb": "Open",
+    "description": "A calendar key and a frosted dialog form a paired date selector.",
+    "reference": "glass-select",
+    "response": "Opening or closing the original picker lights its key; selected dates continue to use the source’s localized calendar and focus handling."
+  },
+  "time-picker": {
+    "slug": "glass-time-picker",
+    "export": "GlassTimePicker",
+    "verb": "Wind",
+    "description": "A glass clock crown opens a beveled list of times.",
+    "reference": "glass-select",
+    "response": "Opening the clock gives its crown a pulse. The selected option, keyboard movement and native change remain untouched."
+  },
+  "filter-toolbar": {
+    "slug": "glass-filter-toolbar",
+    "export": "GlassFilterToolbar",
+    "verb": "Filter",
+    "description": "A glass tally rail sits inside the toolbar’s changing frame.",
+    "reference": "glass-button-group",
+    "response": "Adding, clearing or removing persistent filters changes its count-driven material, independently of the popover and removal buttons."
+  },
+  "slider": {
+    "slug": "glass-slider",
+    "export": "GlassSlider",
+    "verb": "Track",
+    "description": "The slider’s selected span forms a glass reservoir between its original thumb positions.",
+    "reference": "glass-range-slider",
+    "response": "Dragging or using the keyboard changes the actual clipped fill, including two-thumb ranges, while its responsive readouts remain native."
+  },
+  "elastic-slider": {
+    "slug": "glass-elastic-slider",
+    "export": "GlassElasticSlider",
+    "verb": "Stretch",
+    "description": "A clear cap moves on the source slider’s elastic thumb.",
+    "reference": "glass-range-slider",
+    "response": "Dragging and releasing the spring stretch the cap in the same coordinate system as the accessible value."
+  },
+  "range-histogram-slider": {
+    "slug": "glass-range-histogram-slider",
+    "export": "GlassRangeHistogramSlider",
+    "verb": "Bound",
+    "description": "A glass window spans the selected range beneath the histogram.",
+    "reference": "glass-range-slider",
+    "response": "Dragging either bound or changing it with the keyboard contracts or extends the original clipped range fill."
+  },
+  "inline-edit": {
+    "slug": "glass-inline-edit",
+    "export": "GlassInlineEdit",
+    "verb": "Edit",
+    "description": "A small glass indicator shares the morphing frame of the inline editor.",
+    "reference": "glass-card",
+    "response": "Entering, saving, cancelling or failing validation changes the frame finish without changing focus or the commit callback."
+  },
+  "expanding-search": {
+    "slug": "glass-expanding-search",
+    "export": "GlassExpandingSearch",
+    "verb": "Expand",
+    "description": "A beveled search shell grows with the original measured search field.",
+    "reference": "glass-search",
+    "response": "Opening expands the lens with the field; Escape or selection collapses it while focus remains under source control."
+  },
+  "chip-group": {
+    "slug": "glass-chip-group",
+    "export": "GlassChipGroup",
+    "verb": "Count",
+    "description": "A liquid index under the chip group measures how many choices are selected.",
+    "reference": "glass-button-group",
+    "response": "Toggling chips changes the index length; expanding More, focus movement and wrap stay with the original group."
+  },
+  "password-strength": {
+    "slug": "glass-password-strength",
+    "export": "GlassPasswordStrength",
+    "verb": "Gauge",
+    "description": "A single glass cap tracks the leading filled segment of the original rules-based strength meter.",
+    "reference": "glass-range-slider",
+    "response": "Typing moves the glass cap to the new strength level; only the numeric score reaches the glass."
+  },
+  "signature-pad": {
+    "slug": "glass-signature-pad",
+    "export": "GlassSignaturePad",
+    "verb": "Ink",
+    "description": "The active ink choice on the signature toolbar has a glass seal.",
+    "reference": "glass-button-group",
+    "response": "Choosing an ink moves the seal between the native swatches, leaving strokes, undo, replay and export in the original pad."
+  },
+  "morph-select": {
+    "slug": "glass-morph-select",
+    "export": "GlassMorphSelect",
+    "verb": "Morph",
+    "description": "A continuous glass body follows the source’s morph from selected value to searchable list.",
+    "reference": "glass-select",
+    "response": "Opening, filtering and closing reshape the measured pane without replacing options or their focus/selection logic."
+  },
+  "scrub-input": {
+    "slug": "glass-scrub-input",
+    "export": "GlassScrubInput",
+    "verb": "Scrub",
+    "description": "A fitted lens lies inside the stretching numeric scrub handle.",
+    "reference": "glass-range-slider",
+    "response": "Dragging or changing modifiers stretches the original shell and its lens; typed expressions and commit callbacks remain unchanged."
+  },
+  "money-input": {
+    "slug": "glass-money-input",
+    "export": "GlassMoneyInput",
+    "verb": "Price",
+    "description": "A glass amount bed holds the source currency formatter, with a matching beveled currency menu.",
+    "reference": "glass-range-slider",
+    "response": "Focus and validation change the bed’s finish, and opening the original currency switcher reveals its pane without sampling entered amounts."
+  },
+  "shortcut-recorder": {
+    "slug": "glass-shortcut-recorder",
+    "export": "GlassShortcutRecorder",
+    "verb": "Record",
+    "description": "A glass capture light runs along the keyboard shortcut recorder.",
+    "reference": "glass-button-group",
+    "response": "Starting capture activates the light; saving or cancelling the chord cools it, without handling or storing raw keys in the material."
+  },
+  "mention-input": {
+    "slug": "glass-mention-input",
+    "export": "GlassMentionInput",
+    "verb": "Mention",
+    "description": "The editor and its people/channel suggestions have separate, readable glass surfaces.",
+    "reference": "glass-search",
+    "response": "Focus lights the writing well; an open mention list grows a beveled suggestion panel without moving the real textarea or caret."
+  },
+  "rich-text-editor": {
+    "slug": "glass-rich-text-editor",
+    "export": "GlassRichTextEditor",
+    "verb": "Format",
+    "description": "Glass tools sit outside the editable document: the formatting tray and slash-command menu each have a material surface.",
+    "reference": "glass-menu",
+    "response": "Selecting text or opening slash commands reveals the appropriate tray; text selection, formatting history and editable HTML stay owned by the editor."
+  },
+  "billing-toggle": {
+    "slug": "glass-billing-toggle",
+    "export": "GlassBillingToggle",
+    "verb": "Bill",
+    "description": "A polished carriage follows the selected billing period.",
+    "reference": "glass-tabs",
+    "response": "Selecting another interval moves the source’s measured carriage and its glass together; the price component and option buttons retain their APIs."
+  },
+  "radio-cards": {
+    "slug": "glass-radio-cards",
+    "export": "GlassRadioCards",
+    "verb": "Choose",
+    "description": "The selected card seats a glass bead inside the existing radio indicator.",
+    "reference": "glass-card",
+    "response": "Selecting a card with the keyboard or pointer moves the bead without altering the source’s roving focus or submitted value."
+  },
+  "ios-search-bar": {
+    "slug": "glass-ios-search-bar",
+    "export": "GlassIosSearchBar",
+    "verb": "Expand",
+    "description": "The iOS search bar brings up a glass edge as its field expands.",
+    "reference": "glass-search",
+    "response": "Focus expands the width and lights the edge; clear, submit and blur continue using the original native input."
+  },
+  "liquid-toggle": {
+    "slug": "glass-liquid-toggle",
+    "export": "GlassLiquidToggle",
+    "verb": "Flow",
+    "description": "The original SVG blob now moves across a recessed glass track.",
+    "reference": "glass-switch",
+    "response": "Selecting On or Off changes the track’s optical finish while the fluid path and accessible switch retain their existing behavior."
+  },
+  "lock-input": {
+    "slug": "glass-lock-input",
+    "export": "GlassLockInput",
+    "verb": "Secure",
+    "description": "A glass lock cylinder sits inside the existing left accessory well.",
+    "reference": "glass-search",
+    "response": "Validation changes the cylinder’s finish; the component’s original focus glow, typing, label and forwarded input ref remain native."
+  },
+  "torque-dial": {
+    "slug": "glass-torque-dial",
+    "export": "GlassTorqueDial",
+    "verb": "Turn",
+    "description": "The dial’s rotating index is a narrow glass marker set into its real knob.",
+    "reference": "glass-range-slider",
+    "response": "Dragging changes the index finish while the original value sets its angle; keyboard and scroll remain native."
+  },
+  "input-otp": {
+    "slug": "glass-input-otp",
+    "export": "GlassInputOtp",
+    "verb": "Enter",
+    "description": "A glass inlay inside each composed OTP slot distinguishes current, empty and filled positions.",
+    "reference": "glass-button-group",
+    "response": "Typing, deleting or pasting moves the active inlay through the original OTP slots. Its material state never includes the entered digit."
+  },
+  "file-input": {
+    "slug": "glass-file-input",
+    "export": "GlassFileInput",
+    "verb": "Receive",
+    "description": "The file selector has a glass status rail within its original drop tray.",
+    "reference": "glass-card",
+    "response": "Choosing or dropping a file lights the rail while its callback runs, settles green on success and shows a separate error finish on rejection."
+  },
+  "input-group": {
+    "slug": "glass-input-group",
+    "verb": "Join",
+    "description": "The native input and its affixes share one glass body.",
+    "reference": "glass-button-group",
+    "response": "Moving focus between the editor and addons keeps the group lit; leaving it releases the material.",
+    "export": "GlassInputGroup"
+  },
+  "field": {
+    "slug": "glass-field",
+    "verb": "Guide",
+    "description": "A glass rule marks focus or validation below the source field group.",
+    "reference": "glass-search",
+    "response": "Moving focus among its controls keeps the rule active. Setting aria-invalid changes its finish without replacing a label or error message.",
+    "export": "GlassField"
+  },
+  "label": {
+    "slug": "glass-label",
+    "verb": "Point",
+    "description": "A small glass tab marks a real label without covering its text.",
+    "reference": "glass-action-button",
+    "response": "Pressing the label elongates the tab; native label activation still focuses the linked form control.",
+    "export": "GlassLabel"
+  },
+  "toggle": {
+    "slug": "glass-toggle",
+    "verb": "Latch",
+    "description": "A small glass detent shows the pressed state of the native toggle.",
+    "reference": "glass-switch",
+    "response": "Toggling with a pointer, Space or Enter changes the detent with the controlled or uncontrolled pressed state.",
+    "export": "GlassToggle"
+  }
+}

@@ -50,6 +50,8 @@ const SKILL_COPY_ITEMS = [
   "components",
   "lib",
   "references",
+  "registry",
+  "skills",
   "scripts",
 ];
 
@@ -515,16 +517,16 @@ export async function runInstaller(args = [], options = {}) {
     }
   }
 
-  let componentCount = 636;
+  let componentCount;
   try {
-    componentCount = Object.keys(JSON.parse(readFileSync(join(SKILL_ROOT, "catalog.json"), "utf8")).components || {}).length || 636;
+    componentCount = Object.keys(JSON.parse(readFileSync(join(SKILL_ROOT, "catalog.json"), "utf8")).components || {}).length;
   } catch {}
 
   console.log();
   console.log(c("bold", "  🎉 Done! Motion UI is installed and configured."));
   console.log();
   console.log(c("dim", "  • Auto-update check is enabled on skill activation."));
-  console.log(c("dim", `  • ${componentCount} animated components and 6 style presets ready.`));
+  if (componentCount) console.log(c("dim", `  • ${componentCount} animated components and 6 style presets ready.`));
   console.log(c("dim", "  • Run manually anytime: npx motion-ui-skill update"));
   console.log();
   console.log(c("cyan", "  Just ask your agent:") + c("bold", ' "Build an animated card using motion-ui"'));

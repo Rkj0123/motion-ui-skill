@@ -7,6 +7,7 @@ import styles from "./range-histogram-slider.module.css";
 
 export interface RangeHistogramSliderProps {
   /** Visible label. The thumbs are named from it unless `thumbLabels` says otherwise. */
+  renderRangeFill?: (state: string) => React.ReactNode;
   label: string;
   /** The raw values the histogram counts, such as every listing's price. */
   data: number[];
@@ -63,7 +64,7 @@ export function histogram(data: number[], min: number, max: number, bins: number
  * press anywhere on the histogram or track springs the nearest thumb there. Arrows step, Shift+arrows and PageUp or PageDown move one
  * bar, and Home or End go to a thumb's limit.
  */
-export function RangeHistogramSlider({ label, data, value, defaultValue, onValueChange, onValueCommit, min: minProp, max: maxProp, step: stepProp = 1, bins = 32, snapToBins = true, minStepsBetweenThumbs = 1, format, thumbLabels, name, disabled, className }: RangeHistogramSliderProps) {
+export function RangeHistogramSlider({ renderRangeFill, label, data, value, defaultValue, onValueChange, onValueCommit, min: minProp, max: maxProp, step: stepProp = 1, bins = 32, snapToBins = true, minStepsBetweenThumbs = 1, format, thumbLabels, name, disabled, className }: RangeHistogramSliderProps) {
   const reduced = useReducedMotion() ?? false;
   const labelId = useId();
   const step = stepProp > 0 ? stepProp : 1;
@@ -258,7 +259,7 @@ export function RangeHistogramSlider({ label, data, value, defaultValue, onValue
         <motion.div className={`${styles.bars} ${styles.lit}`} style={{ clipPath }}>{bars}</motion.div>
       </div>
       <div className={styles.row}>
-        <div ref={trackRef} className={styles.track}><motion.div className={styles.fill} style={{ clipPath }} /></div>
+        <div ref={trackRef} className={styles.track}><motion.div className={styles.fill} style={{ clipPath }} >{renderRangeFill?.(values.join(":"))}</motion.div></div>
         <div ref={thumbsRef} className={styles.thumbs}>
           {values.map((item, index) => <Thumb key={index} index={index} shown={thumbs[index]!.shown} value={item} text={formatValue(item)} low={lowOf(index, values)} high={highOf(index, values)} label={names[index]!}
             active={lastActive === index} lifted={dragging === index} disabled={disabled} reduced={reduced} onKeyDown={event => onKeyDown(index, event)} />)}

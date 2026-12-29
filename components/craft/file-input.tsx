@@ -427,6 +427,7 @@ const Success = ({ files, onRemove }: SuccessProps) => {
 };
 
 interface FileInputProps {
+  renderFileState?: (state: "idle" | "loading" | "success" | "error") => React.ReactNode;
   accept?: string; // e.g. 'image/png, image/jpeg, application/pdf
   maxSizeInMB?: number;
   onFileChange?: (files: FileList) => void | Promise<void>;
@@ -434,6 +435,7 @@ interface FileInputProps {
 }
 
 const FileInput = ({
+  renderFileState,
   accept = 'image/png, image/jpeg, application/pdf',
   maxSizeInMB = 10,
   onFileChange,
@@ -546,7 +548,7 @@ const FileInput = ({
           {state === 'success' && files && <Success files={files} onRemove={handleRemove} />}
         </motion.div>
       </AnimatePresence>
-    </div>
+    {renderFileState?.(error ? "error" : state)}</div>
   );
 };
 

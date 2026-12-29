@@ -27,6 +27,8 @@ export type ComboboxFieldOption = Readonly<{
 
 export type ComboboxFieldInputProps = Readonly<
   {
+    renderQueryEdge?: (state: boolean) => React.ReactNode;
+    renderMenuSurface?: (state: boolean) => React.ReactNode;
     label?: string;
     hint?: string;
     error?: boolean;
@@ -87,6 +89,8 @@ export const ComboboxFieldInput = forwardRef<
   ComboboxFieldInputProps
 >(function ComboboxFieldInput(
   {
+    renderQueryEdge,
+    renderMenuSurface,
     className,
     containerClassName,
     id,
@@ -382,7 +386,7 @@ export const ComboboxFieldInput = forwardRef<
             className,
           )}
           {...props}
-        />
+        />{renderQueryEdge?.(open)}
 
         <ChevronDown
           size={16}
@@ -401,7 +405,7 @@ export const ComboboxFieldInput = forwardRef<
           role="listbox"
           aria-label={label}
           className="absolute z-20 mt-1.5 max-h-56 w-full overflow-auto rounded-lg border border-neutral-200 bg-white py-1 shadow-sm"
-        >
+        >{renderMenuSurface?.(open)}
           {filtered.length === 0 ? (
             <li className="px-3.5 py-2 text-sm text-neutral-400">
               {emptyMessage}

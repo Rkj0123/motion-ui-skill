@@ -8,6 +8,7 @@ import { motionTransitions } from "@/lib/motion-tokens";
 
 export interface IOSSearchBarProps {
   /** Current search input value. */
+  renderSearchEdge?: (state: boolean) => React.ReactNode;
   value: string;
   /** Text change handler. */
   onChange: (value: string) => void;
@@ -30,6 +31,7 @@ export interface IOSSearchBarProps {
 }
 
 export const IOSSearchBar: React.FC<IOSSearchBarProps> = ({
+  renderSearchEdge,
   value,
   onChange,
   onSubmit,
@@ -97,7 +99,7 @@ export const IOSSearchBar: React.FC<IOSSearchBarProps> = ({
           placeholder={placeholder}
           aria-label={placeholder}
           className="w-full bg-transparent text-[16px] text-[#FAFAFA] placeholder-[#6B6B6B] focus:outline-none focus:ring-0 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:hidden [&::-webkit-search-results-button]:hidden [&::-webkit-search-results-decoration]:hidden disabled:opacity-40 disabled:cursor-not-allowed"
-        />
+        />{renderSearchEdge?.(isFocused)}
 
         {/* Clear Button */}
         <AnimatePresence>

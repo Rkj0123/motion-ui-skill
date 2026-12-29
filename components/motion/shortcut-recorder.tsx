@@ -199,6 +199,7 @@ export function ShortcutKeys({ shortcut, platform: platformProp, pressed, size =
 export interface ShortcutBinding { shortcut: string; label: string }
 
 export interface ShortcutRecorderProps {
+  renderCaptureRail?: (state: boolean) => React.ReactNode;
   label: string;
   hideLabel?: boolean;
   value?: string | null;
@@ -242,6 +243,7 @@ const chipFade: Variants = { enter: { opacity: 0 }, rest: { opacity: 1, scale: 1
  * Escape cancels, Backspace clears, and the reset button restores the default. Caps follow the platform: ⌘ on a Mac, Ctrl elsewhere.
  */
 export function ShortcutRecorder({
+  renderCaptureRail,
   label, hideLabel = false, value, defaultValue = null, onValueChange, resetValue, bindings = [], warnReserved = true, requireModifier = true,
   platform: platformProp, placeholder = "Record shortcut", description, disabled = false, id, className,
 }: ShortcutRecorderProps) {
@@ -361,7 +363,7 @@ export function ShortcutRecorder({
   return <div className={[styles.field, className].filter(Boolean).join(" ")} data-disabled={disabled || undefined}>
     <span id={labelId} className={hideLabel ? styles.srOnly : styles.label}>{label}</span>
     <div className={styles.control} data-state={state}>
-      <button ref={buttonRef} id={buttonId} type="button" className={styles.recorder} disabled={disabled} aria-labelledby={`${labelId} ${buttonId}`} aria-describedby={message ? messageId : undefined}
+      <button ref={buttonRef} id={buttonId} type="button" className={[styles.recorder, renderCaptureRail && "relative isolate"].filter(Boolean).join(" ")} disabled={disabled} aria-labelledby={`${labelId} ${buttonId}`} aria-describedby={message ? messageId : undefined}
         aria-pressed={recording}
         onClick={event => { if (recording) { if (event.detail !== 0) { stop(); setAnnouncement("Recording canceled"); } return; } start(); }}
         onKeyDown={onKeyDown} onKeyUp={onKeyUp} onBlur={() => { if (recording) { stop(); setNudge(null); } }}>
@@ -380,7 +382,7 @@ export function ShortcutRecorder({
             </motion.span>}
           </AnimatePresence>
         </span>
-      </button>
+      {renderCaptureRail?.(recording)}</button>
 
       <span className={styles.actions}>
         <AnimatePresence initial={false}>

@@ -83,7 +83,7 @@ try {
   assert.ok(!existsSync(join(targetSkill, "node_modules")), "node_modules must not be copied");
 
   // Installed skills must retain their offline design data and validation tools.
-  for (const relative of ["data/styles.csv", "prompts/install-motion-ui.md", "evals/catalog_eval.py", "test/test_installer.mjs", "README.md"]) {
+  for (const relative of ["skills/liquid-glass-author/SKILL.md", "skills/liquid-glass-author/references/collection.md", "data/styles.csv", "prompts/install-motion-ui.md", "evals/catalog_eval.py", "test/test_installer.mjs", "README.md"]) {
     assert.ok(existsSync(join(targetSkill, relative)), `Missing installed package file: ${relative}`);
   }
   execFileSync("python3", [join(targetSkill, "scripts/verify_skill.py")], { stdio: "pipe" });

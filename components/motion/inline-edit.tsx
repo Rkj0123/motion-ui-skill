@@ -16,6 +16,7 @@ import styles from "./inline-edit.module.css";
  */
 export interface InlineEditProps {
   /** The saved value. A new value from outside replaces the text while it is not being edited. */
+  renderEditRail?: (state: "invalid" | "editing" | "idle") => React.ReactNode;
   value: string;
   /** Persists the new value. Return a promise to show the saving state, and reject it to roll back. */
   onSave: (next: string) => void | Promise<unknown>;
@@ -103,7 +104,7 @@ type CaretDocument = Document & {
   caretRangeFromPoint?: (x: number, y: number) => Range | null;
 };
 
-export function InlineEdit({ value, onSave, label, validate, placeholder = "", multiline = false, variant = "title", as: Tag = "span", className }: InlineEditProps) {
+export function InlineEdit({ renderEditRail, value, onSave, label, validate, placeholder = "", multiline = false, variant = "title", as: Tag = "span", className }: InlineEditProps) {
   const reduced = useReduced();
   const ids = useId();
   const displayHintId = `${ids}-display`, editHintId = `${ids}-edit`, messageId = `${ids}-message`;
@@ -347,7 +348,7 @@ export function InlineEdit({ value, onSave, label, validate, placeholder = "", m
               </motion.span>
             </AnimatePresence>
           </span>
-        </motion.span>
+        {renderEditRail?.(error || failed ? "invalid" : editing ? "editing" : "idle")}</motion.span>
       </motion.span>
     </Tag>
     <Reveal id={messageId} message={message} reduced={reduced} />

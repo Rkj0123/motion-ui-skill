@@ -27,6 +27,7 @@ export interface RadioCardOption {
  * arrow keys move and select, and a hidden input carries the value in forms.
  */
 export interface RadioCardsProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
+  renderCardMark?: (state: boolean) => React.ReactNode;
   options: RadioCardOption[];
   value?: string | null;
   defaultValue?: string | null;
@@ -56,6 +57,7 @@ function useReducedFlag() {
 }
 
 export const RadioCards = forwardRef<HTMLDivElement, RadioCardsProps>(function RadioCards({
+  renderCardMark,
   options, value, defaultValue = null, onValueChange, layout = "grid", minColumnWidth = 180, name, required, disabled = false, className, style, ...rest
 }, forwardedRef) {
   const reduced = useReducedFlag();
@@ -134,7 +136,7 @@ export const RadioCards = forwardRef<HTMLDivElement, RadioCardsProps>(function R
         aria-labelledby={labelId} aria-describedby={description ? descriptionId : undefined} tabIndex={index === tabStop ? 0 : -1}
         data-checked={checked || undefined} onClick={() => { if (!off) select(option.value); }} onKeyDown={event => onKeyDown(event, index)}>
         <span className={styles.indicator} aria-hidden="true">
-          <motion.span className={styles.indicatorDot} initial={false} animate={{ scale: checked ? 1 : 0 }} transition={reduced ? { duration: 0 } : motionTokens.spring.snappy} />
+          <motion.span className={styles.indicatorDot} initial={false} animate={{ scale: checked ? 1 : 0 }} transition={reduced ? { duration: 0 } : motionTokens.spring.snappy} >{renderCardMark?.(checked)}</motion.span>
         </span>
         <span className={styles.body}>
           <span id={labelId} className={styles.label}>

@@ -349,10 +349,12 @@ export function AdaptiveStepperDecrement(props: AdaptiveStepperActionProps) {
 
 export interface AdaptiveStepperValueProps
   extends Omit<HTMLMotionProps<"output">, "children"> {
+  renderRegister?: (state: number) => React.ReactNode;
   children?: ReactNode | ((value: number) => ReactNode);
 }
 
 export function AdaptiveStepperValue({
+  renderRegister,
   children,
   className,
   style,
@@ -390,11 +392,11 @@ export function AdaptiveStepperValue({
         aria-live="polite"
         aria-atomic="true"
         style={style}
-        className={cn(
+        className={[cn(
           "flex size-full min-w-0 items-center justify-center overflow-hidden rounded-full border border-transparent bg-transparent bg-clip-padding px-4 text-lg font-semibold tabular-nums text-foreground",
           className,
-        )}
-      >
+        ), renderRegister && "relative isolate"].filter(Boolean).join(" ")}
+      >{renderRegister?.(context.value)}
         <span className="sr-only">{context.valueText}</span>
         <span
           aria-hidden="true"

@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 export type WheelPickerOption = string | { label: string; value: string };
 
 export interface WheelPickerProps {
+  renderSelectionBand?: (state: number) => React.ReactNode;
   options: WheelPickerOption[];
   value?: string;
   defaultValue?: string;
@@ -63,6 +64,7 @@ function optionLabel(option: WheelPickerOption) {
 }
 
 export function WheelPicker({
+  renderSelectionBand,
   options,
   value,
   defaultValue,
@@ -498,7 +500,7 @@ export function WheelPicker({
         <div
           className="pointer-events-none absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 border-border border-y bg-foreground/[0.04]"
           style={{ height: itemHeight }}
-        />
+        >{renderSelectionBand?.(indexOf(currentValue))}</div>
         <ul
           className={cn(
             "h-full snap-y snap-mandatory overflow-y-auto scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
@@ -604,7 +606,7 @@ export function WheelPicker({
             </li>
           ))}
         </ul>
-      </div>
+      {renderSelectionBand?.(indexOf(currentValue))}</div>
     </div>
   );
 }

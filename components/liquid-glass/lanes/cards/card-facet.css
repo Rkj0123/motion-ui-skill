@@ -1,0 +1,85 @@
+@property --motion-ui-card-pigment {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #9fa9b5;
+}
+
+@layer base.glass {
+:where([data-card-optic]) {
+  position: relative;
+  isolation: isolate;
+}
+
+:where([data-card-optic="seal"], [data-card-optic="rail"]) {
+  border-radius: .65rem;
+}
+}
+
+[data-card-facet] {
+  --motion-ui-card-pigment: #9fa9b5;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  pointer-events: none;
+  border-radius: inherit;
+  background-color: color-mix(in srgb, var(--motion-ui-card-pigment) 17%, transparent);
+  box-shadow: inset 0 1px 1px #fff9, inset 0 -1px 2px #293c5645;
+  transition: --motion-ui-card-pigment .24s ease, box-shadow .24s ease;
+}
+[data-card-pigment="ice"] { --motion-ui-card-pigment: #91c9ec; }
+[data-card-pigment="tide"] { --motion-ui-card-pigment: #38bda2; }
+[data-card-pigment="iris"] { --motion-ui-card-pigment: #a58be0; }
+[data-card-pigment="amber"] { --motion-ui-card-pigment: #ffc16c; }
+[data-card-pigment="rose"] { --motion-ui-card-pigment: #ee8499; }
+
+[data-card-facet="seal"] {
+  background-color: color-mix(in srgb, var(--motion-ui-card-pigment) 22%, transparent);
+}
+[data-card-facet="rail"] {
+  background-color: color-mix(in srgb, var(--motion-ui-card-pigment) 13%, transparent);
+  box-shadow: inset 0 1px 1px #fff9, inset 2px 0 1px #fff5, inset 0 -1px 2px #132c3947;
+}
+[data-card-facet="rim"] {
+  z-index: 1;
+  padding: 2px;
+  background: conic-gradient(from 26deg, #fff9, #fff0 17%, color-mix(in srgb,var(--motion-ui-card-pigment) 45%, transparent) 44%, #fff0 66%, #fffc 89%, #fff9);
+  box-shadow: none;
+  backdrop-filter: blur(1.5px) saturate(1.35);
+  -webkit-backdrop-filter: blur(1.5px) saturate(1.35);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: .78;
+  transition: --motion-ui-card-pigment .24s ease, opacity .24s ease, padding .28s cubic-bezier(.16,1,.3,1);
+}
+:where([data-card-optic="rim"]):focus-visible > [data-card-facet],
+:where([data-card-optic="rim"])[aria-pressed="true"] > [data-card-facet] {
+  opacity: 1;
+  padding: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-card-facet] { transition: none; }
+}
+
+/* Slotted items forward the optical treatment to their original single child. */
+[data-card-edge] {
+  box-shadow: inset 0 1px 1px #fff9, inset 0 -1px 2px #293c5645;
+  background-color: color-mix(in srgb, #91c9ec 11%, transparent);
+}
+[data-card-edge="iris"] {
+  background-color: color-mix(in srgb, #a58be0 16%, transparent);
+}
+[data-card-edge="mist"] {
+  background-color: color-mix(in srgb, #9fa9b5 9%, transparent);
+}
+
+[data-date-facet] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: #183c55;
+  box-shadow: inset 0 1px 1px #deedffd0, inset 0 -1px 3px #060d1f9c;
+}
+[data-date-facet="tide"] { background: #154338; }

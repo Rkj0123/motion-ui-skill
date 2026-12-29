@@ -1,0 +1,52 @@
+.facet {
+  position:absolute; inset:0; pointer-events:none; z-index:-1;
+  display:block; box-sizing:border-box; border-radius:inherit;
+  border:1px solid color-mix(in srgb,currentColor 20%,transparent);
+  background:color-mix(in srgb,var(--surface,Canvas) 54%,transparent);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.6),inset 0 -1px 2px rgb(30 45 59/.13);
+}
+.facet[data-cut="seal"] { border-radius:inherit; }
+.facet[data-cut="gauge"] { inset:-.06em -.14em; border-radius:.24em; }
+.facet[data-cut="rail"] { inset:auto 0 -.05em; height:.25em; border-radius:99px; }
+.facet[data-cut="edge"] { inset:0 auto 0 -.04em; width:.19em; border-radius:99px; }
+.facet[data-cut="hinge"] { inset:calc(50% - 1px) 0 auto; height:.13em; min-height:2px; border-radius:4px; }
+.facet[data-cut="floor"] { inset:auto 0 0; height:8%; min-height:8px; border-radius:2px 2px 12px 12px; }
+.facet[data-cut="focus"] { inset:0; border-radius:inherit; }
+.facet[data-cut="strip"] { inset:auto 0 0; height:.45em; border-radius:.15em; }
+ .facet[data-ink-facet="fabric-loupe"] { z-index:1; inset:auto 8% 9% auto; width:clamp(25px,29%,46px); aspect-ratio:1; height:auto; border-radius:50%; }
+@media (prefers-reduced-motion:reduce) { @layer base.glass {
+:where([data-motion-ink-site]) :global(.flip-char), :where([data-motion-ink-site]) :global(.flip-char)::before, :where([data-motion-ink-site]) :global(.flip-char)::after { animation:none !important; transform:none !important; }
+} }
+.facet[data-engaged="true"] { border-color:color-mix(in srgb,currentColor 53%,transparent); }
+@media (forced-colors:active) { .facet { background:transparent; border-color:CanvasText; box-shadow:none; } }
+@layer base.glass {
+:where([data-motion-ink-site]) { isolation:isolate; }
+}
+@layer base.glass {
+:where([data-motion-ink-site="relative"]) { position:relative; }
+}
+@media (hover:hover) and (pointer:fine) {
+  @layer base.glass {
+:where([data-motion-ink-site]):hover > .facet { border-color:color-mix(in srgb,currentColor 36%, transparent); }
+}
+}
+@media (prefers-reduced-motion:reduce) {
+  @layer base.glass {
+:where([data-motion-ink-site]) > .facet { animation:none; transition:none; }
+}
+}
+
+@keyframes sort-flip { 0% { transform:rotateX(0); } 45%,100% { transform:rotateX(-360deg); } }
+.flip :global(.flip-char) {
+  transform-origin:center;
+  animation:sort-flip var(--flip-duration,2.2s) cubic-bezier(.65,0,.35,1) var(--flip-delay,0s) var(--flip-iteration,infinite);
+}
+@media (prefers-reduced-motion:reduce) { .flip :global(.flip-char) { animation:none; } }
+
+/* Real print-register marks in the sample plane, not a stripe painted onto the glass. */
+.registrationLine {
+  position:absolute; z-index:-1; pointer-events:none; top:3px; bottom:3px;
+  width:1px; background:#338b92; opacity:.65;
+}
+.registrationLine[data-line="cyan"] { left:clamp(16px,7%,33px); }
+.registrationLine[data-line="ochre"] { left:clamp(55px,21%,92px); background:#ad7143; }

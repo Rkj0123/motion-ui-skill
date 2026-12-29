@@ -29,6 +29,7 @@ export type DurationPickerProps = Omit<
     React.ComponentProps<'div'>,
     'onChange' | 'defaultValue' | 'onDrag' | 'onDragStart' | 'onDragEnd' | 'onAnimationStart' | 'onAnimationEnd'
 > & {
+    renderEditKey?: (state: boolean, content: React.ReactNode) => React.ReactNode;
     value?: DurationValue
     defaultValue?: DurationValue
     onChange?: (value: DurationValue) => void
@@ -157,6 +158,7 @@ const DurationField = ({ value, onValueChange, max, isEditing, shouldReduceMotio
 const clampField = (raw: number, max: number) => Math.min(max, Math.max(0, Math.trunc(raw) || 0))
 
 function DurationPicker({
+    renderEditKey = (_state, content) => content,
     value,
     defaultValue,
     onChange,
@@ -271,12 +273,10 @@ function DurationPicker({
                     disabled={disabled}
                     aria-label={isEditing ? 'Save duration' : 'Edit duration'}
                     className='w-12 h-12 bg-[#F4F4F9] dark:bg-[#262626] flex justify-center items-center active:scale-90 transition-transform disabled:active:scale-100'
-                >
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
+                >{renderEditKey(isEditing, <><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
                         <motion.path fill="#868593" stroke="#868593" strokeWidth={0} strokeLinejoin="round" strokeLinecap="round" style={{ strokeWidth: iconStrokeWidth, strokeOpacity: iconStrokeOpacity }} d={iconPath} />
                         <motion.path d="M14 6L18 10" fill="none" strokeWidth={1.5} strokeLinecap="round" className="stroke-[#F4F4F9] dark:stroke-[#262626]" style={{ opacity: iconDashOpacity }} />
-                    </svg>
-                </button>
+                    </svg></>)}</button>
             </SquircleSegment>
         </motion.div>
     )

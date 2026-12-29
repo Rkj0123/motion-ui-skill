@@ -37,12 +37,13 @@ function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function InputOTPSlot({
+  renderSlotEdge,
   index,
   className,
   ...props
 }: React.ComponentProps<"div"> & {
   index: number
-}) {
+} & { renderSlotEdge?: (state: "active" | "filled" | "empty") => React.ReactNode; }) {
   const inputOTPContext = React.useContext(OTPInputContext)
   const { char, hasFakeCaret, isActive } = inputOTPContext?.slots[index] ?? {}
 
@@ -62,7 +63,7 @@ function InputOTPSlot({
           <div className="animate-caret-blink bg-foreground h-4 w-px duration-1000" />
         </div>
       )}
-    </div>
+    {renderSlotEdge?.(isActive ? "active" : char ? "filled" : "empty")}</div>
   )
 }
 

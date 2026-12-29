@@ -26,6 +26,8 @@ export type SelectFieldOption = Readonly<{
 
 export type SelectFieldInputProps = Readonly<
   {
+    renderChevron?: (state: boolean, content: React.ReactNode) => React.ReactNode;
+    renderListSurface?: (state: boolean) => React.ReactNode;
     label?: string;
     hint?: string;
     error?: boolean;
@@ -85,6 +87,8 @@ export const SelectFieldInput = forwardRef<
   SelectFieldInputProps
 >(function SelectFieldInput(
   {
+    renderChevron = (_state, content) => content,
+    renderListSurface,
     className,
     containerClassName,
     id,
@@ -340,7 +344,7 @@ export const SelectFieldInput = forwardRef<
         {...props}
       >
         <span className="truncate">{selectedOption?.label ?? placeholder}</span>
-        <ChevronDown
+        {renderChevron(open, <ChevronDown
           size={16}
           strokeWidth={2}
           aria-hidden
@@ -348,7 +352,7 @@ export const SelectFieldInput = forwardRef<
             "shrink-0 text-neutral-400 transition-transform duration-200",
             open && "rotate-180",
           )}
-        />
+        />)}
       </button>
 
       {open ? (
@@ -357,7 +361,7 @@ export const SelectFieldInput = forwardRef<
           role="listbox"
           aria-label={label}
           className="absolute z-20 mt-1.5 max-h-56 w-full overflow-auto rounded-lg border border-neutral-200 bg-white py-1 shadow-sm"
-        >
+        >{renderListSurface?.(open)}
           {options.map((option, index) => {
             const isSelected = option.value === current;
             const isHighlighted = index === highlighted;

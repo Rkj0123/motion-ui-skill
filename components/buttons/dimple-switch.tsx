@@ -13,6 +13,7 @@ const DIMPLE_MARK_COUNT = 12;
 
 export type DimpleSwitchProps = Readonly<
   {
+    renderKnob?: (state: boolean) => React.ReactNode;
     checked?: boolean;
     defaultChecked?: boolean;
     onCheckedChange?: (checked: boolean) => void;
@@ -38,6 +39,7 @@ const DIMPLE_MARK_GRADIENT =
 export const DimpleSwitch = forwardRef<HTMLInputElement, DimpleSwitchProps>(
   (
     {
+      renderKnob,
       className,
       checked,
       defaultChecked = false,
@@ -90,7 +92,7 @@ export const DimpleSwitch = forwardRef<HTMLInputElement, DimpleSwitchProps>(
           data-layer="dimple-track"
           className={DIMPLE_TRACK}
         >
-          <span data-layer="dimple-knob" className={DIMPLE_KNOB}>
+          <span data-layer="dimple-knob" className={DIMPLE_KNOB}>{renderKnob?.(isOn)}
             <span
               data-layer="dimple-knob-grid"
               className="absolute grid grid-cols-3 gap-0.5"

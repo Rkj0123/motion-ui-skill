@@ -17,6 +17,8 @@ export interface MoneyInputDetails {
 }
 
 export interface MoneyInputProps {
+  renderAmountWell?: (state: "invalid" | "active" | "idle") => React.ReactNode;
+  renderCurrencyPane?: (state: boolean) => React.ReactNode;
   label: string;
   hideLabel?: boolean;
   /** Amount in minor units (cents for USD, yen for JPY). `null` is empty. */
@@ -211,6 +213,8 @@ function positionAfter(text: string, count: number, decimal: string) {
  * and arrow keys roll the digits. The value comes out in minor units, so $12.50 is 1250.
  */
 export const MoneyInput = forwardRef<HTMLInputElement, MoneyInputProps>(function MoneyInput({
+  renderAmountWell,
+  renderCurrencyPane,
   label, hideLabel = false, value, defaultValue = null, onValueChange, currency: currencyProp, defaultCurrency = "USD", onCurrencyChange,
   currencies = ["USD", "EUR", "GBP", "JPY", "CAD", "AUD", "CHF", "INR"], min, max, quickAdd = [10, 50, 100], step: stepProp, locale = "en-US",
   description, error, disabled = false, name, id, className, onBlur,
@@ -481,7 +485,7 @@ export const MoneyInput = forwardRef<HTMLInputElement, MoneyInputProps>(function
   return <div className={[styles.field, className].filter(Boolean).join(" ")} data-disabled={disabled || undefined}>
     <label htmlFor={inputId} className={hideLabel ? styles.srOnly : styles.label}>{label}</label>
 
-    <div className={styles.control} data-invalid={invalid || undefined} data-focused={focused || undefined}>
+    <div className={[styles.control, renderAmountWell && "relative isolate"].filter(Boolean).join(" ")} data-invalid={invalid || undefined} data-focused={focused || undefined}>{renderAmountWell?.(invalid ? "invalid" : focused ? "active" : "idle")}
       <div ref={wrapRef} className={styles.amountWrap} onMouseDown={event => { if (event.target !== inputRef.current) event.preventDefault(); }}
         onClick={event => { if (!disabled && event.target !== inputRef.current) { const input = inputRef.current; input?.focus(); input?.setSelectionRange(input.value.length, input.value.length); } }}>
         <motion.div ref={groupRef} className={styles.group} style={{ scale, x: bumpX }}>
@@ -511,7 +515,7 @@ export const MoneyInput = forwardRef<HTMLInputElement, MoneyInputProps>(function
           {menuOpen && <motion.div key="menu" className={styles.menu}
             initial={reduced ? { opacity: 0 } : { opacity: 0, scale: .96, y: -4, filter: `blur(${blur.subtle}px)` }} animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
             exit={reduced ? { opacity: 0, transition: { duration: duration.instant } } : { opacity: 0, scale: .97, y: -2, filter: `blur(${blur.subtle}px)`, transition: { duration: duration.instant, ease: standardEase } }}
-            transition={reduced ? { duration: duration.instant } : { ...spring.snappy, opacity: { duration: duration.fast, ease: enterEase }, filter: { duration: duration.fast, ease: enterEase } }}>
+            transition={reduced ? { duration: duration.instant } : { ...spring.snappy, opacity: { duration: duration.fast, ease: enterEase }, filter: { duration: duration.fast, ease: enterEase } }}>{renderCurrencyPane?.(menuOpen)}
             <div ref={listRef} id={`${uid}-currencies`} className={styles.list} role="listbox" tabIndex={-1} aria-label="Currency" aria-activedescendant={`${uid}-cur-${activeCode}`} onKeyDown={onMenuKeyDown}>
               <motion.span className={styles.highlight} style={{ y: hy, height: hh, opacity: ho }} aria-hidden="true" />
               {options.map(option => <div key={option.code} id={`${uid}-cur-${option.code}`} role="option" aria-selected={option.code === code} className={styles.option}

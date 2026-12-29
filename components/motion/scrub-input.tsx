@@ -25,6 +25,7 @@ export interface ScrubInputChangeDetails {
  */
 export interface ScrubInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "onChange" | "type" | "size" | "min" | "max" | "step" | "prefix"> {
   /** Text or a 16px icon. Icon labels need `aria-label` so the field keeps an accessible name. */
+  renderScrubWell?: (state: boolean) => React.ReactNode;
   label: ReactNode;
   value?: number;
   defaultValue?: number;
@@ -129,6 +130,7 @@ function useHydrated() { return useSyncExternalStore(subscribe, () => true, () =
 type Drag = { id: number; lastX: number; travel: number; raw: number; start: number; moved: boolean; locked: boolean; mouse: boolean };
 
 export const ScrubInput = forwardRef<HTMLInputElement, ScrubInputProps>(function ScrubInput({
+  renderScrubWell,
   label, value, defaultValue = 0, onValueChange, onValueCommit, min = -Infinity, max = Infinity, step = 1, fineStep, coarseStep, precision,
   pixelsPerStep = 2, wrap = false, unit: unitProp, defaultUnit, units, onUnitChange, resetValue, track, size = "md", pointerLock = true,
   className, disabled, id: idProp, onFocus, onBlur, onKeyDown, "aria-label": ariaLabel, ...rest
@@ -398,7 +400,7 @@ export const ScrubInput = forwardRef<HTMLInputElement, ScrubInputProps>(function
 
   return <div className={[styles.root, className].filter(Boolean).join(" ")} data-size={size} data-disabled={disabled ? "" : undefined}
     data-scrubbing={scrubbing ? "" : undefined} data-invalid={invalid ? "" : undefined}>
-    <motion.div ref={shellRef} className={styles.shell} aria-hidden="true" style={{ scaleX: shellScale, originX: shellOrigin }}>
+    <motion.div ref={shellRef} className={styles.shell} aria-hidden="true" style={{ scaleX: shellScale, originX: shellOrigin }}>{renderScrubWell?.(Boolean(scrubbing))}
       {showTrack && <motion.span className={styles.fill} style={{ scaleX: fill }} />}
     </motion.div>
     <label ref={handleRef} htmlFor={id} className={styles.handle} data-text={labelIsText ? "" : undefined}

@@ -39,7 +39,8 @@ export interface OTPInputProps {
   className?: string;
 }
 
-export function OTPInput({
+export function OTPInputFrame({
+  renderFocusLens,
   length = 6,
   value: controlledValue,
   defaultValue = "",
@@ -55,7 +56,9 @@ export function OTPInput({
   autoFocus = false,
   "aria-label": ariaLabel = "One-time passcode",
   className,
-}: OTPInputProps) {
+}: OTPInputProps & {
+  renderFocusLens?: (active: number, length: number, focused: boolean, status: OTPStatus) => React.ReactNode;
+}) {
   const uid = useId();
   const reduce = useReducedMotion();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -243,6 +246,7 @@ export function OTPInput({
           className="absolute inset-0 z-20 h-full w-full cursor-text bg-transparent text-transparent caret-transparent opacity-0 outline-none disabled:cursor-not-allowed"
         />
 
+        {renderFocusLens?.(active, length, focused && !disabled, status)}
         <div ref={slotsRef} className="flex w-full items-center gap-1 sm:gap-2">
           {Array.from({ length }, (_, i) => {
             const char = slots[i] ?? "";
@@ -389,6 +393,10 @@ function sanitize(raw: string, length: number) {
 function toSlots(raw: string, length: number) {
   const digits = sanitize(raw, length);
   return Array.from({ length }, (_, i) => digits[i] ?? "");
+}
+
+export function OTPInput(props: OTPInputProps) {
+  return <OTPInputFrame {...props} />;
 }
 
 export { OTPInput as OtpInput };

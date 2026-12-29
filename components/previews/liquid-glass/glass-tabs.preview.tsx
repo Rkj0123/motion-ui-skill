@@ -2,7 +2,7 @@
 
 import { LayoutGrid, List, Rows3 } from "lucide-react";
 import { useState } from "react";
-import { GlassTabs } from "@/components/liquid-glass";
+import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
 
 const layouts = {
   list: { blocks: 4, columns: "grid-cols-1", block: "h-6" },

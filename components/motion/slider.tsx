@@ -10,6 +10,7 @@ export interface SliderMark { value: number; label?: string; }
 
 export interface SliderProps<T extends SliderValue = number> {
   /** Visible label. Range thumbs are named from it unless `thumbLabels` says otherwise. */
+  renderFill?: (state: string) => React.ReactNode;
   label: string;
   /** A number for one thumb, a pair for a range. */
   value?: T;
@@ -151,7 +152,7 @@ function Thumb({ quiet, index, shown, value, text, low, high, ariaLabel, labelle
  * the velocity of the release; pressing the track springs the nearest thumb there. A bubble with rolling digits rides the thumb while
  * it is dragged or keyboard focused. Arrows, Shift+arrows, PageUp, PageDown, Home, and End work as in a native range input.
  */
-export function Slider<T extends SliderValue = number>({ label, value, defaultValue, onValueChange, onValueCommit, min = 0, max = 100, step: stepProp = 1, largeStep, marks, minStepsBetweenThumbs = 0, format, showValue = true, thumbLabels, start, end, name, disabled, className }: SliderProps<T>) {
+export function Slider<T extends SliderValue = number>({ renderFill, label, value, defaultValue, onValueChange, onValueCommit, min = 0, max = 100, step: stepProp = 1, largeStep, marks, minStepsBetweenThumbs = 0, format, showValue = true, thumbLabels, start, end, name, disabled, className }: SliderProps<T>) {
   const reduced = useReducedMotion();
   const labelId = useId();
   const step = stepProp > 0 ? stepProp : 1;
@@ -385,7 +386,7 @@ export function Slider<T extends SliderValue = number>({ label, value, defaultVa
       <div className={styles.control} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd} onLostPointerCapture={onPointerEnd} onMouseDown={event => event.preventDefault()}>
         <div ref={trackRef} className={styles.track}>
           {ticks.map(mark => <span key={mark.value} className={styles.tick} style={{ left: `${pct(mark.value)}%` }} />)}
-          <motion.div className={styles.fill} style={{ clipPath }}>{ticks.map(mark => <span key={mark.value} className={styles.tick} style={{ left: `${pct(mark.value)}%` }} />)}</motion.div>
+          <motion.div className={styles.fill} style={{ clipPath }}>{renderFill?.(values.join(":"))}{ticks.map(mark => <span key={mark.value} className={styles.tick} style={{ left: `${pct(mark.value)}%` }} />)}</motion.div>
         </div>
         <div ref={thumbsRef} className={styles.thumbs}>
           {values.map((item, index) => <Thumb key={index} quiet={quiet === index} index={index} shown={thumbs[index]!.shown} value={item} text={formatValue(item)} low={lowOf(index, values)} high={highOf(index, values)}

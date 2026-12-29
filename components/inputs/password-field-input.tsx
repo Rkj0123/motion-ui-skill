@@ -14,6 +14,7 @@ import { cn } from "@/lib/cn";
 
 export type PasswordFieldInputProps = Readonly<
   {
+    renderVisibilityKey?: (state: boolean, content: React.ReactNode) => React.ReactNode;
     label?: string;
     hint?: string;
     error?: boolean;
@@ -29,6 +30,7 @@ export const PasswordFieldInput = forwardRef<
   PasswordFieldInputProps
 >(function PasswordFieldInput(
   {
+    renderVisibilityKey = (_state, content) => content,
     className,
     containerClassName,
     id,
@@ -100,13 +102,11 @@ export const PasswordFieldInput = forwardRef<
           aria-pressed={visible}
           onClick={toggleVisibility}
           className="absolute top-1/2 right-2.5 flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-700 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {visible ? (
+        >{renderVisibilityKey(visible, visible ? (
             <EyeOff size={16} strokeWidth={2} aria-hidden />
           ) : (
             <Eye size={16} strokeWidth={2} aria-hidden />
-          )}
-        </button>
+          ))}</button>
       </div>
 
       {error ? (

@@ -20,6 +20,7 @@ export interface ToggleItem {
 
 export interface ToggleGroupProps
   extends Omit<HTMLMotionProps<"div">, "onChange" | "defaultValue"> {
+  renderIndicator?: (state: boolean) => React.ReactNode;
   items: ToggleItem[];
   type?: "single" | "multiple";
   value?: string | string[];
@@ -37,6 +38,7 @@ const SIZE_STYLES = {
 };
 
 export function ToggleGroup({
+  renderIndicator,
   items,
   type = "single",
   value: controlledValue,
@@ -120,7 +122,7 @@ export function ToggleGroup({
           >
             {item.icon && <span className="size-4">{item.icon}</span>}
             {item.label && <span className="px-1">{item.label}</span>}
-          </motion.button>
+          {renderIndicator?.(selected)}</motion.button>
         );
       })}
     </motion.div>

@@ -568,6 +568,9 @@ export interface RichTextEditorHandle {
 
 export interface RichTextEditorProps {
   /** Controlled HTML. The editor only rewrites its content when this differs from what it last emitted. */
+  renderToolbarSurface?: (state: boolean) => React.ReactNode;
+  renderCommandSurface?: (state: boolean) => React.ReactNode;
+  renderEditorStatus?: (state: boolean) => React.ReactNode;
   value?: string;
   defaultValue?: string;
   /** Initial content as Markdown, used when no HTML value is given. */
@@ -646,6 +649,9 @@ function ToolButton({ label, pressed, shortcut, onPress, children }: { label: st
  * a slash menu for blocks, its own undo history, and HTML plus Markdown output. No dependencies beyond Motion and icons.
  */
 export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(function RichTextEditor({
+  renderToolbarSurface,
+  renderCommandSurface,
+  renderEditorStatus,
   value, defaultValue, defaultMarkdown, onChange, onHistoryChange, placeholder = "Start writing", blockHint = "Type / for blocks",
   readOnly = false, autoFocus = false, "aria-label": ariaLabel = "Editor", className, style,
 }, ref) {
@@ -1479,7 +1485,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
       onPointerDown={() => { dragging.current = true; }}
       onCompositionEnd={() => { record("type", true); emit(); }}
     />
-    <span className={styles.srOnly} aria-live="polite">{announce}</span>
+    <span className={styles.srOnly} aria-live="polite">{announce}</span>{renderEditorStatus?.(!empty)}
 
     <AnimatePresence>
       {toolbarOpen && <motion.div
@@ -1495,7 +1501,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
         exit={reduced ? { opacity: 0 } : { opacity: 0, scale: .96, transition: { duration: duration.exit * .8, ease: standard } }}
         transition={reduced ? { duration: duration.fast } : { ...spring.snappy, opacity: { duration: duration.fast, ease: enter } }}
         onKeyDown={onToolbarKey}
-      >
+      >{renderToolbarSurface?.(face === "link")}
         <AnimatePresence initial={false} custom={direction}>
           {face === "format" ? <Face key="format" direction={direction} reduced={reduced} onSize={onFaceSize}>
             <div className={styles.row}>
@@ -1546,7 +1552,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
         exit={reduced ? { opacity: 0 } : { opacity: 0, scale: .97, transition: { duration: duration.exit * .8, ease: standard } }}
         transition={reduced ? { duration: duration.fast } : { ...spring.snappy, opacity: { duration: duration.fast, ease: enter } }}
         onMouseDown={event => event.preventDefault()}
-      >
+      >{renderCommandSurface?.(Boolean(slash))}
         <div ref={panelBody} className={styles.slashBody}>
           <ul ref={listRef} id={`${uid}-slash`} role="listbox" aria-label="Blocks" className={styles.slashList}>
             <motion.li aria-hidden="true" className={styles.slashHighlight} style={{ y: hy, height: hh }} />
