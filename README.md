@@ -4,7 +4,7 @@
 
 **Live site:** https://blacknest.dev/motion/
 
-[![MIT License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE) [![npm version](https://img.shields.io/npm/v/motion-ui-skill)](https://www.npmjs.com/package/motion-ui-skill) [![GitHub stars](https://img.shields.io/github/stars/Rkj0123/motion-ui-skill)](https://github.com/Rkj0123/motion-ui-skill)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE) [![npm version](https://img.shields.io/npm/v/motion-ui-skill)](https://www.npmjs.com/package/motion-ui-skill) [![GitHub stars](https://img.shields.io/github/stars/Rkj0123/motion-ui-skill)](https://github.com/Rkj0123/motion-ui-skill) [![HOL Guard verified badge](https://hol.org/api/registry/badges/plugin?slug=rkj0123%2Fmotion-ui-skill&metric=release&format=svg)](https://hol.org/registry/plugins/rkj0123%2Fmotion-ui-skill)
 
 If Motion UI helps your workflow, consider starring the repository on GitHub.
 
